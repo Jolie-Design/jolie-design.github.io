@@ -130,6 +130,18 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
   .thumb{flex:1 1 0;max-width:none;min-width:0}
   .cat.short .strip .thumb:nth-child(n+5){display:none}
 }
+@media (max-width:759px){
+  .cat-head{padding:22px 20px 0}
+  .cat h2{font-size:clamp(24px,6.6vw,30px)}
+  .cat .teaser{font-size:15.5px;margin-top:4px}
+  .strip{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;overflow:visible;scroll-snap-type:none;padding:12px 18px 0}
+  .strip::after{display:none}
+  .thumb{max-width:none;min-width:0}
+  .thumb:nth-child(n+5){display:none}
+  .thumb .t{font-size:15.5px;margin-top:-2px}
+  .cat-foot{padding:16px 20px 22px}
+  .cat-foot .more,.cat-foot .btn{width:100%;justify-content:center;min-height:48px}
+}
 @media (min-width:760px) and (max-width:979px){.strip .thumb:nth-child(n+4){display:none}}
 @media (min-width:980px){.strip .thumb:nth-child(n+5){display:none}}
 @media (hover:hover){.thumb:hover img{transform:translateY(-5px) scale(1.02)}.more:hover{background:var(--green);color:#fff}}
