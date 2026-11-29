@@ -31,7 +31,9 @@
       "tagline": "עשר שנים של אומנות בפירות ובפרחים – ג׳והנה ונטלי מעצבות את השמחה שלכם, בעבודת יד ובאהבה",
       "aboutLink": "להכיר אותנו",
       "all": "הכל",
-      "moreItems": "עוד מגשים"
+      "moreItems": "עוד מגשים",
+      "soon": "עוד לא העלינו תמונות לכאן – כתבו לנו ונשמח לספר ולהראות.",
+      "askShort": "לשאול"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -64,7 +66,9 @@
       "tagline": "Dix ans d'art du fruit et de la fleur – Johanna et Nathalie subliment vos moments de joie, faits main et avec amour",
       "aboutLink": "Découvrir qui nous sommes",
       "all": "Tout",
-      "moreItems": "Autres plateaux"
+      "moreItems": "Autres plateaux",
+      "soon": "Pas encore de photos ici – écrivez-nous, nous vous montrerons avec plaisir.",
+      "askShort": "Demander"
     }
   },
   "sections": [
@@ -287,6 +291,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "carving",
+      "title": {
+        "he": "גילוף אומנותי",
+        "fr": "Sculpture artistique"
+      },
+      "navTitle": {
+        "he": "גילוף",
+        "fr": "Sculpture"
+      },
+      "teaser": {
+        "he": "דיוקנאות, ציורים ועיצובים מגולפים באבטיח ובפירות – יצירה אישית לאירוע שלכם.",
+        "fr": "Portraits, dessins et motifs sculptés dans la pastèque et les fruits – une création unique pour votre événement."
+      },
+      "intro": {
+        "he": "גילוף אומנותי בפירות ובירקות: דיוקן, שם, לוגו או ציור שמגולפים ביד באבטיח ובפירות נוספים – יצירה אחת ויחידה, בהזמנה אישית.",
+        "fr": "Sculpture artistique sur fruits et légumes : un portrait, un prénom, un logo ou un dessin sculpté à la main dans une pastèque ou d'autres fruits – une pièce unique, sur commande."
+      },
+      "cta": {
+        "he": {
+          "label": "לשאול על גילוף בהזמנה אישית",
+          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על גילוף אומנותי בהזמנה אישית."
+        },
+        "fr": {
+          "label": "Demander une sculpture sur mesure",
+          "message": "Bonjour Jolie Design, je souhaite des informations sur une sculpture artistique sur mesure."
+        }
+      },
+      "items": []
     },
     {
       "id": "flowers",

@@ -243,7 +243,7 @@ a{color:var(--rose)}
   var OWNER='Jolie-Design', REPO='jolie-design.github.io', BRANCH='main';
   var API='https://api.github.com/repos/'+OWNER+'/'+REPO;
   var RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/';
-  var SECS=[{id:'fruit',he:'מגשים מעוצבים'},{id:'flowers',he:'פרחים'},{id:'workshops',he:'סדנאות'}];
+  var SECS=[{id:'fruit',he:'מגשים מעוצבים'},{id:'carving',he:'גילוף אומנותי'},{id:'flowers',he:'פרחים'},{id:'workshops',he:'סדנאות'}];
   var token=''; try{token=localStorage.getItem('jd-admin-token')||''}catch(e){}
   var cat=null, tree=null, inbox=[], cur='fruit', busy=false, pollT=null, ups=[];
   var $=function(id){return document.getElementById(id)};
@@ -571,7 +571,7 @@ a{color:var(--rose)}
     ups.forEach(function(u){u.inBatch=u.state!=='done'||u.inBatch});
     $('upbar').hidden=false;$('upNote').hidden=true;$('upHint').hidden=false;$('upStage').textContent='מכין ומעלה תמונות';
     todo.forEach(function(u){setState(u,'wait','ממתינה בתור',0)});
-    var stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
+    var stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':sec==='carving'?'ca':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
     var queue=todo.slice();
     function one(u){
       setState(u,'prep','מכינה (הקטנה)…',0.15);
