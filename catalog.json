@@ -1,7 +1,7 @@
 {
   "ui": {
     "he": {
-      "services": "מגשי פירות וירקות מגולפים · סידורי פרחים · עיצוב אירועים · סדנאות",
+      "services": "מגשי פירות וירקות מגולפים · זרים וסידורי פרחים · סדנאות",
       "intro": "כל מגש מעוצב בהזמנה אישית. המחיר נקבע לפי הגודל והאירוע – כתבו לנו ונשמח לתכנן איתכם.",
       "ask": "לשאול על העיצוב הזה",
       "waMessage": "שלום ג׳ולי עיצובים, אשמח לשמוע על \"{title}\" מהקטלוג.",
@@ -21,7 +21,7 @@
       "draft": "טיוטה"
     },
     "fr": {
-      "services": "Plateaux de fruits et légumes sculptés · Compositions florales · Décoration d'événements · Ateliers",
+      "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
       "intro": "Chaque plateau est créé sur commande. Le prix dépend de la taille et de l'événement : écrivez-nous, nous le préparerons ensemble.",
       "ask": "Demander ce modèle",
       "waMessage": "Bonjour Jolie Design, je souhaite des informations sur « {title} » du catalogue.",
@@ -202,24 +202,28 @@
       "id": "flowers",
       "draft": true,
       "title": {
-        "he": "עיצוב פרחים",
-        "fr": "Décoration florale"
+        "he": "זרים וסידורי פרחים",
+        "fr": "Bouquets et art floral"
       },
       "intro": {
-        "he": "סידורי פרחים יוקרתיים בעיצוב אישי, לאירועים ולכל שולחן חגיגי.",
-        "fr": "Des compositions florales haut de gamme, créées sur mesure pour vos événements et vos tables de fête."
+        "he": "זרי כלה וזרים מעוצבים ומיוחדים מאוד – יצירות בעיצוב אישי שלא תמצאו בחנויות הפרחים.",
+        "fr": "Bouquets de mariée et bouquets de créateur, uniques et très originaux : des créations sur mesure que l'on ne trouve pas chez les fleuristes."
       },
       "cta": {
         "he": {
-          "label": "לשאול על סידורי פרחים",
-          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על סידורי פרחים."
+          "label": "לשאול על זר",
+          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על זר כלה / זר מעוצב."
         },
         "fr": {
-          "label": "Demander une composition",
-          "message": "Bonjour Jolie Design, je souhaite des informations sur vos compositions florales."
+          "label": "Demander un bouquet",
+          "message": "Bonjour Jolie Design, je souhaite des informations sur un bouquet de mariée / un bouquet sur mesure."
         }
       },
-      "items": []
+      "items": [],
+      "navTitle": {
+        "he": "זרים",
+        "fr": "Bouquets"
+      }
     },
     {
       "id": "workshops",
@@ -229,8 +233,8 @@
         "fr": "Ateliers"
       },
       "intro": {
-        "he": "סדנאות גילוף פירות וירקות וסדנאות שזירת פרחים – חוויה יצירתית ומהנה, עם הדרכה צמודה. [לפרט: למי (ילדים / מבוגרים / קבוצות), איפה, כמה זמן]",
-        "fr": "Ateliers de sculpture de fruits et légumes et ateliers d'art floral : une expérience créative et conviviale, avec un accompagnement personnalisé. [À préciser : pour qui (enfants / adultes / groupes), où, combien de temps]"
+        "he": "סדנאות פיסול בפירות ובירקות וסדנאות שזירת פרחים – חוויה יצירתית ומשמחת. כתבו לנו לפרטים ולתיאום.",
+        "fr": "Ateliers de sculpture de fruits et légumes et ateliers d'art floral : une expérience créative et joyeuse. Écrivez-nous pour les détails et les dates."
       },
       "cta": {
         "he": {
@@ -257,20 +261,20 @@
     "draft": true,
     "he": {
       "title": "מי אנחנו",
-      "short": "ג׳ולי עיצובים הוא עסק משפחתי של ג׳והנה ונטלי סולטן. אנחנו מעצבות מגשי פירות וירקות מגולפים, סידורי פרחים ואירועים, ומלמדות את האומנות הזאת בסדנאות. [משפט אחד: למה אנחנו עושות את זה]",
+      "short": "ג׳ולי עיצובים הוא עסק משפחתי של אמא ובת, ג׳והנה ונטלי סולטן. כבר עשר שנים אנחנו מעצבות מגשי פירות וירקות מגולפים וזרים מיוחדים, מתוך אהבה לעיצוב ורצון לשמח ולהעלות חיוך.",
       "full": [
-        "[איך הכול התחיל – מתי, ומה הביא אתכן לגילוף פירות ולעיצוב פרחים]",
-        "[מה מיוחד בעבודה שלכן – למשל: כל מגש נבנה ביד, בהזמנה אישית, מפירות טריים]",
-        "[למה אתן אוהבות את זה – מה אתן רוצות שהאורחים ירגישו כשהם רואים את השולחן]"
+        "ג׳והנה היא הבעלים של העסק, ונטלי, אמא שלה, יוצרת לצידה. יחד אנחנו מעצבות מגשים וזרים לשמחות, לחגים ולאירוח.",
+        "נטלי למדה במשך שנים את האומנות היפנית של פיסול בפירות ובירקות (מוקימונו). כל מגש וכל זר נבנים אצלנו ביד, בהזמנה אישית.",
+        "אנחנו עושות את זה כי אנחנו אוהבות לעצב – ושום דבר לא משמח אותנו יותר מהחיוך של מי שרואה את העבודה שלנו."
       ]
     },
     "fr": {
       "title": "Qui sommes-nous",
-      "short": "Jolie Design est l'entreprise familiale de Johanna et Natalie Sultan. Nous créons des plateaux de fruits et légumes sculptés, des compositions florales et des décors d'événements, et nous transmettons ce savoir-faire en ateliers. [Une phrase : pourquoi nous le faisons]",
+      "short": "Jolie Design est une entreprise familiale, une histoire de mère et fille : Johanna et Nathalie Sultan. Depuis dix ans, nous créons des plateaux de fruits et légumes sculptés et des bouquets uniques, par amour de la décoration et pour faire sourire.",
       "full": [
-        "[Comment tout a commencé – quand, et ce qui vous a menées à la sculpture de fruits et à l'art floral]",
-        "[Ce qui rend votre travail unique – par exemple : chaque plateau est fait main, sur commande, avec des fruits frais]",
-        "[Pourquoi vous aimez ce métier – ce que vous voulez que les invités ressentent devant la table]"
+        "Johanna dirige l'entreprise et Nathalie, sa mère, crée à ses côtés. Ensemble, nous imaginons plateaux et bouquets pour les fêtes, les célébrations et les réceptions.",
+        "Nathalie a étudié pendant des années le mukimono, l'art japonais de la sculpture des fruits et légumes. Chaque plateau et chaque bouquet est réalisé à la main, sur commande.",
+        "Nous faisons ce métier parce que nous aimons décorer, et que rien ne nous rend plus heureuses que le sourire de ceux qui découvrent notre travail."
       ]
     }
   }
