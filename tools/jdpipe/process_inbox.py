@@ -104,6 +104,8 @@ def main():
             sec['items'].append(item)
         if job.get('sub'):
             item['sub'] = str(job['sub'])[:40]
+        if job.get('size'):
+            item['size'] = str(job['size'])[:20]
         item['status'] = status
         item['mode'] = mode
         item['added'] = item.get('added') or time.strftime('%Y-%m-%d')
