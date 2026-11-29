@@ -21,7 +21,11 @@
       "draft": "טיוטה",
       "contactTab": "צור קשר",
       "menu": "קטגוריות",
-      "aboutTab": "מי אנחנו"
+      "aboutTab": "מי אנחנו",
+      "seeAll": "לכל העיצובים ({n})",
+      "back": "כל הקטגוריות",
+      "count": "{n} עיצובים",
+      "home": "דף הבית"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -44,7 +48,11 @@
       "draft": "BROUILLON",
       "contactTab": "Contact",
       "menu": "Catégories",
-      "aboutTab": "À propos"
+      "aboutTab": "À propos",
+      "seeAll": "Voir tout ({n})",
+      "back": "Toutes les catégories",
+      "count": "{n} créations",
+      "home": "Accueil"
     }
   },
   "sections": [
@@ -206,6 +214,10 @@
       "intro": {
         "he": "כל מגש מעוצב בהזמנה אישית. המחיר נקבע לפי הגודל והאירוע – כתבו לנו ונשמח לתכנן איתכם.",
         "fr": "Chaque plateau est créé sur commande. Le prix dépend de la taille et de l'événement : écrivez-nous, nous le préparerons ensemble."
+      },
+      "teaser": {
+        "he": "מגשי אירוח מפוסלים בעבודת יד, לכל אירוע ולכל גודל.",
+        "fr": "Des plateaux sculptés à la main, pour chaque occasion et chaque taille."
       }
     },
     {
@@ -232,6 +244,10 @@
       "navTitle": {
         "he": "זרים",
         "fr": "Bouquets"
+      },
+      "teaser": {
+        "he": "זרי כלה וזרים מעוצבים שלא תמצאו בחנויות הפרחים.",
+        "fr": "Bouquets de mariée et bouquets de créateur, introuvables chez les fleuristes."
       }
     },
     {
@@ -254,7 +270,11 @@
           "message": "Bonjour Jolie Design, je souhaite des informations sur vos ateliers."
         }
       },
-      "items": []
+      "items": [],
+      "teaser": {
+        "he": "סדנאות פיסול בפירות ובירקות ושזירת פרחים, לקבוצות ולאירועים.",
+        "fr": "Ateliers de sculpture de fruits et légumes et d'art floral, pour groupes et événements."
+      }
     },
     {
       "id": "veg",
@@ -262,7 +282,11 @@
         "he": "מגשי ירקות",
         "fr": "Plateaux de légumes"
       },
-      "items": []
+      "items": [],
+      "teaser": {
+        "he": "מגשי ירקות מפוסלים.",
+        "fr": "Plateaux de légumes sculptés."
+      }
     }
   ],
   "about": {
