@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jolie Design · ג׳ולי עיצובים – מגשי אירוח מפוסלים, זרים וסדנאות</title>
-<meta name="description" content="ג׳ולי עיצובים: מגשי אירוח מפירות וירקות מפוסלים, זרי כלה וזרים מעוצבים, סדנאות פיסול פירות ושזירת פרחים. 054-807-1343">
+<meta name="description" id="mdesc" content="ג׳ולי עיצובים: מגשי אירוח מפירות וירקות מפוסלים, זרי כלה וזרים מעוצבים, סדנאות פיסול פירות ושזירת פרחים. 054-807-1343">
 <meta name="theme-color" content="#F6F3EC">
-<link rel="canonical" href="https://jolie-design.github.io/">
+<link rel="canonical" id="canon" href="https://jolie-design.github.io/">
+<link rel="alternate" hreflang="he" href="https://jolie-design.github.io/">
+<link rel="alternate" hreflang="fr" href="https://jolie-design.github.io/?lang=fr">
+<link rel="alternate" hreflang="x-default" href="https://jolie-design.github.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <!-- WhatsApp / social preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jolie Design">
 <meta property="og:title" content="Jolie Design · ג׳ולי עיצובים">
 <meta property="og:description" content="מגשי אירוח מפירות וירקות מפוסלים · זרי כלה וזרים מעוצבים · סדנאות פיסול פירות ושזירת פרחים">
 <meta property="og:url" content="https://jolie-design.github.io/">
-<meta property="og:image" content="https://jolie-design.github.io/og.jpg?v=2">
-<meta property="og:image:secure_url" content="https://jolie-design.github.io/og.jpg?v=2">
+<meta property="og:image" content="https://jolie-design.github.io/og.jpg?v=3">
+<meta property="og:image:secure_url" content="https://jolie-design.github.io/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jolie Design · ג׳ולי עיצובים">
 <meta name="twitter:description" content="מגשי אירוח מפירות וירקות מפוסלים · זרי כלה וזרים מעוצבים · סדנאות פיסול פירות ושזירת פרחים">
-<meta name="twitter:image" content="https://jolie-design.github.io/og.jpg?v=2">
+<meta name="twitter:image" content="https://jolie-design.github.io/og.jpg?v=3">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="brand/icon-192.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -32,6 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Frank+Ruhl+Libre:wght@400;500;600&family=Heebo:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <meta name="format-detection" content="telephone=no">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://jolie-design.github.io/#business", "name": "Jolie Design · ג׳ולי עיצובים", "alternateName": ["ג׳ולי עיצובים", "Jolie Design"], "description": "מגשי אירוח מפירות וירקות מפוסלים בעבודת יד, זרי כלה וזרים מעוצבים, וסדנאות פיסול פירות ושזירת פרחים. עסק משפחתי עם עשר שנות ניסיון.", "url": "https://jolie-design.github.io/", "telephone": "+972-54-807-1343", "image": "https://jolie-design.github.io/og.jpg", "logo": "https://jolie-design.github.io/brand/logo-520.png", "sameAs": ["https://www.instagram.com/jolie_design7/"], "areaServed": {"@type": "Country", "name": "Israel"}, "knowsLanguage": ["he", "fr"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שירותים · Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "מגשי אירוח מפירות וירקות מפוסלים", "alternateName": "Plateaux de fruits et légumes sculptés"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "זרי כלה וזרים מעוצבים", "alternateName": "Bouquets de mariée et bouquets de créateur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "סדנאות פיסול פירות ושזירת פרחים", "alternateName": "Ateliers de sculpture de fruits et d'art floral"}}]}}</script>
 <style>
 :root{
   --cream:#F6F3EC; --paper:#FBF9F4; --card:#FFFDF9; --line:rgba(30,91,67,.11); --rose:#A63E66; --pink:#FBE3EC; --pink2:#F6D3E0; --mint:#E8F3D8; --mint2:#DCEDC7;
@@ -60,8 +65,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .head.scrolled{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(30,91,67,.35)}
 .bar{display:flex;align-items:center;gap:10px;height:60px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-inline-end:auto;min-width:0}
-.brand img{width:38px;height:38px}
-.brand span{font:400 27px/1 "Pinyon Script",cursive;color:var(--green);white-space:nowrap;padding-top:4px}
+.brand span{font:400 clamp(25px,7.6vw,30px)/1 "Pinyon Script",cursive;color:var(--green);white-space:nowrap;padding-top:4px}
 .lang{font:500 13.5px/1 "Bricolage Grotesque",sans-serif;color:var(--green);background:transparent;border:1px solid rgba(30,91,67,.22);
   border-radius:999px;height:40px;padding:0 14px;cursor:pointer;-webkit-appearance:none;appearance:none}
 html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
@@ -69,7 +73,6 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
   background:var(--green);color:#fff;text-decoration:none;font-weight:500;font-size:15px;box-shadow:0 6px 16px -12px rgba(30,91,67,.6)}
 .wa-round svg{width:20px;height:20px}
 @media (max-width:520px){.wa-round span{display:none}.wa-round{padding:0;width:42px}}
-@media (max-width:350px){.brand span{display:none}}
 .tabs{display:flex;gap:6px;padding:0 0 10px;margin:0}
 .tabs a{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;height:38px;padding:0 10px;border-radius:999px;text-decoration:none;
   font-size:clamp(13px,3.7vw,14.5px);font-weight:500;color:var(--green);background:transparent;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
@@ -206,7 +209,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 <header class="head" id="head">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#" id="brand" aria-label="Jolie Design"><img src="brand/icon-192.png" width="38" height="38" alt=""><span>Jolie Design</span></a>
+      <a class="brand" href="#" id="brand" aria-label="Jolie Design"><span>Jolie Design</span></a>
       <button class="lang" id="langBtn" type="button" lang="fr">Français</button>
       <a class="wa-round" id="waHead" href="https://wa.me/972548071343" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a>
     </div>
@@ -221,7 +224,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
         <h1 style="margin:0">
           <picture>
             <source type="image/webp" srcset="brand/logo-520.webp 520w, brand/logo-1040.webp 1040w" sizes="(min-width:540px) 300px, 56vw">
-            <img class="logo" src="brand/logo-520.png" width="520" height="424" alt="Jolie Design · ג׳ולי עיצובים" fetchpriority="high">
+            <img class="logo" src="brand/logo-520.png" width="520" height="424" alt="Jolie Design · ג׳ולי עיצובים – מגשי פירות מפוסלים, זרי כלה וסדנאות" fetchpriority="high">
           </picture>
         </h1>
         <a class="btn" id="waTop" href="https://wa.me/972548071343" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a>
@@ -294,6 +297,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     document.getElementById('waTop').href=wa(ui.waGeneral); document.getElementById('waHead').href=wa(ui.waGeneral);
     ['lbX','lbP','lbN'].forEach(function(id,i){document.getElementById(id).setAttribute('aria-label',[ui.close,ui.prev,ui.next][i])});
     document.getElementById('brand').setAttribute('aria-label','Jolie Design · '+(ui.home||''));
+    if(ui.metaDesc) document.getElementById('mdesc').setAttribute('content',ui.metaDesc);
+    document.getElementById('canon').setAttribute('href','https://jolie-design.github.io/'+(lang==='fr'?'?lang=fr':''));
     // tabs
     tabs.setAttribute('aria-label',ui.menu||''); tabs.innerHTML='';
     visible().forEach(function(s){tabs.appendChild(el('a',{href:'#'+s.id,'data-sec':s.id,text:(s.navTitle||s.title)[lang]}))});
@@ -374,7 +379,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       pendingImg=null; jump(y);
     } else {
       var was=view; view='home'; catEl.hidden=true; catEl.innerHTML=''; homeEl.hidden=false;
-      document.title=document.querySelector('meta[property="og:title"]').content;
+      document.title=ui.siteTitle||document.title;
       if(id==='about'){var ab=document.getElementById('about'); jump(ab.getBoundingClientRect().top+window.scrollY-headH()-12)}
       else if(was && was!=='home'){ if(fromHome) jump(homeY); else {var c=document.getElementById('c-'+was); jump(c?c.getBoundingClientRect().top+window.scrollY-headH()-12:0)} }
       else if(!initial) jump(0);
