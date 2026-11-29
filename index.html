@@ -101,12 +101,13 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
 .scroll-cue{display:none}
 @media (max-width:899px){
   .hero{min-height:calc(100vh - 60px - env(safe-area-inset-top));min-height:calc(100svh - 60px - env(safe-area-inset-top));
-    display:flex;flex-direction:column;justify-content:center;padding:12px 0 64px;box-sizing:border-box}
+    display:flex;flex-direction:column;justify-content:center;padding:12px 0 118px;box-sizing:border-box}
   .hero .logo{width:min(64vw,300px)}
-  .scroll-cue{display:flex;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:44px;height:44px;
+  .scroll-cue{display:flex;position:absolute;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);width:44px;height:44px;
     align-items:center;justify-content:center;border-radius:50%;color:var(--green);opacity:.55;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cue 2.4s ease-in-out infinite}
   .scroll-cue svg{width:22px;height:22px}
 }
+@media (max-width:899px) and (max-height:700px){.hero .logo{width:min(46vw,230px)}.hero .tagline{font-size:18.5px;line-height:1.4}.hero-cats{margin-top:14px}.hero-cats a{height:38px}.scroll-cue{display:none!important}.hero{padding-bottom:86px}}
 @media (max-width:899px) and (max-height:560px){.hero{min-height:0;padding-bottom:28px}.scroll-cue{display:none}}
 @keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
@@ -194,6 +195,7 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .grid.single{grid-template-columns:minmax(0,calc(50% - 6px));justify-content:center}
 @media (min-width:980px){.grid.single{grid-template-columns:minmax(0,calc(33.33% - 20px))}}
 .item{margin:0;text-align:center}
+.grid{row-gap:clamp(10px,3vw,28px)}
 .item button{all:unset;cursor:zoom-in;display:block;position:relative;aspect-ratio:1/1;margin:0 auto -6px;width:100%;-webkit-tap-highlight-color:transparent}
 .item button::before{content:"";position:absolute;inset:14% 12% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:0}
 .item img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -222,6 +224,14 @@ footer h2{font-family:var(--serif);font-size:clamp(26px,6.4vw,34px);font-weight:
 .copy{font-size:13.5px;color:var(--ink-soft);margin-top:28px}
 
 /* ---------- lightbox ---------- */
+.wa-float{position:fixed;z-index:45;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;
+  height:52px;padding:0 20px 0 16px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;
+  box-shadow:0 12px 28px -10px rgba(30,91,67,.55),0 2px 6px rgba(30,91,67,.18);transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.wa-float svg{width:22px;height:22px;flex:none}
+.wa-float:active{transform:scale(.97)}
+@media (hover:hover){.wa-float:hover{transform:translateY(-2px)}}
+@media (min-width:900px){.wa-float{left:max(28px,env(safe-area-inset-left));bottom:28px}}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 .lb{position:fixed;inset:0;z-index:60;background:var(--cream) var(--grain);display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
 .lb.open{display:flex}
 .lb img{width:min(94vw,74vh,760px);width:min(94vw,74svh,760px);height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transition:transform .2s ease}
@@ -244,7 +254,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     <div class="bar">
       <a class="brand" href="#" id="brand" aria-label="Jolie Design"><img src="brand/icon-192.png" srcset="brand/icon-192.png 1x, brand/icon-512.png 2x" width="54" height="54" alt="Jolie Design"></a>
       <div class="hacts"><button class="lang" id="langBtn" type="button" lang="fr">Français</button>
-      <a class="wa-round" id="waHead" href="https://wa.me/972548071343" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a></div>
+      </div>
     </div>
     <nav class="tabs" id="tabs" aria-label=""></nav>
   </div>
@@ -288,6 +298,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     <div class="copy">© Jolie Design · ג׳ולי עיצובים</div>
   </div>
 </footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span id="waFloatT">לפרטים והזמנות</span></a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="">
   <img id="lbImg" alt="">
@@ -336,7 +348,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     document.documentElement.lang=lang; document.documentElement.dir=lang==='he'?'rtl':'ltr';
     document.querySelectorAll('[data-t]').forEach(function(n){var v=ui[n.getAttribute('data-t')];if(v)n.textContent=v});
     var lb=document.getElementById('langBtn'); lb.textContent=ui.switchTo; lb.lang=lang==='he'?'fr':'he';
-    document.getElementById('waHead').href=wa(ui.waGeneral);
+    setFloat();
     ['lbX','lbP','lbN'].forEach(function(id,i){document.getElementById(id).setAttribute('aria-label',[ui.close,ui.prev,ui.next][i])});
     document.getElementById('brand').setAttribute('aria-label','Jolie Design · '+(ui.home||''));
     if(ui.metaDesc) document.getElementById('mdesc').setAttribute('content',ui.metaDesc);
@@ -365,7 +377,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       }
       card.appendChild(n?el('a',{'class':'cat-body',href:'#'+s.id},hk):el('div',{'class':'cat-body'},hk));
       if(n) card.appendChild(el('div',{'class':'cat-foot'},[el('a',{'class':'more',href:'#'+s.id},[el('span',{text:ui.seeAll.replace('{n}',n)}),svg('i-arrow')])]));
-      else if(s.cta&&s.cta[lang]) card.appendChild(el('div',{'class':'cat-foot'},[waBtn('btn',s.cta[lang].label,s.cta[lang].message)]));
+      else card.appendChild(el('div',{'class':'cat-foot'},[el('a',{'class':'more',href:'#'+s.id},[el('span',{text:lang==='fr'?'En savoir plus':'לפרטים'}),svg('i-arrow')])]));
       cats.appendChild(card);
     });
     // about
@@ -410,9 +422,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
         var img=el('img',{src:src+'-600.webp',srcset:src+'-600.webp 600w, '+src+'-1200.webp 1200w',sizes:'(min-width:980px) 360px, (min-width:620px) 46vw, 92vw',
           width:'600',height:'600',loading:idx<2?'eager':'lazy',decoding:'async',alt:d?t+' – '+d:t});
         var b=el('button',{type:'button','aria-label':t},[img]); b.addEventListener('click',function(){openLb(idx)});
-        var a=waBtn('ask',(innerWidth<620&&ui.askShort)?ui.askShort:ui.ask,ui.waMessage.replace('{title}',t)); a.className='ask';
-        var st=(ls.length>1&&!sub&&it.sub)?subName(sec,it.sub):'';
-        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b,el('figcaption',{},[st?el('span',{'class':'subt',text:st}):null,el('h3',{text:t}),d?el('p',{text:d}):null,a].filter(Boolean))]));
+        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b])); /* photo only: the size heading carries the meaning */
       });
       inner.appendChild(grid);
     }
@@ -428,12 +438,15 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       var rest=its.filter(function(it){return !sizes.some(function(z){return z.id===it.size})});
       if(rest.length){inner.appendChild(el('div',{'class':'size-h'+(nh++?'':' first')},[el('h3',{text:ui.moreItems||'עוד עיצובים'})]));addGrid(rest)}
     } else if(its.length) addGrid(its);
-    else{inner.appendChild(el('p',{'class':'soon',text:ui.soon||''}));if(!(sec.cta&&sec.cta[lang]))inner.appendChild(el('div',{'class':'sec-cta'},[waBtn('btn',ui.whatsapp,ui.waGeneral)]))}
-    if(sec.cta&&sec.cta[lang]) inner.appendChild(el('div',{'class':'sec-cta'},[waBtn('btn',sec.cta[lang].label,sec.cta[lang].message)]));
+    else inner.appendChild(el('p',{'class':'soon',text:ui.soon||''}));
     catEl.appendChild(el('section',{'class':'band '+sec.id,'aria-labelledby':''},[inner]));
   }
 
   // ---- router: '' / #about = home, #<section id> = category page
+  function setFloat(){var f=document.getElementById('waFloat'),sec=view&&view!=='home'?findSec(view):null;
+    document.getElementById('waFloatT').textContent=lang==='fr'?'Infos et commandes':'לפרטים והזמנות';
+    f.href=wa(sec?(lang==='fr'?'Bonjour Jolie Design, je souhaite des informations sur « '+sec.title.fr+' ».':'שלום ג׳ולי עיצובים, אשמח לפרטים על '+sec.title.he+'.'):ui.waGeneral);
+    f.setAttribute('aria-label',(lang==='fr'?'WhatsApp – infos et commandes':'וואטסאפ – לפרטים והזמנות'))}
   function route(initial){
     var id=decodeURIComponent(location.hash.replace(/^#/,'')), sub=id.split('/')[1]||''; id=id.split('/')[0]; var sec=findSec(id);
     if(sec){
@@ -452,7 +465,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       fromHome=false;
     }
     [].forEach.call(tabs.children,function(a){a.classList.toggle('on',a.getAttribute('data-sec')===(view==='home'?(id==='about'?'about':''):view))});
-    updHead();
+    updHead(); setFloat();
   }
   addEventListener('hashchange',function(){ if(data) route(false) });
   document.getElementById('scrollCue').addEventListener('click',function(){var c=document.getElementById('cats');window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-headH()-8,behavior:'smooth'})});
@@ -473,7 +486,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
   // ---- lightbox
   var lbEl=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lastFocus=null, lockY=0;
   function show(i){cur=(i+flat.length)%flat.length;var f=flat[cur];
-    lbImg.src='images/'+f.img+'-1200.webp'; lbImg.alt=f.t; lbCap.textContent=f.t; document.getElementById('lbCount').textContent=(cur+1)+' / '+flat.length; lbEl.setAttribute('aria-label',f.t);
+    lbImg.src='images/'+f.img+'-1200.webp'; lbImg.alt=f.t; lbCap.textContent=''; document.getElementById('lbCount').textContent=(cur+1)+' / '+flat.length; lbEl.setAttribute('aria-label',f.t);
     var n=flat[(cur+1)%flat.length]; (new Image()).src='images/'+n.img+'-1200.webp';}
   function openLb(i){lastFocus=document.activeElement;show(i);lbEl.classList.add('open');lockY=window.scrollY;document.body.style.overflow='hidden';document.getElementById('lbX').focus({preventScroll:true});history.pushState({lb:1},'')}
   function closeLb(fromPop){if(!lbEl.classList.contains('open'))return;lbEl.classList.remove('open');document.body.style.overflow='';lbImg.style.transform='';
