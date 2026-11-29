@@ -65,7 +65,8 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .head.scrolled{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(30,91,67,.35)}
 .bar{display:flex;align-items:center;gap:10px;height:60px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-inline-end:auto;min-width:0}
-.brand span{font:400 clamp(25px,7.6vw,30px)/1 "Pinyon Script",cursive;color:var(--green);white-space:nowrap;padding-top:4px}
+.brand img{width:54px;height:54px;filter:drop-shadow(0 3px 4px rgba(30,91,67,.12))}
+@media (min-width:900px){.brand img{width:60px;height:60px}}
 .lang{font:500 13.5px/1 "Bricolage Grotesque",sans-serif;color:var(--green);background:transparent;border:1px solid rgba(30,91,67,.22);
   border-radius:999px;height:40px;padding:0 14px;cursor:pointer;-webkit-appearance:none;appearance:none}
 html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
@@ -220,7 +221,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 <header class="head" id="head">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="#" id="brand" aria-label="Jolie Design"><span>Jolie Design</span></a>
+      <a class="brand" href="#" id="brand" aria-label="Jolie Design"><img src="brand/icon-192.png" srcset="brand/icon-192.png 1x, brand/icon-512.png 2x" width="54" height="54" alt="Jolie Design"></a>
       <button class="lang" id="langBtn" type="button" lang="fr">Français</button>
       <a class="wa-round" id="waHead" href="https://wa.me/972548071343" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a>
     </div>
