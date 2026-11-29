@@ -156,6 +156,7 @@ a{color:var(--rose)}
   <label for="eFrN">Nom (français)</label><input type="text" id="eFrN" dir="ltr">
   <label for="eFrD">Description (français)</label><textarea id="eFrD" dir="ltr"></textarea>
   <label for="eSec">קטגוריה</label><select id="eSec"></select>
+  <label for="eSub">תת־קטגוריה</label><select id="eSub"></select>
   <button class="big" id="saveEdit" type="button">שמירה</button>
 </div></div>
 
@@ -166,7 +167,7 @@ a{color:var(--rose)}
   var OWNER='Jolie-Design', REPO='jolie-design.github.io', BRANCH='main';
   var API='https://api.github.com/repos/'+OWNER+'/'+REPO;
   var RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/';
-  var SECS=[{id:'fruit',he:'מגשי פירות'},{id:'flowers',he:'זרים'},{id:'workshops',he:'סדנאות'},{id:'veg',he:'מגשי ירקות'}];
+  var SECS=[{id:'fruit',he:'מגשים מעוצבים'},{id:'flowers',he:'פרחים'},{id:'workshops',he:'סדנאות'}];
   var token=''; try{token=localStorage.getItem('jd-admin-token')||''}catch(e){}
   var cat=null, tree=null, inbox=[], cur='fruit', busy=false, pollT=null, ups=[];
   var $=function(id){return document.getElementById(id)};
@@ -233,6 +234,10 @@ a{color:var(--rose)}
   // ---------- rendering
   function secOf(c,id){return c.sections.filter(function(s){return s.id===id})[0]}
   function findItem(c,img){var r=null;c.sections.forEach(function(s){s.items.forEach(function(it,i){if(it.img===img)r={sec:s,it:it,i:i}})});return r}
+  function subsOf(secId){var s=cat&&secOf(cat,secId);return (s&&s.subs)||[]}
+  function subName(secId,id){var r='';subsOf(secId).forEach(function(x){if(x.id===id)r=x.he});return r}
+  function fillSub(sel,secId,val){sel.innerHTML='';var subs=subsOf(secId);sel.hidden=!subs.length;if(sel.previousSibling&&sel.previousSibling.tagName==='LABEL')sel.previousSibling.hidden=!subs.length;
+    subs.forEach(function(x){sel.appendChild(el('option',{value:x.id,text:x.he}))});if(subs.length)sel.value=val&&subs.some(function(x){return x.id===val})?val:subs[0].id}
   function coverOf(s){var ok=s.items.filter(function(it){return !it.status});if(!ok.length)return null;var c=ok.filter(function(it){return it.img===s.cover})[0];return (c||ok[0]).img}
   function imgUrl(id){return RAW+'images/'+id+'-600.webp?v='+(tree&&tree['images/'+id+'-600.webp']||'').slice(0,8)}
   function renderSegs(){
@@ -255,6 +260,7 @@ a{color:var(--rose)}
       if(!st && it.img===cov) badges.appendChild(el('span',{'class':'b cover',text:'★ ראשית'}));
       if(st==='pending') badges.appendChild(el('span',{'class':'b pend',text:'ממתין לאישור'}));
       if(st==='error') badges.appendChild(el('span',{'class':'b errb',text:'העיבוד נכשל'}));
+      if(it.sub&&subName(cur,it.sub)) badges.appendChild(el('span',{'class':'b',text:subName(cur,it.sub)}));
       if(it.mode==='photo') badges.appendChild(el('span',{'class':'b',text:'עם רקע'}));
       var info=el('div',{},[el('p',{'class':'nm',text:he[0]||'(ללא שם)'}), fr[0]?el('div',{'class':'fr',text:fr[0]}):null, badges]);
       var acts=el('div',{'class':'acts'});
@@ -310,12 +316,13 @@ a{color:var(--rose)}
   var editing=null;
   function fillSecSelect(sel,val){sel.innerHTML='';SECS.forEach(function(s){sel.appendChild(el('option',{value:s.id,text:s.he}))});sel.value=val}
   function editOpen(id){var f=findItem(cat,id);if(!f)return;editing=id;var he=f.it.he||['',''],fr=f.it.fr||['',''];
-    $('eHeN').value=he[0]||'';$('eHeD').value=he[1]||'';$('eFrN').value=fr[0]||'';$('eFrD').value=fr[1]||'';fillSecSelect($('eSec'),f.sec.id);open('edit')}
+    $('eHeN').value=he[0]||'';$('eHeD').value=he[1]||'';$('eFrN').value=fr[0]||'';$('eFrD').value=fr[1]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);open('edit')}
+  $('eSec').onchange=function(){fillSub($('eSub'),this.value,'')};
   $('saveEdit').onclick=function(){
-    var id=editing,v={he:[$('eHeN').value.trim(),$('eHeD').value.trim()],fr:[$('eFrN').value.trim(),$('eFrD').value.trim()],sec:$('eSec').value};
+    var id=editing,v={he:[$('eHeN').value.trim(),$('eHeD').value.trim()],fr:[$('eFrN').value.trim(),$('eFrD').value.trim()],sec:$('eSec').value,sub:$('eSub').hidden?'':$('eSub').value};
     if(!v.he[0]){toast('צריך שם בעברית',true);return}
     close('edit');
-    run('שומר',function(){return commit('Edit '+id,{},function(c){var f=findItem(c,id);if(!f)return;f.it.he=v.he;f.it.fr=v.fr;
+    run('שומר',function(){return commit('Edit '+id,{},function(c){var f=findItem(c,id);if(!f)return;f.it.he=v.he;f.it.fr=v.fr;if(v.sub)f.it.sub=v.sub;else delete f.it.sub;
       if(v.sec!==f.sec.id){f.sec.items.splice(f.i,1);if(f.sec.cover===id)delete f.sec.cover;secOf(c,v.sec).items.push(f.it)}})}).then(function(){cur=v.sec;render()});
   };
 
@@ -323,20 +330,22 @@ a{color:var(--rose)}
   $('addBtn').onclick=function(){fillSecSelect($('upSec'),cur);ups=[];$('ups').innerHTML='';$('doUpload').disabled=true;$('prog').hidden=true;open('upload')};
   $('files').addEventListener('change',function(){
     [].forEach.call(this.files,function(file){
-      var u={file:file,he:'',fr:'',heD:'',frD:'',cover:false}; ups.push(u);
+      var u={file:file,he:'',fr:'',heD:'',frD:'',cover:false,sub:''}; ups.push(u);
+      var subSel=el('select',{}); u.subSel=subSel; subSel.onchange=function(){u.sub=subSel.value};
       var url=URL.createObjectURL(file);
       var heN=el('input',{type:'text',placeholder:'למשל: זר כלה לבן'}), frN=el('input',{type:'text',dir:'ltr',placeholder:'ex. Bouquet de mariée'}),
           heD=el('textarea',{placeholder:'תיאור קצר (לא חובה)'}), frD=el('textarea',{dir:'ltr',placeholder:'Description (facultatif)'}), cv=el('input',{type:'checkbox'});
       heN.oninput=function(){u.he=heN.value;check()};frN.oninput=function(){u.fr=frN.value};heD.oninput=function(){u.heD=heD.value};frD.oninput=function(){u.frD=frD.value};cv.onchange=function(){u.cover=cv.checked};
       var box=el('div',{'class':'up'},[el('img',{src:url,alt:''}),
-        el('div',{},[el('label',{text:'שם התמונה (עברית) *'}),heN]),
+        el('div',{},[el('label',{text:'שם התמונה (עברית) *'}),heN,el('label',{text:'תת־קטגוריה'}),subSel]),
         el('div',{'class':'row2'},[el('details',{},[el('summary',{text:'+ צרפתית ותיאור'}),el('label',{text:'Nom (français)'}),frN,el('label',{text:'תיאור (עברית)'}),heD,el('label',{text:'Description (français)'}),frD]),
           el('label',{'class':'chk'},[cv,document.createTextNode('להציג כתמונה הראשית בדף הבית')]),
           el('button',{type:'button','class':'rm',text:'הסרה מהרשימה',onclick:function(){ups.splice(ups.indexOf(u),1);box.remove();check()}})])]);
-      $('ups').appendChild(box);
+      $('ups').appendChild(box); fillSub(subSel,$('upSec').value,''); u.sub=subSel.hidden?'':subSel.value;
     });
     this.value=''; check();
   });
+  $('upSec').onchange=function(){var sec=this.value;ups.forEach(function(u){fillSub(u.subSel,sec,'');u.sub=u.subSel.hidden?'':u.subSel.value})};
   function check(){$('doUpload').disabled=!ups.length||ups.some(function(u){return !u.he.trim()})}
   function shrink(file){ // decode (incl. iPhone HEIC in Safari), max 2400px, JPEG
     return new Promise(function(res,rej){
@@ -349,13 +358,13 @@ a{color:var(--rose)}
   }
   $('doUpload').onclick=function(){
     if(busy) return; busy=true; var btn=this; btn.disabled=true; var sec=$('upSec').value, prog=$('prog'), bar=prog.firstChild; prog.hidden=false; bar.style.width='5%';
-    var files={}, stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':sec==='veg'?'vg':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
+    var files={}, stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
     var list=ups.slice();
     list.reduce(function(p,u,i){return p.then(function(){
       return shrink(u.file).then(blobB64).then(function(b64){
         var id=base+'-'+Math.random().toString(36).slice(2,7);
         files['originals/'+id+'.jpg']={b64:b64};
-        files['inbox/'+id+'.json']={text:JSON.stringify({id:id,section:sec,he:[u.he.trim(),u.heD.trim()],fr:[u.fr.trim(),u.frD.trim()],mode:'cutout',cover:!!u.cover})};
+        files['inbox/'+id+'.json']={text:JSON.stringify({id:id,section:sec,he:[u.he.trim(),u.heD.trim()],fr:[u.fr.trim(),u.frD.trim()],sub:u.sub||'',mode:'cutout',cover:!!u.cover})};
         bar.style.width=(10+70*(i+1)/list.length)+'%';
       });
     })},Promise.resolve()).then(function(){

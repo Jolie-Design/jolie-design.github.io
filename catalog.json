@@ -28,8 +28,9 @@
       "home": "דף הבית",
       "siteTitle": "Jolie Design · ג׳ולי עיצובים – מגשי אירוח מפוסלים, זרים וסדנאות",
       "metaDesc": "ג׳ולי עיצובים: מגשי אירוח מפירות וירקות מפוסלים, זרי כלה וזרים מעוצבים, סדנאות פיסול פירות ושזירת פרחים. 054-807-1343",
-      "tagline": "ג׳והנה ונטלי מעצבות את השמחה שלכם, באומנות ובחיוך",
-      "aboutLink": "להכיר אותנו"
+      "tagline": "עשר שנים של אומנות בפירות ובפרחים – ג׳והנה ונטלי מעצבות את השמחה שלכם, בעבודת יד ובאהבה",
+      "aboutLink": "להכיר אותנו",
+      "all": "הכל"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -59,16 +60,17 @@
       "home": "Accueil",
       "siteTitle": "Jolie Design – Plateaux de fruits sculptés, bouquets et ateliers",
       "metaDesc": "Jolie Design : plateaux de fruits et légumes sculptés, bouquets de mariée et bouquets de créateur, ateliers de sculpture de fruits et d’art floral en Israël. 054-807-1343",
-      "tagline": "Johanna et Nathalie subliment vos moments de joie, avec art et avec le sourire",
-      "aboutLink": "Découvrir qui nous sommes"
+      "tagline": "Dix ans d'art du fruit et de la fleur – Johanna et Nathalie subliment vos moments de joie, faits main et avec amour",
+      "aboutLink": "Découvrir qui nous sommes",
+      "all": "Tout"
     }
   },
   "sections": [
     {
       "id": "fruit",
       "title": {
-        "he": "מגשי פירות מעוצבים",
-        "fr": "Plateaux de fruits"
+        "he": "מגשים מעוצבים",
+        "fr": "Plateaux sculptés"
       },
       "items": [
         {
@@ -80,7 +82,8 @@
           "fr": [
             "La rose de pastèque",
             "Une rose sculptée dans la pastèque, des fleurs de clémentine et une mangue en cubes."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-01",
@@ -91,7 +94,8 @@
           "fr": [
             "La fleur de melon",
             "Une grande fleur sculptée dans un melon, cœur de kiwi, entourée de pastèque, ananas et raisin."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-04",
@@ -102,7 +106,8 @@
           "fr": [
             "Le lotus vert",
             "Un lotus de melon vert, des caramboles, des fraises et des dattes fourrées aux noix."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "platter-10",
@@ -113,7 +118,8 @@
           "fr": [
             "La rose blanche",
             "Une rose de melon blanc au centre, mangue, ananas et fleurs de clémentine."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-10",
@@ -124,7 +130,8 @@
           "fr": [
             "Le Matok – petit plateau",
             "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-09",
@@ -135,7 +142,8 @@
           "fr": [
             "La Braha – plateau moyen",
             "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-08",
@@ -146,7 +154,8 @@
           "fr": [
             "Le Shefa – grand plateau",
             "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-07",
@@ -157,7 +166,8 @@
           "fr": [
             "Le plateau géant",
             "Rose de melon, grenade, fruits secs et fruits de saison, pour les grandes réceptions."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "platter-12",
@@ -168,7 +178,8 @@
           "fr": [
             "Le grand plateau de fête",
             "Mangue, figues, litchis et fleur de melon, sur un grand plateau rectangulaire."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-13",
@@ -179,7 +190,8 @@
           "fr": [
             "Feuilles de pomme",
             "Pommes sculptées en feuilles, pastèque en escalier, ananas, figues et dattes."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "b1-12",
@@ -190,7 +202,8 @@
           "fr": [
             "Les barques d'ananas",
             "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "platter-05",
@@ -201,7 +214,8 @@
           "fr": [
             "Vagues d'agrumes",
             "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."
-          ]
+          ],
+          "sub": "fruit"
         },
         {
           "img": "platter-09",
@@ -212,11 +226,12 @@
           "fr": [
             "Raisin et noix",
             "Fleur sculptée, raisin, myrtilles et dattes fourrées aux noix."
-          ]
+          ],
+          "sub": "fruit"
         }
       ],
       "navTitle": {
-        "he": "מגשי פירות",
+        "he": "מגשים",
         "fr": "Plateaux"
       },
       "intro": {
@@ -224,28 +239,40 @@
         "fr": "Chaque plateau est créé sur commande. Le prix dépend de la taille et de l'événement : écrivez-nous, nous le préparerons ensemble."
       },
       "teaser": {
-        "he": "מגשי אירוח מפוסלים בעבודת יד, לכל אירוע ולכל גודל.",
-        "fr": "Des plateaux sculptés à la main, pour chaque occasion et chaque taille."
-      }
+        "he": "מגשי פירות וירקות מפוסלים בעבודת יד, לכל אירוע ולכל גודל.",
+        "fr": "Plateaux de fruits et de légumes sculptés à la main, pour chaque occasion et chaque taille."
+      },
+      "subs": [
+        {
+          "id": "fruit",
+          "he": "מגשי פירות",
+          "fr": "Plateaux de fruits"
+        },
+        {
+          "id": "veg",
+          "he": "מגשי ירקות",
+          "fr": "Plateaux de légumes"
+        }
+      ]
     },
     {
       "id": "flowers",
       "title": {
-        "he": "זרים וסידורי פרחים",
-        "fr": "Bouquets et art floral"
+        "he": "פרחים",
+        "fr": "Créations florales"
       },
       "intro": {
-        "he": "זרי כלה וזרים מעוצבים ומיוחדים מאוד – יצירות בעיצוב אישי שלא תמצאו בחנויות הפרחים.",
-        "fr": "Bouquets de mariée et bouquets de créateur, uniques et très originaux : des créations sur mesure que l'on ne trouve pas chez les fleuristes."
+        "he": "זרי כלה, זרים מעוצבים ועיצובים בפרחים – יצירות בעיצוב אישי שלא תמצאו בחנויות הפרחים.",
+        "fr": "Bouquets de mariée, bouquets de créateur et compositions florales : des créations sur mesure que l'on ne trouve pas chez les fleuristes."
       },
       "cta": {
         "he": {
-          "label": "לשאול על זר",
-          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על זר כלה / זר מעוצב."
+          "label": "לשאול על זר או עיצוב",
+          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על זר כלה / זר מעוצב / עיצוב בפרחים."
         },
         "fr": {
           "label": "Demander un bouquet",
-          "message": "Bonjour Jolie Design, je souhaite des informations sur un bouquet de mariée / un bouquet sur mesure."
+          "message": "Bonjour Jolie Design, je souhaite des informations sur un bouquet de mariée, un bouquet de créateur ou une composition florale."
         }
       },
       "items": [
@@ -258,7 +285,8 @@
           "fr": [
             "Bouquet de mariée – orchidées et roses",
             "Orchidées blanches et roses poudrées, liées de dentelle."
-          ]
+          ],
+          "sub": "bridal"
         },
         {
           "img": "fl-01",
@@ -269,7 +297,8 @@
           "fr": [
             "Bouquet vert et blanc aux légumes",
             "Chrysanthèmes, lisianthus et mufliers, avec piments, ail, artichaut et citron."
-          ]
+          ],
+          "sub": "designer"
         },
         {
           "img": "fl-02",
@@ -280,7 +309,8 @@
           "fr": [
             "Composition piments et citrons",
             "Poivron vert, citrons et chrysanthèmes vert et blanc sur un lit de lierre."
-          ]
+          ],
+          "sub": "design"
         },
         {
           "img": "fl-03",
@@ -291,17 +321,35 @@
           "fr": [
             "Composition main de Bouddha",
             "Main de Bouddha, célosie, mufliers et alstroemères dans un vase en céramique."
-          ]
+          ],
+          "sub": "design"
         }
       ],
       "navTitle": {
-        "he": "זרים",
-        "fr": "Bouquets"
+        "he": "פרחים",
+        "fr": "Fleurs"
       },
       "teaser": {
-        "he": "זרי כלה וזרים מעוצבים שלא תמצאו בחנויות הפרחים.",
-        "fr": "Bouquets de mariée et bouquets de créateur, introuvables chez les fleuristes."
-      }
+        "he": "זרי כלה, זרים מעוצבים ועיצובים בפרחים שלא תמצאו בחנויות.",
+        "fr": "Bouquets de mariée, bouquets de créateur et compositions florales uniques."
+      },
+      "subs": [
+        {
+          "id": "bridal",
+          "he": "זר כלה",
+          "fr": "Bouquet de mariée"
+        },
+        {
+          "id": "design",
+          "he": "עיצוב בפרחים",
+          "fr": "Compositions florales"
+        },
+        {
+          "id": "designer",
+          "he": "זר מעוצב",
+          "fr": "Bouquets de créateur"
+        }
+      ]
     },
     {
       "id": "workshops",
@@ -327,18 +375,6 @@
       "teaser": {
         "he": "סדנאות פיסול בפירות ובירקות ושזירת פרחים, לקבוצות ולאירועים.",
         "fr": "Ateliers de sculpture de fruits et légumes et d'art floral, pour groupes et événements."
-      }
-    },
-    {
-      "id": "veg",
-      "title": {
-        "he": "מגשי ירקות",
-        "fr": "Plateaux de légumes"
-      },
-      "items": [],
-      "teaser": {
-        "he": "מגשי ירקות מפוסלים.",
-        "fr": "Plateaux de légumes sculptés."
       }
     }
   ],

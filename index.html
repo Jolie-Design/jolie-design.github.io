@@ -127,6 +127,7 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
 .cat h2{font-family:var(--serif);font-size:clamp(25px,6.6vw,31px);font-weight:500;line-height:1.2;margin:0}
 .cat .n{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--ink-soft)}
 .cat .teaser{margin:8px auto 0;font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:30em}
+.cat .subl{display:block;margin-top:4px;font-size:14.5px;font-weight:500;color:var(--rose)}
 .cat-foot{margin-top:auto;padding:18px clamp(20px,5vw,28px) 24px;display:flex;justify-content:center}
 .cat-foot .more,.cat-foot .btn{width:100%;max-width:360px;justify-content:center;min-height:48px}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:transparent;color:var(--green);border:1px solid var(--green);text-decoration:none;font-weight:500;font-size:16px;transition:background .2s,color .2s}
@@ -155,6 +156,10 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .sec-head h2{font-family:var(--serif);font-size:clamp(30px,7.4vw,42px);font-weight:500;margin:0;line-height:1.15}
 .sec-intro{margin:12px auto 0;font-size:17.5px;font-weight:400;line-height:1.7;color:var(--ink-soft)}
 .sec-cta{text-align:center;margin-top:clamp(24px,5vw,40px)}
+.subchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:calc(-1*clamp(10px,2vw,20px)) auto clamp(24px,4vw,36px)}
+.subchips a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(30,91,67,.22);text-decoration:none;font-size:15px;font-weight:500;color:var(--green);background:rgba(255,255,255,.5)}
+.subchips a.on{background:var(--green);color:#fff;border-color:var(--green)}
+.item .subt{display:block;font-size:13.5px;font-weight:500;color:var(--rose);margin-bottom:2px}
 .draft-badge{display:inline-block;margin-top:10px;font-weight:500;font-size:12px;letter-spacing:.08em;color:#fff;background:var(--lime);border-radius:999px;padding:3px 10px}
 .grid{display:grid;gap:clamp(20px,4vw,36px) clamp(18px,3vw,30px);grid-template-columns:1fr}
 @media (min-width:620px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -293,6 +298,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
   // photos uploaded from admin.html stay hidden until approved (visible with ?preview=1)
   function items(s){return s.items.filter(function(it){return !it.status||(PREVIEW&&it.status==='pending')})}
   function T(it){var v=it[lang];return (v&&v[0])?v:(it.he||['',''])}
+  function subName(sec,id){var r='';(sec.subs||[]).forEach(function(x){if(x.id===id)r=x[lang]||x.he});return r}
+  function liveSubs(sec){var its=items(sec);return (sec.subs||[]).filter(function(x){return its.some(function(it){return it.sub===x.id})})}
 
   function render(){
     ui=data.ui[lang];
@@ -309,13 +316,14 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     visible().forEach(function(s){tabs.appendChild(el('a',{href:'#'+s.id,'data-sec':s.id,text:(s.navTitle||s.title)[lang]}))});
     // hero category labels
     var hc=document.getElementById('heroCats'); hc.innerHTML=''; hc.setAttribute('aria-label',ui.menu||'');
-    visible().forEach(function(s){hc.appendChild(el('a',{href:'#'+s.id,text:(s.navTitle||s.title)[lang]}))});
+    visible().forEach(function(s){hc.appendChild(el('a',{href:'#'+s.id,text:s.title[lang]}))});
     // home cards: one large cover photo per category
     var cats=document.getElementById('cats'); cats.innerHTML='';
     visible().forEach(function(s,si){
       var its=items(s), n=its.length, cover=null;
       if(n){cover=its[0]; if(s.cover){its.forEach(function(it){if(it.img===s.cover)cover=it})}}
       var hk=[el('h2',{text:s.title[lang]})];
+      if(s.subs&&s.subs.length) hk.push(el('span',{'class':'subl',text:s.subs.map(function(x){return x[lang]||x.he}).join(' · ')}));
       if(n) hk.push(el('span',{'class':'n',text:ui.count.replace('{n}',n)}));
       if(s.teaser&&s.teaser[lang]) hk.push(el('p',{'class':'teaser',text:s.teaser[lang]}));
       var card=el('article',{'class':'cat '+s.id+(cover?' has-cover':''),id:'c-'+s.id});
@@ -343,8 +351,9 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     route(true);
   }
 
-  function buildCat(sec){
+  function buildCat(sec,sub){
     catEl.innerHTML=''; flat=[];
+    var ls=liveSubs(sec); if(!ls.some(function(x){return x.id===sub})) sub='';
     var hasIntro=sec.intro&&sec.intro[lang];
     var back=el('a',{'class':'back',href:'#'},[svg('i-back'),el('span',{text:ui.back})]);
     back.addEventListener('click',function(e){if(fromHome){e.preventDefault();history.back()}});
@@ -353,7 +362,16 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     if(hasIntro) hk.push(el('p',{'class':'sec-intro',text:sec.intro[lang]}));
     else if(sec.teaser&&sec.teaser[lang]) hk.push(el('p',{'class':'sec-intro',text:sec.teaser[lang]}));
     var inner=el('div',{'class':'wrap'},[back,el('div',{'class':'sec-head'},hk)]);
-    var its=items(sec);
+    if(ls.length>1){
+      var chips=el('nav',{'class':'subchips','aria-label':sec.title[lang]});
+      [{id:'',name:ui.all||'הכל'}].concat(ls.map(function(x){return {id:x.id,name:x[lang]||x.he}})).forEach(function(x){
+        var a=el('a',{href:'#'+sec.id+(x.id?'/'+x.id:''),'class':x.id===sub?'on':'',text:x.name});
+        a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();history.replaceState(history.state,'','#'+sec.id+(x.id?'/'+x.id:''));buildCat(sec,x.id)});
+        chips.appendChild(a);
+      });
+      inner.appendChild(chips);
+    }
+    var its=items(sec).filter(function(it){return !sub||it.sub===sub});
     if(its.length){
       var grid=el('div',{'class':its.length===1?'grid single':'grid'});
       its.forEach(function(it){
@@ -363,7 +381,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
           width:'600',height:'600',loading:idx<2?'eager':'lazy',decoding:'async',alt:d?t+' – '+d:t});
         var b=el('button',{type:'button','aria-label':t},[img]); b.addEventListener('click',function(){openLb(idx)});
         var a=waBtn('ask',ui.ask,ui.waMessage.replace('{title}',t)); a.className='ask';
-        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b,el('figcaption',{},[el('h3',{text:t}),d?el('p',{text:d}):null,a].filter(Boolean))]));
+        var st=(ls.length>1&&!sub&&it.sub)?subName(sec,it.sub):'';
+        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b,el('figcaption',{},[st?el('span',{'class':'subt',text:st}):null,el('h3',{text:t}),d?el('p',{text:d}):null,a].filter(Boolean))]));
       });
       inner.appendChild(grid);
     }
@@ -373,10 +392,10 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 
   // ---- router: '' / #about = home, #<section id> = category page
   function route(initial){
-    var id=decodeURIComponent(location.hash.replace(/^#/,'')), sec=findSec(id);
+    var id=decodeURIComponent(location.hash.replace(/^#/,'')), sub=id.split('/')[1]||''; id=id.split('/')[0]; var sec=findSec(id);
     if(sec){
       if(view==='home') {homeY=window.scrollY; fromHome=true;}
-      view=sec.id; buildCat(sec); homeEl.hidden=true; catEl.hidden=false;
+      view=sec.id; buildCat(sec,sub); homeEl.hidden=true; catEl.hidden=false;
       document.title=sec.title[lang]+' · Jolie Design';
       var y=0;
       if(pendingImg){var f=catEl.querySelector('[data-img="'+pendingImg+'"]'); if(f){y=f.getBoundingClientRect().top+window.scrollY-headH()-12; f.classList.add('flash')}}
