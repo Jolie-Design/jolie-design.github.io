@@ -226,11 +226,9 @@ a{color:var(--rose)}
 
 <!-- edit -->
 <div class="sheet" id="edit" hidden><div class="panel">
-  <h2>עריכת שם ותיאור <button class="x" type="button" data-close="edit">×</button></h2>
+  <h2>עריכה <button class="x" type="button" data-close="edit">×</button></h2>
   <label for="eHeN">שם (עברית)</label><input type="text" id="eHeN">
-  <label for="eHeD">תיאור (עברית)</label><textarea id="eHeD"></textarea>
   <label for="eFrN">Nom (français)</label><input type="text" id="eFrN" dir="ltr">
-  <label for="eFrD">Description (français)</label><textarea id="eFrD" dir="ltr"></textarea>
   <label for="eSec">קטגוריה</label><select id="eSec"></select>
   <label for="eSub">תת־קטגוריה</label><select id="eSub"></select>
   <label for="eSize" id="eSizeL">גודל</label><select id="eSize"></select>
@@ -449,14 +447,14 @@ a{color:var(--rose)}
   var editing=null;
   function fillSecSelect(sel,val){sel.innerHTML='';SECS.forEach(function(s){sel.appendChild(el('option',{value:s.id,text:s.he}))});sel.value=val}
   function editOpen(id){var f=findItem(cat,id);if(!f)return;editing=id;var he=f.it.he||['',''],fr=f.it.fr||['',''];
-    $('eHeN').value=he[0]||'';$('eHeD').value=he[1]||'';$('eFrN').value=fr[0]||'';$('eFrD').value=fr[1]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);fillSize($('eSize'),f.sec.id,f.it.size,$('eSizeL'));
+    $('eHeN').value=he[0]||'';$('eFrN').value=fr[0]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);fillSize($('eSize'),f.sec.id,f.it.size,$('eSizeL'));
     var m=$('eMode'),hasOrig=!!(tree&&tree['originals/'+id+'.jpg']);m.hidden=!hasOrig||!!f.it.status;
     m.textContent=f.it.mode==='photo'?'↺ לנסות שוב הסרת רקע':'↺ להציג את התמונה עם הרקע המקורי';
     m.onclick=function(){close('edit');reprocess(id,f.it.mode==='photo'?'cutout':'photo')};
     open('edit')}
   $('eSec').onchange=function(){fillSub($('eSub'),this.value,'');fillSize($('eSize'),this.value,'',$('eSizeL'))};
   $('saveEdit').onclick=function(){
-    var id=editing,v={he:[$('eHeN').value.trim(),$('eHeD').value.trim()],fr:[$('eFrN').value.trim(),$('eFrD').value.trim()],sec:$('eSec').value,sub:$('eSub').hidden?'':$('eSub').value,size:$('eSize').hidden?'':$('eSize').value};
+    var id=editing,v={he:[$('eHeN').value.trim(),''],fr:[$('eFrN').value.trim(),''],sec:$('eSec').value,sub:$('eSub').hidden?'':$('eSub').value,size:$('eSize').hidden?'':$('eSize').value};
     if(!v.he[0]){toast('צריך שם בעברית',true);return}
     close('edit');
     var moved=false;
@@ -500,14 +498,14 @@ a{color:var(--rose)}
       var th=el('div',{'class':'thumb'}), subSel=el('select',{}); u.subSel=subSel; subSel.onchange=function(){u.sub=subSel.value;u.heN.placeholder=defName(u,'he')};
       var sizeSel=el('select',{}), sizeL=el('label',{text:'גודל'}); u.sizeSel=sizeSel; u.sizeL=sizeL; sizeSel.onchange=function(){u.size=sizeSel.value};
       var heN=el('input',{type:'text'}), frN=el('input',{type:'text',dir:'ltr',placeholder:'ex. Bouquet de mariée'}),
-          heD=el('textarea',{placeholder:'תיאור קצר (לא חובה)'}), frD=el('textarea',{dir:'ltr',placeholder:'Description (facultatif)'}), cv=el('input',{type:'checkbox'});
-      u.heN=heN; heN.oninput=function(){u.he=heN.value};frN.oninput=function(){u.fr=frN.value};heD.oninput=function(){u.heD=heD.value};frD.oninput=function(){u.frD=frD.value};
+          cv=el('input',{type:'checkbox'});
+      u.heN=heN; heN.oninput=function(){u.he=heN.value};frN.oninput=function(){u.fr=frN.value};
       cv.onchange=function(){if(cv.checked)ups.forEach(function(o){if(o!==u&&o.cv){o.cv.checked=false;o.cover=false}});u.cover=cv.checked};u.cv=cv;
       u.stText=el('span',{text:'מוכנה להעלאה'}); u.stBar=el('div',{'class':'prog'},[el('i')]); u.stBar.hidden=true;
       var box=el('div',{'class':'up'},[th,
         el('div',{},[el('label',{text:'שם (לא חובה)'}),heN,el('label',{text:'תת־קטגוריה'}),subSel,sizeL,sizeSel]),
         el('div',{'class':'ust'},[u.stText,u.stBar]),
-        el('div',{'class':'row2'},[el('details',{},[el('summary',{text:'+ צרפתית, תיאור ותמונה ראשית'}),el('label',{text:'Nom (français)'}),frN,el('label',{text:'תיאור (עברית)'}),heD,el('label',{text:'Description (français)'}),frD,
+        el('div',{'class':'row2'},[el('details',{},[el('summary',{text:'+ שם בצרפתית ותמונה ראשית'}),el('label',{text:'Nom (français)'}),frN,
             el('label',{'class':'chk'},[cv,document.createTextNode('להציג כתמונה הראשית בדף הבית')])]),
           el('button',{type:'button','class':'rm',text:'הסרה מהרשימה',onclick:function(){if(upRunning)return;ups.splice(ups.indexOf(u),1);box.remove();upCounter();check()}})])]);
       u.box=box; $('ups').appendChild(box);
@@ -581,7 +579,7 @@ a{color:var(--rose)}
         setState(u,'up','מעלה…',0.4);
         var id=u.id||(u.id=base+'-'+Math.random().toString(36).slice(2,7));
         return blobUp(b64).then(function(r){
-          var he=[u.he.trim()||defName(u,'he'),u.heD.trim()], fr=[u.fr.trim()||(u.he.trim()?'':defName(u,'fr')),u.frD.trim()];
+          var he=[u.he.trim()||defName(u,'he'),''], fr=[u.fr.trim()||(u.he.trim()?'':defName(u,'fr')),''];
           u.files={}; u.files['originals/'+id+'.jpg']={sha:r.sha};
           u.files['inbox/'+id+'.json']={text:JSON.stringify({id:id,section:sec,he:he,fr:fr,sub:u.sub||'',size:u.size||'',mode:'cutout',cover:!!u.cover})};
           setState(u,'sent','הועלתה ✓',0.9);
