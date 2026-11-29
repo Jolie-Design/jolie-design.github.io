@@ -99,7 +99,6 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
 @media (hover:hover){.btn:hover{transform:translateY(-1px)}}
 .btn svg{width:20px;height:20px;flex:none}
 .btn.ghost{background:transparent;color:var(--green);border:1px solid rgba(30,91,67,.22);box-shadow:none}
-.hero .btn{margin-top:6px}
 
 /* ---------- category cards (home) ---------- */
 .cats{display:grid;gap:clamp(18px,4vw,28px);padding-bottom:clamp(30px,6vw,56px)}
@@ -227,7 +226,6 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
             <img class="logo" src="brand/logo-520.png" width="520" height="424" alt="Jolie Design · ג׳ולי עיצובים – מגשי פירות מפוסלים, זרי כלה וסדנאות" fetchpriority="high">
           </picture>
         </h1>
-        <a class="btn" id="waTop" href="https://wa.me/972548071343" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a>
       </div>
     </section>
     <div class="wrap">
@@ -294,7 +292,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     document.documentElement.lang=lang; document.documentElement.dir=lang==='he'?'rtl':'ltr';
     document.querySelectorAll('[data-t]').forEach(function(n){var v=ui[n.getAttribute('data-t')];if(v)n.textContent=v});
     var lb=document.getElementById('langBtn'); lb.textContent=ui.switchTo; lb.lang=lang==='he'?'fr':'he';
-    document.getElementById('waTop').href=wa(ui.waGeneral); document.getElementById('waHead').href=wa(ui.waGeneral);
+    document.getElementById('waHead').href=wa(ui.waGeneral);
     ['lbX','lbP','lbN'].forEach(function(id,i){document.getElementById(id).setAttribute('aria-label',[ui.close,ui.prev,ui.next][i])});
     document.getElementById('brand').setAttribute('aria-label','Jolie Design · '+(ui.home||''));
     if(ui.metaDesc) document.getElementById('mdesc').setAttribute('content',ui.metaDesc);
