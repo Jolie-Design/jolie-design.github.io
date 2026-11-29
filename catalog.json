@@ -122,18 +122,6 @@
           "sub": "fruit"
         },
         {
-          "img": "b1-10",
-          "he": [
-            "המתוק – מגש קטן",
-            "סלסלת מלון עם כדורי מלון, ורדים מקלמנטינה ותמרים ממולאים. ל־2–4 אנשים."
-          ],
-          "fr": [
-            "Le Matok – petit plateau",
-            "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."
-          ],
-          "sub": "fruit"
-        },
-        {
           "img": "b1-09",
           "he": [
             "הברכה – מגש בינוני",
@@ -142,6 +130,18 @@
           "fr": [
             "La Braha – plateau moyen",
             "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."
+          ],
+          "sub": "fruit"
+        },
+        {
+          "img": "b1-10",
+          "he": [
+            "המתוק – מגש קטן",
+            "סלסלת מלון עם כדורי מלון, ורדים מקלמנטינה ותמרים ממולאים. ל־2–4 אנשים."
+          ],
+          "fr": [
+            "Le Matok – petit plateau",
+            "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."
           ],
           "sub": "fruit"
         },
