@@ -248,7 +248,52 @@
           "message": "Bonjour Jolie Design, je souhaite des informations sur un bouquet de mariée / un bouquet sur mesure."
         }
       },
-      "items": [],
+      "items": [
+        {
+          "img": "fl-04",
+          "he": [
+            "זר כלה – סחלבים וורדים",
+            "סחלבים לבנים וורדים בוורוד עדין, כרוכים בתחרה."
+          ],
+          "fr": [
+            "Bouquet de mariée – orchidées et roses",
+            "Orchidées blanches et roses poudrées, liées de dentelle."
+          ]
+        },
+        {
+          "img": "fl-01",
+          "he": [
+            "זר ירוק-לבן עם ירקות",
+            "חרציות, ליזיאנתוס ולוע הארי לצד פלפלים, שום, ארטישוק ולימון."
+          ],
+          "fr": [
+            "Bouquet vert et blanc aux légumes",
+            "Chrysanthèmes, lisianthus et mufliers, avec piments, ail, artichaut et citron."
+          ]
+        },
+        {
+          "img": "fl-02",
+          "he": [
+            "סידור פלפלים ולימונים",
+            "פלפל ירוק, לימונים וחרציות ירוקות ולבנות על מצע עלי קיסוס."
+          ],
+          "fr": [
+            "Composition piments et citrons",
+            "Poivron vert, citrons et chrysanthèmes vert et blanc sur un lit de lierre."
+          ]
+        },
+        {
+          "img": "fl-03",
+          "he": [
+            "סידור יד בודהה",
+            "פרי יד בודהה, צלוזיה, לוע הארי ואלסטרומריה באגרטל קרמיקה."
+          ],
+          "fr": [
+            "Composition main de Bouddha",
+            "Main de Bouddha, célosie, mufliers et alstroemères dans un vase en céramique."
+          ]
+        }
+      ],
       "navTitle": {
         "he": "זרים",
         "fr": "Bouquets"
