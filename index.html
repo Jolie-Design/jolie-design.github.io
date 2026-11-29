@@ -288,8 +288,11 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 
   var head=document.getElementById('head'), tabs=document.getElementById('tabs');
   var homeEl=document.getElementById('home'), catEl=document.getElementById('catView');
-  function visible(){return data.sections.filter(function(s){return (!s.draft||PREVIEW)&&(s.items.length||(s.intro&&s.intro[lang]))})}
+  function visible(){return data.sections.filter(function(s){return (!s.draft||PREVIEW)&&(items(s).length||(s.intro&&s.intro[lang]))})}
   function findSec(id){var v=visible();for(var i=0;i<v.length;i++)if(v[i].id===id)return v[i];return null}
+  // photos uploaded from admin.html stay hidden until approved (visible with ?preview=1)
+  function items(s){return s.items.filter(function(it){return !it.status||(PREVIEW&&it.status==='pending')})}
+  function T(it){var v=it[lang];return (v&&v[0])?v:(it.he||['',''])}
 
   function render(){
     ui=data.ui[lang];
@@ -310,14 +313,14 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     // home cards: one large cover photo per category
     var cats=document.getElementById('cats'); cats.innerHTML='';
     visible().forEach(function(s,si){
-      var n=s.items.length, cover=null;
-      if(n){cover=s.items[0]; if(s.cover){s.items.forEach(function(it){if(it.img===s.cover)cover=it})}}
+      var its=items(s), n=its.length, cover=null;
+      if(n){cover=its[0]; if(s.cover){its.forEach(function(it){if(it.img===s.cover)cover=it})}}
       var hk=[el('h2',{text:s.title[lang]})];
       if(n) hk.push(el('span',{'class':'n',text:ui.count.replace('{n}',n)}));
       if(s.teaser&&s.teaser[lang]) hk.push(el('p',{'class':'teaser',text:s.teaser[lang]}));
       var card=el('article',{'class':'cat '+s.id+(cover?' has-cover':''),id:'c-'+s.id});
       if(cover){
-        var t=cover[lang][0], src='images/'+cover.img;
+        var t=T(cover)[0], src='images/'+cover.img;
         var img=el('img',{src:src+'-600.webp',srcset:src+'-600.webp 600w, '+src+'-1200.webp 1200w',sizes:'(min-width:760px) 380px, 88vw',
           width:'600',height:'600',loading:si===0?'eager':'lazy',decoding:'async',alt:t});
         card.appendChild(el('a',{'class':'cover',href:'#'+s.id,'aria-label':s.title[lang]},[el('span',{'class':'ph'},[img])]));
@@ -350,16 +353,17 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     if(hasIntro) hk.push(el('p',{'class':'sec-intro',text:sec.intro[lang]}));
     else if(sec.teaser&&sec.teaser[lang]) hk.push(el('p',{'class':'sec-intro',text:sec.teaser[lang]}));
     var inner=el('div',{'class':'wrap'},[back,el('div',{'class':'sec-head'},hk)]);
-    if(sec.items.length){
-      var grid=el('div',{'class':sec.items.length===1?'grid single':'grid'});
-      sec.items.forEach(function(it){
-        var idx=flat.length, t=it[lang][0], d=it[lang][1]; flat.push({img:it.img,t:t});
+    var its=items(sec);
+    if(its.length){
+      var grid=el('div',{'class':its.length===1?'grid single':'grid'});
+      its.forEach(function(it){
+        var idx=flat.length, t=T(it)[0], d=T(it)[1]; flat.push({img:it.img,t:t});
         var src='images/'+it.img;
         var img=el('img',{src:src+'-600.webp',srcset:src+'-600.webp 600w, '+src+'-1200.webp 1200w',sizes:'(min-width:980px) 360px, (min-width:620px) 46vw, 92vw',
-          width:'600',height:'600',loading:idx<2?'eager':'lazy',decoding:'async',alt:t+' – '+d});
+          width:'600',height:'600',loading:idx<2?'eager':'lazy',decoding:'async',alt:d?t+' – '+d:t});
         var b=el('button',{type:'button','aria-label':t},[img]); b.addEventListener('click',function(){openLb(idx)});
         var a=waBtn('ask',ui.ask,ui.waMessage.replace('{title}',t)); a.className='ask';
-        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b,el('figcaption',{},[el('h3',{text:t}),el('p',{text:d}),a])]));
+        grid.appendChild(el('figure',{'class':'item','data-img':it.img},[b,el('figcaption',{},[el('h3',{text:t}),d?el('p',{text:d}):null,a].filter(Boolean))]));
       });
       inner.appendChild(grid);
     }
