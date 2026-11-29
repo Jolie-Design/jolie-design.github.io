@@ -30,7 +30,8 @@
       "metaDesc": "עשר שנים של אומנות בפירות ובפרחים: מגשים מעוצבים, זרי כלה ועיצוב בפרחים, סדנאות – בעבודת יד ובאהבה. 054-807-1343",
       "tagline": "עשר שנים של אומנות בפירות ובפרחים – ג׳והנה ונטלי מעצבות את השמחה שלכם, בעבודת יד ובאהבה",
       "aboutLink": "להכיר אותנו",
-      "all": "הכל"
+      "all": "הכל",
+      "moreItems": "עוד מגשים"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -62,7 +63,8 @@
       "metaDesc": "Dix ans d’art du fruit et de la fleur : plateaux sculptés, bouquets de mariée et créations florales, ateliers – faits main et avec amour, en Israël. 054-807-1343",
       "tagline": "Dix ans d'art du fruit et de la fleur – Johanna et Nathalie subliment vos moments de joie, faits main et avec amour",
       "aboutLink": "Découvrir qui nous sommes",
-      "all": "Tout"
+      "all": "Tout",
+      "moreItems": "Autres plateaux"
     }
   },
   "sections": [
@@ -131,7 +133,8 @@
             "La Braha – plateau moyen",
             "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "b1-10",
@@ -143,7 +146,8 @@
             "Le Matok – petit plateau",
             "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "s"
         },
         {
           "img": "b1-08",
@@ -155,19 +159,21 @@
             "Le Shefa – grand plateau",
             "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "b1-07",
           "he": [
             "מגש ענק",
-            "ורד מלון, רימונים, פירות יבשים ופירות העונה, לאירועים גדולים."
+            "ורד מלון, רימונים, פירות יבשים ופירות העונה, ל־12–15 אנשים."
           ],
           "fr": [
             "Le plateau géant",
-            "Rose de melon, grenade, fruits secs et fruits de saison, pour les grandes réceptions."
+            "Rose de melon, grenade, fruits secs et fruits de saison, pour 12 à 15 personnes."
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "xl"
         },
         {
           "img": "platter-12",
@@ -242,7 +248,45 @@
           "fr": "Plateaux de légumes"
         }
       ],
-      "cover": "b1-01"
+      "cover": "b1-01",
+      "sizes": [
+        {
+          "id": "s",
+          "he": "קטן",
+          "fr": "Petit",
+          "note": {
+            "he": "ל־2–4 אנשים",
+            "fr": "Pour 2 à 4 personnes"
+          }
+        },
+        {
+          "id": "m",
+          "he": "בינוני",
+          "fr": "Moyen",
+          "note": {
+            "he": "ל־5–7 אנשים",
+            "fr": "Pour 5 à 7 personnes"
+          }
+        },
+        {
+          "id": "l",
+          "he": "גדול",
+          "fr": "Grand",
+          "note": {
+            "he": "ל־8–10 אנשים",
+            "fr": "Pour 8 à 10 personnes"
+          }
+        },
+        {
+          "id": "xl",
+          "he": "ענק",
+          "fr": "Géant",
+          "note": {
+            "he": "ל־12–15 אנשים",
+            "fr": "Pour 12 à 15 personnes"
+          }
+        }
+      ]
     },
     {
       "id": "flowers",
