@@ -21,7 +21,7 @@
       "draft": "טיוטה",
       "contactTab": "צור קשר",
       "menu": "קטגוריות",
-      "heroKicker": "עיצוב בפירות ובפרחים"
+      "aboutTab": "מי אנחנו"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -44,7 +44,7 @@
       "draft": "BROUILLON",
       "contactTab": "Contact",
       "menu": "Catégories",
-      "heroKicker": "L'art des fruits et des fleurs"
+      "aboutTab": "À propos"
     }
   },
   "sections": [
