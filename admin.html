@@ -58,6 +58,8 @@ main{max-width:720px;margin:0 auto;padding:14px 16px}
 .acts button.pri{background:var(--green);color:#fff;border-color:var(--green)}
 .acts button.del{color:var(--err)}
 .acts button:disabled{opacity:.4}
+.acts button.cov.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:600;cursor:default}
+.acts button.cov:not(.on){color:var(--green)}
 .empty{text-align:center;color:var(--soft);padding:28px 10px}
 .fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--green);color:#fff;font-size:17px;font-weight:600;box-shadow:0 12px 28px -12px rgba(30,91,67,.7);display:flex;align-items:center;gap:8px}
 .fab svg{width:22px;height:22px}
@@ -300,14 +302,13 @@ a{color:var(--rose)}
     renderSegs();
     var sec=secOf(cat,cur), list=$('list'); list.innerHTML='';
     var cov=coverOf(sec), items=sec.items;
-    $('hint').textContent = items.length ? 'התמונה המסומנת "ראשית" מופיעה בדף הבית. הסדר כאן הוא הסדר באתר.' : '';
+    $('hint').textContent = items.length ? '"התמונה הראשית" היא זו שמופיעה בדף הבית. הסדר כאן הוא הסדר באתר.' : '';
     if(!items.length){list.appendChild(el('div',{'class':'empty',text:'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
     items.forEach(function(it,i){
       var st=it.status, he=it.he||['',''], fr=it.fr||['',''];
       var th=el('div',{'class':'th'},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:'lazy'}) ]);
       if(st && tree['originals/'+it.img+'.jpg']) th.appendChild(el('img',{'class':'orig',src:RAW+'originals/'+it.img+'.jpg',alt:'מקור'}));
       var badges=el('div',{'class':'badges'});
-      if(!st && it.img===cov) badges.appendChild(el('span',{'class':'b cover',text:'★ ראשית'}));
       if(st==='pending') badges.appendChild(el('span',{'class':'b pend',text:'ממתין לאישור'}));
       if(st==='error') badges.appendChild(el('span',{'class':'b errb',text:'העיבוד נכשל'}));
       if(it.sub&&subName(cur,it.sub)) badges.appendChild(el('span',{'class':'b',text:subName(cur,it.sub)}));
@@ -321,7 +322,9 @@ a{color:var(--rose)}
       } else if(st==='error'){
         if(hasOrig) acts.appendChild(el('button',{type:'button','class':'pri',text:'להשתמש בתמונה עם הרקע',onclick:function(){reprocess(it.img,'photo')}}));
       } else {
-        acts.appendChild(el('button',{type:'button',text:'★ ראשית',disabled:it.img===cov?'':null,onclick:function(){setCover(it.img)}}));
+        var isCov=it.img===cov;
+        acts.appendChild(isCov?el('button',{type:'button','class':'cov on','aria-pressed':'true',text:'★ התמונה הראשית'})
+          :el('button',{type:'button','class':'cov','aria-pressed':'false',text:'☆ לקבוע כראשית',onclick:function(){setCover(it.img)}}));
         acts.appendChild(el('button',{type:'button',text:'↑','aria-label':'למעלה',onclick:function(){move(it.img,-1)}}));
         acts.appendChild(el('button',{type:'button',text:'↓','aria-label':'למטה',onclick:function(){move(it.img,1)}}));
         if(hasOrig) acts.appendChild(el('button',{type:'button',text:it.mode==='photo'?'הסרת רקע':'עם רקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
@@ -505,7 +508,7 @@ a{color:var(--rose)}
   // ---------- login: username + password unlock the GitHub key, stored encrypted in admin-auth.json
   var AUTH_PATH='admin-auth.json', ITER=600000, user='';
   try{user=localStorage.getItem('jd-admin-user')||''}catch(e){}
-  $('tokLink').href='https://github.com/settings/personal-access-tokens/new?name='+encodeURIComponent('Jolie Design admin')+'&description='+encodeURIComponent('admin.html photo uploads')+'&target_name=Jolie-Design&expires_in=none&contents=write';
+  $('tokLink').href='https://github.com/settings/personal-access-tokens/new?name='+encodeURIComponent('Jolie Design admin')+'&description='+encodeURIComponent('admin.html photo uploads')+'&target_name=Jolie-Design&expires_in=365&contents=write';
   function b64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
   function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   function normUser(u){return String(u||'').trim().toLowerCase()}
@@ -556,7 +559,8 @@ a{color:var(--rose)}
   $('setupClose').addEventListener('click',function(){if(!token)setTimeout(function(){goLogin()},0)});
   $('saveUser').onclick=function(){
     var name=normUser($('nu').value), pw=$('np').value, btn=this;
-    if(!/^[a-z0-9._-]{2,30}$/.test(name)){toast('שם משתמש באנגלית/מספרים, בלי רווחים',true);return}
+    if(!name){toast('הקלידו שם משתמש (למשל johanna)',true);$('nu').focus();return}
+    if(!/^[a-z0-9._-]{2,30}$/.test(name)){toast('שם משתמש באותיות אנגליות ומספרים בלבד, בלי רווחים',true);return}
     if(pw.length<10){toast('הסיסמה צריכה לפחות 10 תווים',true);return}
     if(pw!==$('np2').value){toast('הסיסמאות לא זהות',true);return}
     var first=!token, t=first?$('tok').value.trim():token;
