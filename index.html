@@ -65,6 +65,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .head.scrolled{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(30,91,67,.35)}
 .bar{display:flex;align-items:center;gap:10px;height:60px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-inline-end:auto;min-width:0}
+.hacts{display:flex;align-items:center;gap:10px;flex:none}
 .brand img{width:54px;height:54px;filter:drop-shadow(0 3px 4px rgba(30,91,67,.12))}
 @media (min-width:900px){.brand img{width:60px;height:60px}}
 .lang{font:500 13.5px/1 "Bricolage Grotesque",sans-serif;color:var(--green);background:transparent;border:1px solid rgba(30,91,67,.22);
@@ -81,15 +82,15 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
 .tabs a.on{background:var(--green);color:#fff;border-color:var(--green)}
 @media (min-width:900px){
   :root{--head-h:72px}
-  .head .wrap{display:flex;align-items:center;gap:18px;height:72px}
+  /* three columns: logo | tabs (truly centred on the page) | language + WhatsApp */
+  .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:18px;height:72px}
   .bar{display:contents}
-  .brand{order:0;margin-inline-end:0}
+  .brand{grid-column:1;grid-row:1;justify-self:start;margin:0}
   body{padding-top:72px}
-  .tabs{order:1;flex:1;justify-content:center;margin:0;padding:0;max-height:none}
+  .tabs{grid-column:2;grid-row:1;justify-content:center;margin:0;padding:0;max-height:none}
   .head:not(.tabs-on) .tabs{max-height:none;padding:0;visibility:hidden}
   .tabs a{flex:0 0 auto;padding:0 16px}
-  .lang{order:2}
-  .wa-round{order:3}
+  .hacts{grid-column:3;grid-row:1;justify-self:end}
 }
 
 /* ---------- hero (compact: the categories are the content) ---------- */
@@ -177,8 +178,8 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
   font-size:14.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
 .subchips a.on{background:#fff;color:var(--green);font-weight:600;box-shadow:0 1px 2px rgba(30,91,67,.12),0 2px 8px -2px rgba(30,91,67,.18)}
 @media (hover:hover){.subchips a:not(.on):hover{color:var(--green);background:rgba(255,255,255,.45)}}
-@media (max-width:380px){.subchips a{padding:0 11px;font-size:14px}}
-@media (max-width:340px){.subchips{padding:3px}.subchips a{padding:0 8px;font-size:13.5px}}
+@media (max-width:420px){.subchips a{padding:0 10px;font-size:14px}}
+@media (max-width:340px){.subchips{padding:3px}.subchips a{padding:0 7px;font-size:13px}}
 .item .subt{display:block;font-size:13.5px;font-weight:500;color:var(--rose);margin-bottom:2px}
 .draft-badge{display:inline-block;margin-top:10px;font-weight:500;font-size:12px;letter-spacing:.08em;color:#fff;background:var(--lime);border-radius:999px;padding:3px 10px}
 .soon{text-align:center;color:var(--ink-soft);font-size:16px;max-width:26em;margin:8px auto 6px}
@@ -242,8 +243,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="#" id="brand" aria-label="Jolie Design"><img src="brand/icon-192.png" srcset="brand/icon-192.png 1x, brand/icon-512.png 2x" width="54" height="54" alt="Jolie Design"></a>
-      <button class="lang" id="langBtn" type="button" lang="fr">Français</button>
-      <a class="wa-round" id="waHead" href="https://wa.me/972548071343" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a>
+      <div class="hacts"><button class="lang" id="langBtn" type="button" lang="fr">Français</button>
+      <a class="wa-round" id="waHead" href="https://wa.me/972548071343" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a></div>
     </div>
     <nav class="tabs" id="tabs" aria-label=""></nav>
   </div>
@@ -393,7 +394,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     var inner=el('div',{'class':'wrap'},[back,el('div',{'class':'sec-head'},hk)]);
     if(allSubs.length>1){
       var chips=el('nav',{'class':'subchips','aria-label':sec.title[lang]});
-      [{id:'',name:ui.all||'הכל'}].concat(allSubs.map(function(x){return {id:x.id,name:x[lang]||x.he}})).forEach(function(x){
+      [{id:'',name:ui.all||'הכל'}].concat(allSubs.map(function(x){return {id:x.id,name:(x.short&&x.short[lang])||x[lang]||x.he}})).forEach(function(x){
         var a=el('a',{href:'#'+sec.id+(x.id?'/'+x.id:''),'class':x.id===sub?'on':'',text:x.name});
         a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();history.replaceState(history.state,'','#'+sec.id+(x.id?'/'+x.id:''));buildCat(sec,x.id)});
         chips.appendChild(a);

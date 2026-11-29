@@ -244,12 +244,18 @@
         {
           "id": "fruit",
           "he": "מגשי פירות",
-          "fr": "Plateaux de fruits"
+          "fr": "Plateaux de fruits",
+          "short": {
+            "fr": "Fruits"
+          }
         },
         {
           "id": "veg",
           "he": "מגשי ירקות",
-          "fr": "Plateaux de légumes"
+          "fr": "Plateaux de légumes",
+          "short": {
+            "fr": "Légumes"
+          }
         }
       ],
       "cover": "b1-03",
@@ -312,11 +318,11 @@
       },
       "cta": {
         "he": {
-          "label": "לשאול על גילוף בהזמנה אישית",
+          "label": "לשאול על גילוף אישי",
           "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על גילוף אומנותי בהזמנה אישית."
         },
         "fr": {
-          "label": "Demander une sculpture sur mesure",
+          "label": "Demander une sculpture",
           "message": "Bonjour Jolie Design, je souhaite des informations sur une sculpture artistique sur mesure."
         }
       },
@@ -404,17 +410,26 @@
         {
           "id": "bridal",
           "he": "זר כלה",
-          "fr": "Bouquet de mariée"
+          "fr": "Bouquet de mariée",
+          "short": {
+            "fr": "Mariée"
+          }
         },
         {
           "id": "design",
           "he": "עיצוב בפרחים",
-          "fr": "Compositions florales"
+          "fr": "Compositions florales",
+          "short": {
+            "fr": "Compositions"
+          }
         },
         {
           "id": "designer",
           "he": "זר מעוצב",
-          "fr": "Bouquets de créateur"
+          "fr": "Bouquets de créateur",
+          "short": {
+            "fr": "Créateur"
+          }
         }
       ]
     },
