@@ -90,6 +90,11 @@ input[type=text],input[type=password],select,textarea{width:100%;font-size:16px;
 textarea{min-height:70px;resize:vertical}
 input[dir=ltr]{text-align:left}
 .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed rgba(30,91,67,.3);border-radius:18px;padding:22px;text-align:center;background:#fff;cursor:pointer}
+.pastebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:10px;border-radius:14px;border:1px solid rgba(30,91,67,.22);background:#fff;color:var(--green);font-size:15.5px;font-weight:500}
+.pastebtn svg{width:20px;height:20px}
+.pastezone{margin-top:10px;min-height:70px;border:2px dashed var(--rose);border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:14.5px;-webkit-user-select:text;user-select:text;outline:none;padding:10px}
+.pastezone:empty::before{content:"לחיצה ארוכה כאן ← הדבק";opacity:.8}
+.pastezone img{display:none}
 .pick svg{width:34px;height:34px}
 .pick input{position:absolute;width:1px;height:1px;opacity:0}
 .upbar{position:sticky;bottom:0;background:var(--cream);padding:12px 0 2px;margin-top:10px;border-top:1px solid var(--line)}
@@ -207,6 +212,8 @@ a{color:var(--rose)}
     <span class="note" style="margin:0">עד 20 תמונות בכל פעם · שם לכל תמונה לא חובה</span>
     <input type="file" id="files" accept="image/*" multiple>
   </label>
+  <button type="button" class="pastebtn" id="pasteBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4h6v3H9zM8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>הדבקת תמונה שהעתקתם</button>
+  <div class="pastezone" id="pasteZone" contenteditable="true" hidden aria-label="אזור הדבקה"></div>
   <div id="ups"></div>
   <div class="upbar" id="upbar" hidden>
     <div class="upbar-t"><b id="upCount"></b><span id="upStage"></span></div>
@@ -466,7 +473,7 @@ a{color:var(--rose)}
   function upCounter(){var c=$('upCounter');if(!c){c=el('p',{'class':'counter',id:'upCounter'});$('ups').parentNode.insertBefore(c,$('ups'))}
     c.textContent=ups.length?ups.length+' תמונות נבחרו'+(ups.length>=MAXUP?' (המקסימום)':''):'';c.hidden=!ups.length;
     $('pickT').textContent=ups.length?'הוספת עוד תמונות':'בחירת תמונות מהגלריה'}
-  function resetUpload(){ups=[];$('ups').innerHTML='';$('upbar').hidden=true;$('upNote').hidden=false;$('doUpload').textContent='העלאה';upCounter();check()}
+  function resetUpload(){$('pasteZone').hidden=true;ups=[];$('ups').innerHTML='';$('upbar').hidden=true;$('upNote').hidden=false;$('doUpload').textContent='העלאה';upCounter();check()}
   function fillUpSub(){var sec=$('upSec').value;fillSub($('upSub'),sec,'');var has=!$('upSub').hidden;$('upSubL').hidden=!has;
     fillSize($('upSize'),sec,'',$('upSizeL'));var hz=!$('upSize').hidden;
     ups.forEach(function(u){if(u.state==='done')return;fillSub(u.subSel,sec,$('upSub').value);u.sub=has?u.subSel.value:'';
@@ -483,8 +490,9 @@ a{color:var(--rose)}
   }
   function setState(u,state,text,frac){u.state=state;u.box.className='up'+(state==='done'?' ok':state==='error'?' bad':'')+(upRunning||state==='done'?' lock':'');
     u.stText.textContent=text||'';u.stBar.hidden=!(frac>0&&frac<1);u.stBar.firstChild.style.width=Math.round((frac||0)*100)+'%';u.frac=state==='done'?1:(frac||0);upProgress()}
-  $('files').addEventListener('change',function(){
-    var picked=[].slice.call(this.files), room=MAXUP-ups.length; this.value='';
+  $('files').addEventListener('change',function(){var f=[].slice.call(this.files);this.value='';addFiles(f)});
+  function addFiles(picked){
+    var room=MAXUP-ups.length;
     if(picked.length>room){toast('אפשר עד '+MAXUP+' תמונות בכל העלאה – נוספו '+Math.max(room,0)+' הראשונות',true);picked=picked.slice(0,Math.max(room,0))}
     var sec=$('upSec').value;
     picked.reduce(function(p,file){return p.then(function(){
@@ -508,6 +516,31 @@ a{color:var(--rose)}
       upCounter(); check();
       return thumbOf(file).then(function(d){if(d)th.style.backgroundImage='url('+d+')'});
     })},Promise.resolve());
+  }
+  // ---- paste a copied image (iPhone: copy an image anywhere, then tap the button)
+  function pastedFile(blob,i){var ext=(blob.type.split('/')[1]||'png').replace('jpeg','jpg');
+    try{return new File([blob],'pasted-'+Date.now()+'-'+i+'.'+ext,{type:blob.type})}catch(e){blob.name='pasted.'+ext;return blob}}
+  function takeClipboardData(dt){var out=[];if(!dt)return out;
+    [].forEach.call(dt.items||[],function(it,i){if(it.kind==='file'&&/^image\//.test(it.type)){var f=it.getAsFile();if(f)out.push(f.name&&!/^image\.\w+$/.test(f.name)?f:pastedFile(f,i))}});
+    if(!out.length)[].forEach.call(dt.files||[],function(f){if(/^image\//.test(f.type))out.push(f)});
+    return out}
+  function showPasteZone(){var z=$('pasteZone');z.hidden=false;z.textContent='';z.focus();toast('לחיצה ארוכה על המסגרת ← "הדבק"')}
+  $('pasteBtn').onclick=function(){
+    if(upRunning)return;
+    if(!(navigator.clipboard&&navigator.clipboard.read)){showPasteZone();return}
+    navigator.clipboard.read().then(function(items){
+      var ps=[];items.forEach(function(item,i){var t=(item.types||[]).filter(function(x){return /^image\//.test(x)})[0];if(t)ps.push(item.getType(t).then(function(b){return pastedFile(b,i)}))});
+      if(!ps.length){toast('אין תמונה בהעתקה. העתיקו תמונה (לחיצה ארוכה ← העתק) ונסו שוב',true);return}
+      return Promise.all(ps).then(function(fs){addFiles(fs);toast(fs.length>1?fs.length+' תמונות הודבקו ✓':'התמונה הודבקה ✓')});
+    }).catch(function(e){console.warn(e);showPasteZone()});
+  };
+  $('pasteZone').addEventListener('input',function(){this.innerHTML=''});
+  document.addEventListener('paste',function(e){
+    if($('upload').hidden||upRunning)return;
+    var t=e.target; if(t&&t.tagName==='INPUT'&&t.type==='text'||t&&t.tagName==='TEXTAREA')return; // normal text paste
+    var fs=takeClipboardData(e.clipboardData);
+    if(fs.length){e.preventDefault();addFiles(fs);toast(fs.length>1?fs.length+' תמונות הודבקו ✓':'התמונה הודבקה ✓');$('pasteZone').hidden=true}
+    else if(t&&t.id==='pasteZone'){e.preventDefault();toast('אין תמונה בהעתקה',true)}
   });
   function check(){var todo=ups.filter(function(u){return u.state!=='done'}).length;$('doUpload').disabled=upRunning||!todo;
     if(!upRunning)$('doUpload').textContent=todo?(ups.some(function(u){return u.state==='error'})?'ניסיון חוזר ('+todo+')':'העלאת '+todo+' תמונות'):'העלאה'}
