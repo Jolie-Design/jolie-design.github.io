@@ -23,7 +23,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .top{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 16px 0}
 .top .row{display:flex;align-items:center;gap:10px;height:56px}
 .top img{width:40px;height:40px}
-.top h1{font:500 21px/1 "Frank Ruhl Libre",serif;margin:0;flex:1}
+.top h1{font:500 21px/1 "Frank Ruhl Libre",serif;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.top h1{font-size:19px}.top .row:has(.savest:not([hidden])) h1{display:none}.top .row:has(.savest:not([hidden])) .savest{margin-inline-end:auto}}
 .ghost{border:1px solid var(--line);background:transparent;border-radius:999px;height:36px;padding:0 12px;font-size:14px}
 .segs{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
 .segs::-webkit-scrollbar{display:none}
@@ -53,8 +54,21 @@ main{max-width:720px;margin:0 auto;padding:14px 16px}
 .b.cover{background:var(--green);color:#fff}
 .b.pend{background:#F7E2AE;color:#6B4400}
 .b.errb{background:#F6D3CF;color:var(--err)}
-.acts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px}
-.acts button{height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;display:inline-flex;align-items:center;gap:4px}
+.acts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts.row1{flex-wrap:nowrap}
+.acts button{height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;flex:none;transition:background .15s,color .15s,transform .1s}
+.acts button:active{transform:scale(.96)}
+.acts .ic{width:38px;padding:0;font-size:16px}
+.acts .sp{flex:1;min-width:0}
+@media (max-width:360px){.acts button{padding:0 9px;font-size:13.5px}.acts .ic{width:34px}}
+.it{transition:opacity .2s}
+.it.saving{opacity:.75}
+.savest{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;font-size:13.5px;font-weight:500;background:#FFF6E5;color:#6B4400;white-space:nowrap}
+.savest .spin{width:13px;height:13px;border-width:2px}
+.savest.ok{background:#EAF4EC;color:#1E5B43}
+.savest.err{background:#FCE9E7;color:var(--err)}
+.it.flash{animation:fl 1.2s ease}
+@keyframes fl{0%{box-shadow:0 0 0 3px rgba(30,91,67,.35)}100%{box-shadow:0 0 0 3px rgba(30,91,67,0)}}
 .acts button.pri{background:var(--green);color:#fff;border-color:var(--green)}
 .acts button.del{color:var(--err)}
 .acts button:disabled{opacity:.4}
@@ -119,6 +133,7 @@ a{color:var(--rose)}
   <div class="row">
     <img src="brand/icon-192.png" alt="">
     <h1>ניהול הקטלוג</h1>
+    <span class="savest" id="saveSt" hidden></span>
     <a class="ghost" id="viewSite" href="index.html?preview=1" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">לאתר</a>
     <button class="ghost" id="setBtn" type="button" aria-label="הגדרות">⚙︎</button>
   </div>
@@ -208,6 +223,7 @@ a{color:var(--rose)}
   <label for="eSec">קטגוריה</label><select id="eSec"></select>
   <label for="eSub">תת־קטגוריה</label><select id="eSub"></select>
   <button class="big" id="saveEdit" type="button">שמירה</button>
+  <button class="rm" id="eMode" type="button" style="color:var(--green);margin-top:14px"></button>
 </div></div>
 
 <div class="toast" id="toast" hidden></div>
@@ -317,23 +333,23 @@ a{color:var(--rose)}
       var acts=el('div',{'class':'acts'});
       var hasOrig=!!tree['originals/'+it.img+'.jpg'];
       if(st==='pending'){
-        acts.appendChild(el('button',{type:'button','class':'pri',text:'✓ אישור ופרסום',onclick:function(){approve(it.img)}}));
-        if(hasOrig) acts.appendChild(el('button',{type:'button',text:it.mode==='photo'?'לנסות הסרת רקע':'להשאיר עם הרקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
+        acts.appendChild(el('button',{type:'button','class':'pri',text:'✓ לפרסם',onclick:function(){approve(it.img)}}));
+        if(hasOrig) acts.appendChild(el('button',{type:'button',text:it.mode==='photo'?'הסרת רקע':'עם הרקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
       } else if(st==='error'){
         if(hasOrig) acts.appendChild(el('button',{type:'button','class':'pri',text:'להשתמש בתמונה עם הרקע',onclick:function(){reprocess(it.img,'photo')}}));
       } else {
-        var isCov=it.img===cov;
-        acts.appendChild(isCov?el('button',{type:'button','class':'cov on','aria-pressed':'true',text:'★ התמונה הראשית'})
-          :el('button',{type:'button','class':'cov','aria-pressed':'false',text:'☆ לקבוע כראשית',onclick:function(){setCover(it.img)}}));
-        acts.appendChild(el('button',{type:'button',text:'↑','aria-label':'למעלה',onclick:function(){move(it.img,-1)}}));
-        acts.appendChild(el('button',{type:'button',text:'↓','aria-label':'למטה',onclick:function(){move(it.img,1)}}));
-        if(hasOrig) acts.appendChild(el('button',{type:'button',text:it.mode==='photo'?'הסרת רקע':'עם רקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
+        var isCov=it.img===cov; acts.className='acts row1';
+        acts.appendChild(isCov?el('button',{type:'button','class':'cov on','aria-pressed':'true',text:'★ ראשית'})
+          :el('button',{type:'button','class':'cov','aria-pressed':'false',text:'☆ ראשית','aria-label':'לקבוע כתמונה ראשית',onclick:function(){setCover(it.img)}}));
+        acts.appendChild(el('button',{type:'button','class':'ic',text:'↑','aria-label':'למעלה',disabled:i===0?'':null,onclick:function(){move(it.img,-1)}}));
+        acts.appendChild(el('button',{type:'button','class':'ic',text:'↓','aria-label':'למטה',disabled:i===items.length-1?'':null,onclick:function(){move(it.img,1)}}));
+        acts.appendChild(el('span',{'class':'sp'}));
       }
       acts.appendChild(el('button',{type:'button',text:'עריכה',onclick:function(){editOpen(it.img)}}));
       acts.appendChild(el('button',{type:'button','class':'del',text:'מחיקה',onclick:function(){remove(it.img)}}));
-      list.appendChild(el('div',{'class':'it'+(st?' '+st:'')},[th,info,acts]));
+      list.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(savingIds[it.img]?' saving':'')+(flashId===it.img?' flash':''),'data-img':it.img},[th,info,acts]));
     });
-    banner();
+    banner(); flashId=null;
   }
   function banner(){
     var b=$('banner'), pend=0; cat.sections.forEach(function(s){s.items.forEach(function(it){if(it.status==='pending')pend++})});
@@ -353,39 +369,80 @@ a{color:var(--rose)}
   function startPoll(){if(pollT)return;pollT=setInterval(function(){if(busy||document.hidden)return;loadState().then(render).catch(function(){})},15000)}
   function stopPoll(){clearInterval(pollT);pollT=null}
 
-  // ---------- actions
-  function run(label,fn){
-    if(busy) return; busy=true; toast(label+'…');
-    return fn().then(function(){toast('נשמר ✓ (האתר מתעדכן תוך כדקה)');return loadState()}).then(render)
-      .catch(function(e){console.error(e);toast(e.auth?e.message:'משהו השתבש: '+e.message,true);if(e.auth)goLogin('הכניסה פגה – היכנסו שוב')})
+  // ---------- actions: change the screen at once, save in the background (queued, one quick API round-trip per change)
+  var saveQ=Promise.resolve(), pendingSaves=0, savingIds={}, flashId=null, stT=null;
+  function saveState(state,text){var b=$('saveSt');clearTimeout(stT);b.hidden=false;b.className='savest'+(state==='ok'?' ok':state==='err'?' err':'');b.innerHTML='';
+    if(state==='busy')b.appendChild(el('span',{'class':'spin'}));b.appendChild(document.createTextNode(text));
+    if(state==='ok')stT=setTimeout(function(){b.hidden=true},2500)}
+  function saveCatalog(message,mutate,attempt){ // 2 calls: read catalog (with its version) + write it back; retried on conflicts
+    attempt=attempt||0;
+    return gh('/contents/catalog.json?ref='+BRANCH+'&t='+Date.now()).then(function(f){
+      var c=JSON.parse(utf8b64(f.content)); mutate(c);
+      return gh('/contents/catalog.json',{method:'PUT',body:{message:message,content:b64utf8(JSON.stringify(c,null,2)+'\n'),sha:f.sha,branch:BRANCH}})
+        .then(function(r){if(tree&&r&&r.content)tree['catalog.json']=r.content.sha;return c});
+    }).catch(function(e){
+      if((e.status===409||e.status===422)&&attempt<4)return new Promise(function(r){setTimeout(r,700*(attempt+1))}).then(function(){return saveCatalog(message,mutate,attempt+1)});
+      throw e;
+    });
+  }
+  function change(id,message,mutate,opts){ // opts.files: extra file changes (needs a full commit); opts.reload: refresh after
+    opts=opts||{};
+    mutate(cat); if(id){savingIds[id]=(savingIds[id]||0)+1;flashId=id} render();
+    pendingSaves++; busy=true; saveState('busy','שומר…');
+    saveQ=saveQ.then(function(){
+      return (opts.files?commit(message,opts.files,mutate):saveCatalog(message,mutate)).then(function(c){
+        if(id&&!--savingIds[id])delete savingIds[id];
+        if(!--pendingSaves){busy=false;saveState('ok','✓ נשמר');
+          var done=opts.reload?loadState():Promise.resolve();return done.then(function(){if(c&&!opts.reload)cat=c;render()})}
+        render();
+      });
+    }).catch(function(e){
+      console.error(e); pendingSaves=0; savingIds={}; busy=false;
+      saveState('err','לא נשמר');toast(e.auth?e.message:'השינוי לא נשמר: '+e.message,true);
+      if(e.auth){goLogin('הכניסה פגה – היכנסו שוב');return}
+      return loadState().then(render).catch(function(){});
+    });
+    return saveQ;
+  }
+  function run(label,fn){ // kept for rare multi-file jobs
+    if(busy) return; busy=true; saveState('busy',label+'…');
+    return fn().then(function(){saveState('ok','✓ נשמר');return loadState()}).then(render)
+      .catch(function(e){console.error(e);saveState('err','לא נשמר');toast(e.auth?e.message:'משהו השתבש: '+e.message,true);if(e.auth)goLogin('הכניסה פגה – היכנסו שוב')})
       .then(function(){busy=false});
   }
-  function approve(id){run('מפרסם',function(){return commit('Approve photo '+id,{},function(c){var f=findItem(c,id);if(!f)return;delete f.it.status;delete f.it.error;
-    if(f.sec.pendingCover===id){f.sec.cover=id;delete f.sec.pendingCover}})})}
-  function setCover(id){run('מעדכן תמונה ראשית',function(){return commit('Set cover '+id,{},function(c){var f=findItem(c,id);if(f)f.sec.cover=id})})}
-  function move(id,d){run('משנה סדר',function(){return commit('Reorder '+id,{},function(c){var f=findItem(c,id);if(!f)return;var a=f.sec.items,j=f.i+d;if(j<0||j>=a.length)return;a.splice(f.i,1);a.splice(j,0,f.it)})})}
+  function approve(id){change(id,'Approve photo '+id,function(c){var f=findItem(c,id);if(!f)return;delete f.it.status;delete f.it.error;
+    if(f.sec.pendingCover===id){f.sec.cover=id;delete f.sec.pendingCover}})}
+  function setCover(id){change(id,'Set cover '+id,function(c){var f=findItem(c,id);if(f)f.sec.cover=id})}
+  function move(id,d){change(id,'Reorder '+id,function(c){var f=findItem(c,id);if(!f)return;var a=f.sec.items,j=f.i+d;if(j<0||j>=a.length)return;a.splice(f.i,1);a.splice(j,0,f.it)})}
   function remove(id){
     var f=findItem(cat,id); if(!f) return;
     if(!confirm('למחוק את "'+((f.it.he||[])[0]||id)+'" מהאתר?')) return;
-    var files={}; files['images/'+id+'-600.webp']=null; files['images/'+id+'-1200.webp']=null; files['originals/'+id+'.jpg']=null;
-    run('מוחק',function(){return commit('Remove photo '+id,files,function(c){var g=findItem(c,id);if(!g)return;g.sec.items.splice(g.i,1);if(g.sec.cover===id)delete g.sec.cover;if(g.sec.pendingCover===id)delete g.sec.pendingCover})});
+    var files={}; ['images/'+id+'-600.webp','images/'+id+'-1200.webp','originals/'+id+'.jpg'].forEach(function(p){if(tree&&tree[p])files[p]=null});
+    var m=function(c){var g=findItem(c,id);if(!g)return;g.sec.items.splice(g.i,1);if(g.sec.cover===id)delete g.sec.cover;if(g.sec.pendingCover===id)delete g.sec.pendingCover};
+    change(null,'Remove photo '+id,m,{files:Object.keys(files).length?files:null,reload:true});
   }
   function reprocess(id,mode){
-    var f=findItem(cat,id);
+    var f=findItem(cat,id); if(!f) return;
     var job={id:id,section:f.sec.id,mode:mode,src:'originals/'+id+'.jpg'}, files={}; files['inbox/'+id+'.json']={text:JSON.stringify(job)};
-    run('שולח לעיבוד מחדש',function(){return commit('Reprocess '+id+' as '+mode,files,function(c){var g=findItem(c,id);if(g){g.it.status='pending';}})});
+    change(id,'Reprocess '+id+' as '+mode,function(c){var g=findItem(c,id);if(g){g.it.status='pending';}},{files:files,reload:true});
   }
   var editing=null;
   function fillSecSelect(sel,val){sel.innerHTML='';SECS.forEach(function(s){sel.appendChild(el('option',{value:s.id,text:s.he}))});sel.value=val}
   function editOpen(id){var f=findItem(cat,id);if(!f)return;editing=id;var he=f.it.he||['',''],fr=f.it.fr||['',''];
-    $('eHeN').value=he[0]||'';$('eHeD').value=he[1]||'';$('eFrN').value=fr[0]||'';$('eFrD').value=fr[1]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);open('edit')}
+    $('eHeN').value=he[0]||'';$('eHeD').value=he[1]||'';$('eFrN').value=fr[0]||'';$('eFrD').value=fr[1]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);
+    var m=$('eMode'),hasOrig=!!(tree&&tree['originals/'+id+'.jpg']);m.hidden=!hasOrig||!!f.it.status;
+    m.textContent=f.it.mode==='photo'?'↺ לנסות שוב הסרת רקע':'↺ להציג את התמונה עם הרקע המקורי';
+    m.onclick=function(){close('edit');reprocess(id,f.it.mode==='photo'?'cutout':'photo')};
+    open('edit')}
   $('eSec').onchange=function(){fillSub($('eSub'),this.value,'')};
   $('saveEdit').onclick=function(){
     var id=editing,v={he:[$('eHeN').value.trim(),$('eHeD').value.trim()],fr:[$('eFrN').value.trim(),$('eFrD').value.trim()],sec:$('eSec').value,sub:$('eSub').hidden?'':$('eSub').value};
     if(!v.he[0]){toast('צריך שם בעברית',true);return}
     close('edit');
-    run('שומר',function(){return commit('Edit '+id,{},function(c){var f=findItem(c,id);if(!f)return;f.it.he=v.he;f.it.fr=v.fr;if(v.sub)f.it.sub=v.sub;else delete f.it.sub;
-      if(v.sec!==f.sec.id){f.sec.items.splice(f.i,1);if(f.sec.cover===id)delete f.sec.cover;secOf(c,v.sec).items.push(f.it)}})}).then(function(){cur=v.sec;render()});
+    var moved=false;
+    change(id,'Edit '+id,function(c){var f=findItem(c,id);if(!f)return;f.it.he=v.he;f.it.fr=v.fr;if(v.sub)f.it.sub=v.sub;else delete f.it.sub;
+      if(v.sec!==f.sec.id){moved=true;f.sec.items.splice(f.i,1);if(f.sec.cover===id)delete f.sec.cover;secOf(c,v.sec).items.push(f.it)}});
+    if(moved){cur=v.sec;render()}
   };
 
   // ---------- upload (batch: up to MAXUP photos, each uploaded separately with retries, then ONE commit)
