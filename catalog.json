@@ -18,7 +18,10 @@
       "switchTo": "Français",
       "readMore": "לקריאה נוספת",
       "navLabel": "ניווט באתר",
-      "draft": "טיוטה"
+      "draft": "טיוטה",
+      "contactTab": "צור קשר",
+      "menu": "קטגוריות",
+      "heroKicker": "עיצוב בפירות ובפרחים"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Bouquets et compositions florales · Ateliers",
@@ -38,7 +41,10 @@
       "switchTo": "עברית",
       "readMore": "En savoir plus",
       "navLabel": "Navigation",
-      "draft": "BROUILLON"
+      "draft": "BROUILLON",
+      "contactTab": "Contact",
+      "menu": "Catégories",
+      "heroKicker": "L'art des fruits et des fleurs"
     }
   },
   "sections": [
