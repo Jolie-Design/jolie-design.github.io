@@ -4,13 +4,42 @@ The admin page commits  originals/<id>.jpg  +  inbox/<id>.json  (the job). For e
 script renders images/<id>-600.webp + images/<id>-1200.webp, adds/updates the item in
 catalog.json with status "pending" (hidden on the public site until approved in the admin
 page) and removes the job file. Run from the repository root.
+
+On GitHub Actions each finished photo is committed and pushed right away, so the admin page
+shows photos one by one during a big batch instead of all at the end.
 """
-import glob, json, os, re, sys, time, traceback
+import glob, json, os, re, subprocess, sys, time, traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pipeline import process  # noqa: E402
 
 ID_RE = re.compile(r'^[a-z0-9-]{3,60}$')
+
+
+PUSH_EACH = os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('JD_PUSH_EACH', '1') == '1'
+
+
+def git(*args):
+    return subprocess.run(['git', *args], capture_output=True, text=True)
+
+
+def push_now(iid):
+    """Commit + push this photo's result; failures are left for the workflow's final commit step."""
+    git('config', 'user.name', 'jolie-design-bot')
+    git('config', 'user.email', 'jolie-design-bot@users.noreply.github.com')
+    git('add', '-A', 'images', 'catalog.json', 'inbox')
+    if git('diff', '--cached', '--quiet').returncode == 0:
+        return
+    git('commit', '-m', f'Process photo {iid}')
+    for _ in range(5):
+        r = git('pull', '--rebase', '-X', 'theirs', 'origin', 'main')
+        if r.returncode == 0 and git('push', 'origin', 'HEAD:main').returncode == 0:
+            print(f'{iid}: pushed', flush=True)
+            return
+        git('rebase', '--abort')
+        time.sleep(4)
+    git('reset', '--soft', 'HEAD~1')  # keep the changes staged for the workflow's final commit step
+    print(f'{iid}: push failed, will retry at the end', flush=True)
 
 
 def load_catalog():
@@ -33,11 +62,16 @@ def clean_pair(v):
 
 
 def main():
-    jobs = sorted(glob.glob('inbox/*.json'))
-    if not jobs:
+    if not glob.glob('inbox/*.json'):
         print('no jobs'); return
     os.makedirs('images', exist_ok=True)
-    for path in jobs:
+    seen = set()
+    while True:  # re-scan: photos uploaded while we work (pulled in by push_now) are picked up too
+        todo = [p for p in sorted(glob.glob('inbox/*.json')) if p not in seen]
+        if not todo:
+            break
+        path = todo[0]
+        seen.add(path)
         try:
             job = json.load(open(path, encoding='utf-8'))
         except Exception:
@@ -81,6 +115,8 @@ def main():
             sec['pendingCover'] = iid
         save_catalog(c)
         os.remove(path)
+        if PUSH_EACH:
+            push_now(iid)
 
 
 if __name__ == '__main__':
