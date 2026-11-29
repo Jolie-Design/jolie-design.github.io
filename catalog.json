@@ -194,18 +194,6 @@
           "sub": "fruit"
         },
         {
-          "img": "b1-12",
-          "he": [
-            "סירות אננס",
-            "שלוש סירות אננס, אבטיח, אשכוליות ותפוזים במגש מלבני."
-          ],
-          "fr": [
-            "Les barques d'ananas",
-            "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."
-          ],
-          "sub": "fruit"
-        },
-        {
           "img": "platter-05",
           "he": [
             "גלי הדרים",
@@ -214,6 +202,18 @@
           "fr": [
             "Vagues d'agrumes",
             "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."
+          ],
+          "sub": "fruit"
+        },
+        {
+          "img": "b1-12",
+          "he": [
+            "סירות אננס",
+            "שלוש סירות אננס, אבטיח, אשכוליות ותפוזים במגש מלבני."
+          ],
+          "fr": [
+            "Les barques d'ananas",
+            "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."
           ],
           "sub": "fruit"
         }
