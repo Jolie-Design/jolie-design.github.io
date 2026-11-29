@@ -15,7 +15,10 @@
       "close": "סגירה",
       "prev": "הקודם",
       "next": "הבא",
-      "switchTo": "Français"
+      "switchTo": "Français",
+      "readMore": "לקריאה נוספת",
+      "navLabel": "ניווט באתר",
+      "draft": "טיוטה"
     },
     "fr": {
       "services": "Plateaux de fruits et légumes sculptés · Compositions florales · Décoration d'événements · Ateliers",
@@ -32,33 +35,243 @@
       "close": "Fermer",
       "prev": "Précédent",
       "next": "Suivant",
-      "switchTo": "עברית"
+      "switchTo": "עברית",
+      "readMore": "En savoir plus",
+      "navLabel": "Navigation",
+      "draft": "BROUILLON"
     }
   },
   "sections": [
     {
       "id": "fruit",
-      "title": { "he": "מגשי פירות מעוצבים", "fr": "Plateaux de fruits" },
+      "title": {
+        "he": "מגשי פירות מעוצבים",
+        "fr": "Plateaux de fruits"
+      },
       "items": [
-        { "img": "b1-03", "he": ["ורד אבטיח", "ורד מגולף מאבטיח, פרחי קלמנטינה ומנגו חתוך לקוביות."], "fr": ["La rose de pastèque", "Une rose sculptée dans la pastèque, des fleurs de clémentine et une mangue en cubes."] },
-        { "img": "b1-01", "he": ["פרח המלון", "פרח גדול מגולף ממלון ובמרכזו קיווי, בין אבטיח, אננס וענבים."], "fr": ["La fleur de melon", "Une grande fleur sculptée dans un melon, cœur de kiwi, entourée de pastèque, ananas et raisin."] },
-        { "img": "b1-04", "he": ["לוטוס ירוק", "פרח לוטוס ממלון ירוק, קרמבולות, תותים ותמרים ממולאים באגוזים."], "fr": ["Le lotus vert", "Un lotus de melon vert, des caramboles, des fraises et des dattes fourrées aux noix."] },
-        { "img": "platter-10", "he": ["ורד לבן", "ורד ממלון לבן במרכז, מנגו, אננס ופרחי קלמנטינה."], "fr": ["La rose blanche", "Une rose de melon blanc au centre, mangue, ananas et fleurs de clémentine."] },
-        { "img": "b1-10", "he": ["המתוק – מגש קטן", "סלסלת מלון עם כדורי מלון, ורדים מקלמנטינה ותמרים ממולאים. ל־2–4 אנשים."], "fr": ["Le Matok – petit plateau", "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."] },
-        { "img": "b1-09", "he": ["הברכה – מגש בינוני", "סלסלת מלון, ורדים מפירות יבשים, תותים ורימונים. ל־5–7 אנשים."], "fr": ["La Braha – plateau moyen", "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."] },
-        { "img": "b1-08", "he": ["השפע – מגש גדול", "ורד ממלון ירוק, פסיפלורה, רימונים ועלי תפוח מגולפים. ל־8–10 אנשים."], "fr": ["Le Shefa – grand plateau", "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."] },
-        { "img": "b1-07", "he": ["מגש ענק", "ורד מלון, רימונים, פירות יבשים ופירות העונה, לאירועים גדולים."], "fr": ["Le plateau géant", "Rose de melon, grenade, fruits secs et fruits de saison, pour les grandes réceptions."] },
-        { "img": "platter-12", "he": ["מגש חגיגי מלבני", "מנגו, תאנים, ליצ׳י ופרח מלון, במגש מלבני גדול לאירוח."], "fr": ["Le grand plateau de fête", "Mangue, figues, litchis et fleur de melon, sur un grand plateau rectangulaire."] },
-        { "img": "b1-13", "he": ["עלי תפוח", "עלי תפוח מגולפים, אבטיח במדרגות, אננס, תאנים ותמרים."], "fr": ["Feuilles de pomme", "Pommes sculptées en feuilles, pastèque en escalier, ananas, figues et dattes."] },
-        { "img": "b1-12", "he": ["סירות אננס", "שלוש סירות אננס, אבטיח, אשכוליות ותפוזים במגש מלבני."], "fr": ["Les barques d'ananas", "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."] },
-        { "img": "platter-05", "he": ["גלי הדרים", "גלים של מלון והדרים, פרחי תפוז, ענבים ותמרים ממולאים."], "fr": ["Vagues d'agrumes", "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."] },
-        { "img": "platter-09", "he": ["ענבים ואגוזים", "פרח מגולף, ענבים, אוכמניות ותמרים ממולאים באגוזים."], "fr": ["Raisin et noix", "Fleur sculptée, raisin, myrtilles et dattes fourrées aux noix."] }
-      ]
+        {
+          "img": "b1-03",
+          "he": [
+            "ורד אבטיח",
+            "ורד מגולף מאבטיח, פרחי קלמנטינה ומנגו חתוך לקוביות."
+          ],
+          "fr": [
+            "La rose de pastèque",
+            "Une rose sculptée dans la pastèque, des fleurs de clémentine et une mangue en cubes."
+          ]
+        },
+        {
+          "img": "b1-01",
+          "he": [
+            "פרח המלון",
+            "פרח גדול מגולף ממלון ובמרכזו קיווי, בין אבטיח, אננס וענבים."
+          ],
+          "fr": [
+            "La fleur de melon",
+            "Une grande fleur sculptée dans un melon, cœur de kiwi, entourée de pastèque, ananas et raisin."
+          ]
+        },
+        {
+          "img": "b1-04",
+          "he": [
+            "לוטוס ירוק",
+            "פרח לוטוס ממלון ירוק, קרמבולות, תותים ותמרים ממולאים באגוזים."
+          ],
+          "fr": [
+            "Le lotus vert",
+            "Un lotus de melon vert, des caramboles, des fraises et des dattes fourrées aux noix."
+          ]
+        },
+        {
+          "img": "platter-10",
+          "he": [
+            "ורד לבן",
+            "ורד ממלון לבן במרכז, מנגו, אננס ופרחי קלמנטינה."
+          ],
+          "fr": [
+            "La rose blanche",
+            "Une rose de melon blanc au centre, mangue, ananas et fleurs de clémentine."
+          ]
+        },
+        {
+          "img": "b1-10",
+          "he": [
+            "המתוק – מגש קטן",
+            "סלסלת מלון עם כדורי מלון, ורדים מקלמנטינה ותמרים ממולאים. ל־2–4 אנשים."
+          ],
+          "fr": [
+            "Le Matok – petit plateau",
+            "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."
+          ]
+        },
+        {
+          "img": "b1-09",
+          "he": [
+            "הברכה – מגש בינוני",
+            "סלסלת מלון, ורדים מפירות יבשים, תותים ורימונים. ל־5–7 אנשים."
+          ],
+          "fr": [
+            "La Braha – plateau moyen",
+            "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."
+          ]
+        },
+        {
+          "img": "b1-08",
+          "he": [
+            "השפע – מגש גדול",
+            "ורד ממלון ירוק, פסיפלורה, רימונים ועלי תפוח מגולפים. ל־8–10 אנשים."
+          ],
+          "fr": [
+            "Le Shefa – grand plateau",
+            "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."
+          ]
+        },
+        {
+          "img": "b1-07",
+          "he": [
+            "מגש ענק",
+            "ורד מלון, רימונים, פירות יבשים ופירות העונה, לאירועים גדולים."
+          ],
+          "fr": [
+            "Le plateau géant",
+            "Rose de melon, grenade, fruits secs et fruits de saison, pour les grandes réceptions."
+          ]
+        },
+        {
+          "img": "platter-12",
+          "he": [
+            "מגש חגיגי מלבני",
+            "מנגו, תאנים, ליצ׳י ופרח מלון, במגש מלבני גדול לאירוח."
+          ],
+          "fr": [
+            "Le grand plateau de fête",
+            "Mangue, figues, litchis et fleur de melon, sur un grand plateau rectangulaire."
+          ]
+        },
+        {
+          "img": "b1-13",
+          "he": [
+            "עלי תפוח",
+            "עלי תפוח מגולפים, אבטיח במדרגות, אננס, תאנים ותמרים."
+          ],
+          "fr": [
+            "Feuilles de pomme",
+            "Pommes sculptées en feuilles, pastèque en escalier, ananas, figues et dattes."
+          ]
+        },
+        {
+          "img": "b1-12",
+          "he": [
+            "סירות אננס",
+            "שלוש סירות אננס, אבטיח, אשכוליות ותפוזים במגש מלבני."
+          ],
+          "fr": [
+            "Les barques d'ananas",
+            "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."
+          ]
+        },
+        {
+          "img": "platter-05",
+          "he": [
+            "גלי הדרים",
+            "גלים של מלון והדרים, פרחי תפוז, ענבים ותמרים ממולאים."
+          ],
+          "fr": [
+            "Vagues d'agrumes",
+            "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."
+          ]
+        },
+        {
+          "img": "platter-09",
+          "he": [
+            "ענבים ואגוזים",
+            "פרח מגולף, ענבים, אוכמניות ותמרים ממולאים באגוזים."
+          ],
+          "fr": [
+            "Raisin et noix",
+            "Fleur sculptée, raisin, myrtilles et dattes fourrées aux noix."
+          ]
+        }
+      ],
+      "navTitle": {
+        "he": "מגשי פירות",
+        "fr": "Plateaux"
+      }
+    },
+    {
+      "id": "flowers",
+      "draft": true,
+      "title": {
+        "he": "עיצוב פרחים",
+        "fr": "Décoration florale"
+      },
+      "intro": {
+        "he": "סידורי פרחים יוקרתיים בעיצוב אישי, לאירועים ולכל שולחן חגיגי.",
+        "fr": "Des compositions florales haut de gamme, créées sur mesure pour vos événements et vos tables de fête."
+      },
+      "cta": {
+        "he": {
+          "label": "לשאול על סידורי פרחים",
+          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על סידורי פרחים."
+        },
+        "fr": {
+          "label": "Demander une composition",
+          "message": "Bonjour Jolie Design, je souhaite des informations sur vos compositions florales."
+        }
+      },
+      "items": []
+    },
+    {
+      "id": "workshops",
+      "draft": true,
+      "title": {
+        "he": "סדנאות",
+        "fr": "Ateliers"
+      },
+      "intro": {
+        "he": "סדנאות גילוף פירות וירקות וסדנאות שזירת פרחים – חוויה יצירתית ומהנה, עם הדרכה צמודה. [לפרט: למי (ילדים / מבוגרים / קבוצות), איפה, כמה זמן]",
+        "fr": "Ateliers de sculpture de fruits et légumes et ateliers d'art floral : une expérience créative et conviviale, avec un accompagnement personnalisé. [À préciser : pour qui (enfants / adultes / groupes), où, combien de temps]"
+      },
+      "cta": {
+        "he": {
+          "label": "לשאול על הסדנאות",
+          "message": "שלום ג׳ולי עיצובים, אשמח לשמוע על הסדנאות."
+        },
+        "fr": {
+          "label": "Demander un atelier",
+          "message": "Bonjour Jolie Design, je souhaite des informations sur vos ateliers."
+        }
+      },
+      "items": []
     },
     {
       "id": "veg",
-      "title": { "he": "מגשי ירקות", "fr": "Plateaux de légumes" },
+      "title": {
+        "he": "מגשי ירקות",
+        "fr": "Plateaux de légumes"
+      },
       "items": []
     }
-  ]
+  ],
+  "about": {
+    "draft": true,
+    "he": {
+      "title": "מי אנחנו",
+      "short": "ג׳ולי עיצובים הוא עסק משפחתי של ג׳והנה ונטלי סולטן. אנחנו מעצבות מגשי פירות וירקות מגולפים, סידורי פרחים ואירועים, ומלמדות את האומנות הזאת בסדנאות. [משפט אחד: למה אנחנו עושות את זה]",
+      "full": [
+        "[איך הכול התחיל – מתי, ומה הביא אתכן לגילוף פירות ולעיצוב פרחים]",
+        "[מה מיוחד בעבודה שלכן – למשל: כל מגש נבנה ביד, בהזמנה אישית, מפירות טריים]",
+        "[למה אתן אוהבות את זה – מה אתן רוצות שהאורחים ירגישו כשהם רואים את השולחן]"
+      ]
+    },
+    "fr": {
+      "title": "Qui sommes-nous",
+      "short": "Jolie Design est l'entreprise familiale de Johanna et Natalie Sultan. Nous créons des plateaux de fruits et légumes sculptés, des compositions florales et des décors d'événements, et nous transmettons ce savoir-faire en ateliers. [Une phrase : pourquoi nous le faisons]",
+      "full": [
+        "[Comment tout a commencé – quand, et ce qui vous a menées à la sculpture de fruits et à l'art floral]",
+        "[Ce qui rend votre travail unique – par exemple : chaque plateau est fait main, sur commande, avec des fruits frais]",
+        "[Pourquoi vous aimez ce métier – ce que vous voulez que les invités ressentent devant la table]"
+      ]
+    }
+  }
 }

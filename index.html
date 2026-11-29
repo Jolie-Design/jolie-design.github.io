@@ -26,7 +26,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="fetch" href="catalog.json" crossorigin>
 <style>
 :root{
   --cream:#F3F1EA; --paper:#FAF8F3; --pink:#FBE3EC; --mint:#E8F3D8; --green:#1E5B43; --fuchsia:#D81B7A; --lime:#7CBF3A;
@@ -125,6 +124,36 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 @media (hover:none){.lb .pv,.lb .nx{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .noscript{padding:30px;text-align:center}
+
+/* section nav */
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:500;
+  color:var(--green);border:1px solid rgba(30,91,67,.16);background:rgba(255,255,255,.35);transition:border-color .2s,background .2s}
+.nav a:hover{border-color:var(--green);background:var(--paper)}
+.nav[hidden]{display:none}
+
+/* about */
+.about{max-width:640px;margin:0 auto clamp(48px,9vw,80px);text-align:center}
+.about .mono{width:46px;height:auto;margin:0 auto 10px}
+.about h2{margin-bottom:10px}
+.about .short{font-size:clamp(16px,4.2vw,18px);font-weight:300;line-height:1.7;margin:0}
+html[lang="fr"] .about .short{font-weight:400}
+.about details{margin-top:10px}
+.about summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;color:var(--fuchsia);font-weight:500;font-size:15px;list-style:none}
+.about summary::-webkit-details-marker{display:none}
+.about summary span{border-bottom:1px solid rgba(216,27,122,.3)}
+.about details[open] summary{display:none}
+.about .full p{font-size:16px;font-weight:300;line-height:1.75;margin:0 0 12px;color:var(--green)}
+html[lang="fr"] .about .full p{font-weight:400}
+
+/* section intro + cta */
+.sec-intro{max-width:34em;margin:10px auto 0;font-size:16px;font-weight:300;line-height:1.65;color:var(--ink-soft)}
+html[lang="fr"] .sec-intro{font-weight:400}
+.sec-cta{text-align:center;margin-top:clamp(26px,5vw,36px)}
+.sec-flowers .card button.ph{background:var(--mint)}
+.draft-badge{display:inline-block;margin-top:8px;font:500 12px "Bricolage Grotesque",sans-serif;letter-spacing:.08em;color:#fff;background:var(--lime);border-radius:999px;padding:3px 10px}
+.placeholder{color:var(--fuchsia);font-style:italic}
+
 </style>
 </head>
 <body>
@@ -140,7 +169,9 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     <p class="services" data-t="services">מגשי פירות וירקות מגולפים · סידורי פרחים · עיצוב אירועים · סדנאות</p>
     <p class="intro" data-t="intro"></p>
     <div class="cta-top"><a class="btn" id="waTop" href="https://wa.me/972548071343" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-t="whatsapp">וואטסאפ</span></a></div>
+    <nav class="nav" id="nav" aria-label=""></nav>
   </header>
+  <section class="about" id="about" hidden></section>
   <main id="catalog"><noscript><p class="noscript">יש להפעיל JavaScript · Activez JavaScript · 054-807-1343</p></noscript></main>
 </div>
 
@@ -176,7 +207,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 <script>
 (function(){
   var PHONE='972548071343', data=null, flat=[], cur=0;
-  var params=new URLSearchParams(location.search);
+  var params=new URLSearchParams(location.search); var PREVIEW=params.get('preview')==='1';
   var lang=params.get('lang');
   if(lang!=='he'&&lang!=='fr'){ try{lang=localStorage.getItem('jd-lang')}catch(e){} }
   if(lang!=='he'&&lang!=='fr') lang=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'he';
@@ -193,9 +224,27 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     document.getElementById('lbX').setAttribute('aria-label',ui.close);
     document.getElementById('lbP').setAttribute('aria-label',ui.prev);
     document.getElementById('lbN').setAttribute('aria-label',ui.next);
+    // about (short on landing, full on demand)
+    var ab=document.getElementById('about'), A=data.about&&data.about[lang];
+    ab.innerHTML=''; ab.hidden=true;
+    if(A && (!data.about.draft || PREVIEW)){
+      ab.hidden=false;
+      ab.appendChild(el('img',{'class':'mono',src:'brand/icon-192.png',width:'46',height:'46',alt:'',loading:'lazy'}));
+      ab.appendChild(el('h2',{text:A.title}));
+      if(data.about.draft) ab.appendChild(el('span',{'class':'draft-badge',text:ui.draft||'DRAFT'}));
+      ab.appendChild(el('p',{'class':'short',text:A.short}));
+      if(A.full&&A.full.length){
+        var det=el('details',{},[el('summary',{},[el('span',{text:ui.readMore})])]);
+        var full=el('div',{'class':'full'}); A.full.forEach(function(p){full.appendChild(el('p',{text:p}))}); det.appendChild(full); ab.appendChild(det);
+      }
+    }
+    var nav=document.getElementById('nav'); nav.innerHTML=''; nav.setAttribute('aria-label',ui.navLabel||'');
     var main=document.getElementById('catalog'); main.innerHTML=''; flat=[];
     data.sections.forEach(function(sec){
-      if(!sec.items.length) return;
+      if(sec.draft && !PREVIEW) return;
+      var hasIntro=sec.intro&&sec.intro[lang];
+      if(!sec.items.length && !hasIntro) return;
+      nav.appendChild(el('a',{href:'#'+sec.id,text:(sec.navTitle||sec.title)[lang]}));
       var grid=el('div',{'class':sec.items.length===1?'grid single':'grid'});
       sec.items.forEach(function(it){
         var idx=flat.length, t=it[lang][0], d=it[lang][1]; flat.push({img:it.img,t:t});
@@ -211,9 +260,20 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
         a.appendChild(el('span',{text:ui.ask}));
         grid.appendChild(el('figure',{'class':'card'},[ph,el('figcaption',{},[el('h3',{text:t}),el('p',{text:d}),a])]));
       });
-      var h=el('div',{'class':'sec-head'},[el('span',{'class':'mark','aria-hidden':'true'}),el('h2',{text:sec.title[lang]})]);
-      main.appendChild(el('section',{'class':'sec-'+sec.id,id:sec.id},[h,grid]));
+      var hk=[el('span',{'class':'mark','aria-hidden':'true'}),el('h2',{text:sec.title[lang]})];
+      if(sec.draft) hk.push(el('span',{'class':'draft-badge',text:ui.draft||'DRAFT'}));
+      if(hasIntro) hk.push(el('p',{'class':'sec-intro',text:sec.intro[lang]}));
+      var kids=[el('div',{'class':'sec-head'},hk)];
+      if(sec.items.length) kids.push(grid);
+      if(sec.cta&&sec.cta[lang]){
+        var c=el('a',{'class':'btn',href:wa(sec.cta[lang].message),target:'_blank',rel:'noopener'});
+        c.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>'; c.appendChild(el('span',{text:sec.cta[lang].label}));
+        kids.push(el('div',{'class':'sec-cta'},[c]));
+      }
+      main.appendChild(el('section',{'class':'sec-'+sec.id,id:sec.id},kids));
     });
+    if(!ab.hidden) nav.appendChild(el('a',{href:'#about',text:data.about[lang].title}));
+    nav.hidden = nav.children.length<2;
   }
 
   // ---- lightbox
@@ -248,7 +308,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     lang=lang==='he'?'fr':'he'; try{localStorage.setItem('jd-lang',lang)}catch(e){}
     var u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render();});
 
-  fetch('catalog.json').then(function(r){return r.json()}).then(function(j){data=j;render()})
+  fetch('catalog.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){data=j;render()})
     .catch(function(){document.getElementById('catalog').innerHTML='<p class="noscript">054-807-1343</p>'});
 })();
 </script>
