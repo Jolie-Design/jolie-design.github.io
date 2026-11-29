@@ -68,6 +68,8 @@ def main():
         if item is None:
             item = {'img': iid, 'he': clean_pair(job.get('he')), 'fr': clean_pair(job.get('fr'))}
             sec['items'].append(item)
+        if job.get('sub'):
+            item['sub'] = str(job['sub'])[:40]
         item['status'] = status
         item['mode'] = mode
         item['added'] = item.get('added') or time.strftime('%Y-%m-%d')
