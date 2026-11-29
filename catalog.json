@@ -44,28 +44,21 @@
         { "img": "b1-01", "he": ["פרח המלון", "פרח גדול מגולף ממלון ובמרכזו קיווי, בין אבטיח, אננס וענבים."], "fr": ["La fleur de melon", "Une grande fleur sculptée dans un melon, cœur de kiwi, entourée de pastèque, ananas et raisin."] },
         { "img": "b1-04", "he": ["לוטוס ירוק", "פרח לוטוס ממלון ירוק, קרמבולות, תותים ותמרים ממולאים באגוזים."], "fr": ["Le lotus vert", "Un lotus de melon vert, des caramboles, des fraises et des dattes fourrées aux noix."] },
         { "img": "platter-10", "he": ["ורד לבן", "ורד ממלון לבן במרכז, מנגו, אננס ופרחי קלמנטינה."], "fr": ["La rose blanche", "Une rose de melon blanc au centre, mangue, ananas et fleurs de clémentine."] },
-        { "img": "platter-03", "he": ["גלי אבטיח ומלון", "ורד אבטיח, שורות של אבטיח, מלון וענבים, במסגרת של פרוסות תפוז."], "fr": ["Vagues de pastèque et melon", "Une rose de pastèque, des rangs de pastèque, melon et raisin, dans une couronne d'oranges."] },
         { "img": "b1-10", "he": ["המתוק – מגש קטן", "סלסלת מלון עם כדורי מלון, ורדים מקלמנטינה ותמרים ממולאים. ל־2–4 אנשים."], "fr": ["Le Matok – petit plateau", "Corbeille de melon, billes de melon, roses de clémentine et dattes fourrées. Pour 2 à 4 personnes."] },
         { "img": "b1-09", "he": ["הברכה – מגש בינוני", "סלסלת מלון, ורדים מפירות יבשים, תותים ורימונים. ל־5–7 אנשים."], "fr": ["La Braha – plateau moyen", "Corbeille de melon, roses de fruits secs, fraises et grenade. Pour 5 à 7 personnes."] },
         { "img": "b1-08", "he": ["השפע – מגש גדול", "ורד ממלון ירוק, פסיפלורה, רימונים ועלי תפוח מגולפים. ל־8–10 אנשים."], "fr": ["Le Shefa – grand plateau", "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."] },
         { "img": "b1-07", "he": ["מגש ענק", "ורד מלון, רימונים, פירות יבשים ופירות העונה, לאירועים גדולים."], "fr": ["Le plateau géant", "Rose de melon, grenade, fruits secs et fruits de saison, pour les grandes réceptions."] },
         { "img": "platter-12", "he": ["מגש חגיגי מלבני", "מנגו, תאנים, ליצ׳י ופרח מלון, במגש מלבני גדול לאירוח."], "fr": ["Le grand plateau de fête", "Mangue, figues, litchis et fleur de melon, sur un grand plateau rectangulaire."] },
-        { "img": "b1-11", "he": ["פסיפלורה ותותים", "פרח ממלון ירוק, פסיפלורה, אננס ותותים, עם קיווי מגולף."], "fr": ["Passion et fraises", "Fleur de melon vert, fruits de la passion, ananas et fraises, avec des kiwis sculptés."] },
-        { "img": "b1-14", "he": ["פרח תפוח ירוק", "תפוח ירוק מגולף כפרח, אננס, קיווי, תותים ומלון."], "fr": ["La fleur de pomme verte", "Une pomme verte sculptée en fleur, ananas, kiwi, fraises et melon."] },
         { "img": "b1-13", "he": ["עלי תפוח", "עלי תפוח מגולפים, אבטיח במדרגות, אננס, תאנים ותמרים."], "fr": ["Feuilles de pomme", "Pommes sculptées en feuilles, pastèque en escalier, ananas, figues et dattes."] },
         { "img": "b1-12", "he": ["סירות אננס", "שלוש סירות אננס, אבטיח, אשכוליות ותפוזים במגש מלבני."], "fr": ["Les barques d'ananas", "Trois barques d'ananas, pastèque, pamplemousse et oranges sur un plateau rectangulaire."] },
         { "img": "platter-05", "he": ["גלי הדרים", "גלים של מלון והדרים, פרחי תפוז, ענבים ותמרים ממולאים."], "fr": ["Vagues d'agrumes", "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."] },
-        { "img": "platter-08", "he": ["מלון ומנדרינות", "פרח מלון, מנדרינות, אבטיח ותמרים במגש עגול."], "fr": ["Melon et mandarines", "Fleur de melon, mandarines, pastèque et dattes sur un plateau rond."] },
-        { "img": "platter-09", "he": ["ענבים ואגוזים", "פרח מגולף, ענבים, אוכמניות ותמרים ממולאים באגוזים."], "fr": ["Raisin et noix", "Fleur sculptée, raisin, myrtilles et dattes fourrées aux noix."] },
-        { "img": "platter-07", "he": ["תותים וקיווי", "תותים, קיווי, ענבים ואננס, עם עיטורי מלון."], "fr": ["Fraises et kiwis", "Fraises, kiwis, raisin et ananas, avec des décors de melon."] }
+        { "img": "platter-09", "he": ["ענבים ואגוזים", "פרח מגולף, ענבים, אוכמניות ותמרים ממולאים באגוזים."], "fr": ["Raisin et noix", "Fleur sculptée, raisin, myrtilles et dattes fourrées aux noix."] }
       ]
     },
     {
       "id": "veg",
       "title": { "he": "מגשי ירקות", "fr": "Plateaux de légumes" },
-      "items": [
-        { "img": "platter-01", "he": ["ירקות מגולפים", "ורדים מסלק, פלפלים מגולפים ומקלות ירקות צבעוניים."], "fr": ["Légumes sculptés", "Roses de betterave, poivrons sculptés et bâtonnets de légumes colorés."] }
-      ]
+      "items": []
     }
   ]
 }
