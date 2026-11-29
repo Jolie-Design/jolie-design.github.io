@@ -32,6 +32,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .segs .cnt{opacity:.7;font-weight:400;margin-inline-start:4px}
 main{max-width:720px;margin:0 auto;padding:14px 16px}
 .banner{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;margin:0 0 14px;background:#FFF6E5;color:#6B4400;font-size:15px}
+.pbanner{align-items:flex-start}.pbanner .spin{margin-top:2px}
+.pb{flex:1;display:flex;flex-direction:column;gap:3px}.pb span{font-size:13.5px;opacity:.85}.pb .prog{margin-top:6px;background:rgba(107,68,0,.15)}.pb .prog i{background:#B07A12}
 .banner.ok{background:#EAF4EC;color:#1E5B43}
 .banner.err{background:#FCE9E7;color:var(--err)}
 .spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp 1s linear infinite;flex:none}
@@ -72,6 +74,19 @@ input[dir=ltr]{text-align:left}
 .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed rgba(30,91,67,.3);border-radius:18px;padding:22px;text-align:center;background:#fff;cursor:pointer}
 .pick svg{width:34px;height:34px}
 .pick input{position:absolute;width:1px;height:1px;opacity:0}
+.upbar{position:sticky;bottom:0;background:var(--cream);padding:12px 0 2px;margin-top:10px;border-top:1px solid var(--line)}
+.upbar-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.upbar-t span{color:var(--soft);font-size:13.5px}
+.upbar .prog{margin-top:8px;height:8px;border-radius:4px}
+.ust{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft)}
+.ust .prog{flex:1;margin:0;height:4px}
+.up.ok{border-color:#9CC8AE;background:#F2F8F3}
+.up.ok .ust{color:#1E5B43;font-weight:600}
+.up.bad{border-color:#E8B4AD}
+.up.bad .ust{color:var(--err)}
+.up.lock input,.up.lock select,.up.lock textarea,.up.lock .rm{pointer-events:none;opacity:.6}
+.thumb{width:88px;height:88px;border-radius:10px;background:#ECE7DC center/cover no-repeat}
+.counter{font-size:14px;color:var(--soft);margin:12px 2px 0}
 .up{display:grid;grid-template-columns:88px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px}
 .up img{width:88px;height:88px;object-fit:cover;border-radius:10px}
 .up label{margin-top:0}
@@ -133,19 +148,25 @@ a{color:var(--rose)}
 
 <!-- upload -->
 <div class="sheet" id="upload" hidden><div class="panel">
-  <h2>הוספת תמונות <button class="x" type="button" data-close="upload">×</button></h2>
+  <h2>הוספת תמונות <button class="x" type="button" data-close="upload" id="upClose">×</button></h2>
   <label for="upSec">קטגוריה</label>
   <select id="upSec"></select>
+  <label for="upSub" id="upSubL">תת־קטגוריה לכל התמונות</label>
+  <select id="upSub"></select>
   <label class="pick" id="pick" style="margin-top:14px">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-    <b>בחירת תמונות מהגלריה</b>
-    <span class="note" style="margin:0">אפשר לבחור כמה תמונות יחד</span>
+    <b id="pickT">בחירת תמונות מהגלריה</b>
+    <span class="note" style="margin:0">עד 20 תמונות בכל פעם · שם לכל תמונה לא חובה</span>
     <input type="file" id="files" accept="image/*" multiple>
   </label>
   <div id="ups"></div>
-  <p class="note">אחרי ההעלאה כל תמונה עוברת עיבוד אוטומטי (הסרת רקע, צבע, גודל) – בערך 2–4 דקות. היא תופיע כאן לאישור לפני שתעלה לאתר.</p>
+  <div class="upbar" id="upbar" hidden>
+    <div class="upbar-t"><b id="upCount"></b><span id="upStage"></span></div>
+    <div class="prog"><i id="upFill"></i></div>
+    <p class="note" id="upHint">אל תסגרו את הדף ואל תנעלו את המסך עד שההעלאה מסתיימת.</p>
+  </div>
+  <p class="note" id="upNote">אחרי ההעלאה כל תמונה עוברת עיבוד אוטומטי (הסרת רקע, צבע, גודל) – בערך חצי דקה לתמונה. התמונות יופיעו כאן אחת אחת לאישור לפני שהן עולות לאתר.</p>
   <button class="big" id="doUpload" type="button" disabled>העלאה</button>
-  <div class="prog" id="prog" hidden><i></i></div>
 </div></div>
 
 <!-- edit -->
@@ -216,6 +237,7 @@ a{color:var(--rose)}
         return paths.reduce(function(p,path){return p.then(function(){
           var f=files[path];
           if(f===null){ if(tree&&tree[path]) entries.push({path:path,mode:'100644',type:'blob',sha:null}); return; }
+          if(f.sha){ entries.push({path:path,mode:'100644',type:'blob',sha:f.sha}); return; }
           return gh('/git/blobs',{method:'POST',body:f.b64?{content:f.b64,encoding:'base64'}:{content:b64utf8(f.text),encoding:'base64'}})
             .then(function(r){entries.push({path:path,mode:'100644',type:'blob',sha:r.sha})});
         })},Promise.resolve()).then(function(){
@@ -284,9 +306,18 @@ a{color:var(--rose)}
   }
   function banner(){
     var b=$('banner'), pend=0; cat.sections.forEach(function(s){s.items.forEach(function(it){if(it.status==='pending')pend++})});
-    if(inbox.length){b.className='banner';b.innerHTML='';b.appendChild(el('span',{'class':'spin'}));b.appendChild(el('span',{text:inbox.length+' תמונות בעיבוד… זה לוקח בערך 2–4 דקות. אפשר לסגור את הדף ולחזור.'}));b.hidden=false;startPoll();}
-    else if(pend){b.className='banner ok';b.textContent=pend+' תמונות מוכנות ומחכות לאישור שלכם.';b.hidden=false;stopPoll();}
-    else {b.hidden=true;stopPoll();}
+    var bt=null;try{bt=JSON.parse(localStorage.getItem('jd-batch')||'null')}catch(e){}
+    if(inbox.length){
+      var waiting=inbox.length, total=0, doneN=0;
+      if(bt&&bt.ids&&bt.ids.length){total=bt.ids.length;doneN=bt.ids.filter(function(id){return inbox.indexOf('inbox/'+id+'.json')<0}).length;if(total-doneN!==waiting){total=doneN+waiting}}
+      b.className='banner pbanner';b.innerHTML='';b.appendChild(el('span',{'class':'spin'}));
+      var mins=Math.max(1,Math.ceil(waiting*0.5+1));
+      var txt=el('div',{'class':'pb'},[el('b',{text:total?'מעבד תמונות: '+doneN+' מתוך '+total+' מוכנות':waiting+' תמונות בעיבוד…'}),
+        el('span',{text:'נשארו בערך '+mins+' דק׳. התמונות המוכנות מופיעות כאן מיד. אפשר לסגור את הדף ולחזור.'})]);
+      if(total){var pr=el('div',{'class':'prog'},[el('i')]);pr.firstChild.style.width=Math.round(100*(doneN+0.15)/total)+'%';txt.appendChild(pr)}
+      b.appendChild(txt);b.hidden=false;startPoll();}
+    else if(pend){try{localStorage.removeItem('jd-batch')}catch(e){};b.className='banner ok';b.textContent=pend+' תמונות מוכנות ומחכות לאישור שלכם.';b.hidden=false;stopPoll();}
+    else {try{localStorage.removeItem('jd-batch')}catch(e){};b.hidden=true;stopPoll();}
   }
   function startPoll(){if(pollT)return;pollT=setInterval(function(){if(busy||document.hidden)return;loadState().then(render).catch(function(){})},15000)}
   function stopPoll(){clearInterval(pollT);pollT=null}
@@ -326,52 +357,121 @@ a{color:var(--rose)}
       if(v.sec!==f.sec.id){f.sec.items.splice(f.i,1);if(f.sec.cover===id)delete f.sec.cover;secOf(c,v.sec).items.push(f.it)}})}).then(function(){cur=v.sec;render()});
   };
 
-  // ---------- upload
-  $('addBtn').onclick=function(){fillSecSelect($('upSec'),cur);ups=[];$('ups').innerHTML='';$('doUpload').disabled=true;$('prog').hidden=true;open('upload')};
+  // ---------- upload (batch: up to MAXUP photos, each uploaded separately with retries, then ONE commit)
+  var MAXUP=20, upRunning=false, wake=null;
+  function secTitle(secId){var s=cat&&secOf(cat,secId);return s?s.title:{he:'',fr:''}}
+  function subObj(secId,id){var r=null;subsOf(secId).forEach(function(x){if(x.id===id)r=x});return r}
+  function defName(u,lang){var sec=$('upSec').value,sb=u.sub&&subObj(sec,u.sub),t=secTitle(sec);return sb?(sb[lang]||sb.he):((t&&(t[lang]||t.he))||'')}
+  function upCounter(){var c=$('upCounter');if(!c){c=el('p',{'class':'counter',id:'upCounter'});$('ups').parentNode.insertBefore(c,$('ups'))}
+    c.textContent=ups.length?ups.length+' תמונות נבחרו'+(ups.length>=MAXUP?' (המקסימום)':''):'';c.hidden=!ups.length;
+    $('pickT').textContent=ups.length?'הוספת עוד תמונות':'בחירת תמונות מהגלריה'}
+  function resetUpload(){ups=[];$('ups').innerHTML='';$('upbar').hidden=true;$('upNote').hidden=false;$('doUpload').textContent='העלאה';upCounter();check()}
+  function fillUpSub(){var sec=$('upSec').value;fillSub($('upSub'),sec,'');var has=!$('upSub').hidden;$('upSubL').hidden=!has;
+    ups.forEach(function(u){if(u.state==='done')return;fillSub(u.subSel,sec,$('upSub').value);u.sub=has?u.subSel.value:'';u.heN.placeholder=defName(u,'he')})}
+  $('addBtn').onclick=function(){if(upRunning){open('upload');return}fillSecSelect($('upSec'),cur);resetUpload();fillUpSub();open('upload')};
+  $('upSec').onchange=fillUpSub;
+  $('upSub').onchange=function(){var v=this.value;ups.forEach(function(u){if(u.state==='done')return;u.subSel.value=v;u.sub=v;u.heN.placeholder=defName(u,'he')})};
+  function thumbOf(file){ // small preview without keeping full-size photos decoded in memory
+    return new Promise(function(res){var img=new Image(),url=URL.createObjectURL(file);
+      img.onload=function(){try{var s=176/Math.min(img.naturalWidth,img.naturalHeight),w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+        var d=cv.toDataURL('image/jpeg',0.7);cv.width=cv.height=0;URL.revokeObjectURL(url);res(d)}catch(e){URL.revokeObjectURL(url);res('')}};
+      img.onerror=function(){URL.revokeObjectURL(url);res('')};img.src=url});
+  }
+  function setState(u,state,text,frac){u.state=state;u.box.className='up'+(state==='done'?' ok':state==='error'?' bad':'')+(upRunning||state==='done'?' lock':'');
+    u.stText.textContent=text||'';u.stBar.hidden=!(frac>0&&frac<1);u.stBar.firstChild.style.width=Math.round((frac||0)*100)+'%';u.frac=state==='done'?1:(frac||0);upProgress()}
   $('files').addEventListener('change',function(){
-    [].forEach.call(this.files,function(file){
-      var u={file:file,he:'',fr:'',heD:'',frD:'',cover:false,sub:''}; ups.push(u);
-      var subSel=el('select',{}); u.subSel=subSel; subSel.onchange=function(){u.sub=subSel.value};
-      var url=URL.createObjectURL(file);
-      var heN=el('input',{type:'text',placeholder:'למשל: זר כלה לבן'}), frN=el('input',{type:'text',dir:'ltr',placeholder:'ex. Bouquet de mariée'}),
+    var picked=[].slice.call(this.files), room=MAXUP-ups.length; this.value='';
+    if(picked.length>room){toast('אפשר עד '+MAXUP+' תמונות בכל העלאה – נוספו '+Math.max(room,0)+' הראשונות',true);picked=picked.slice(0,Math.max(room,0))}
+    var sec=$('upSec').value;
+    picked.reduce(function(p,file){return p.then(function(){
+      var u={file:file,he:'',fr:'',heD:'',frD:'',cover:false,sub:'',state:'ready',frac:0}; ups.push(u);
+      var th=el('div',{'class':'thumb'}), subSel=el('select',{}); u.subSel=subSel; subSel.onchange=function(){u.sub=subSel.value;u.heN.placeholder=defName(u,'he')};
+      var heN=el('input',{type:'text'}), frN=el('input',{type:'text',dir:'ltr',placeholder:'ex. Bouquet de mariée'}),
           heD=el('textarea',{placeholder:'תיאור קצר (לא חובה)'}), frD=el('textarea',{dir:'ltr',placeholder:'Description (facultatif)'}), cv=el('input',{type:'checkbox'});
-      heN.oninput=function(){u.he=heN.value;check()};frN.oninput=function(){u.fr=frN.value};heD.oninput=function(){u.heD=heD.value};frD.oninput=function(){u.frD=frD.value};cv.onchange=function(){u.cover=cv.checked};
-      var box=el('div',{'class':'up'},[el('img',{src:url,alt:''}),
-        el('div',{},[el('label',{text:'שם התמונה (עברית) *'}),heN,el('label',{text:'תת־קטגוריה'}),subSel]),
-        el('div',{'class':'row2'},[el('details',{},[el('summary',{text:'+ צרפתית ותיאור'}),el('label',{text:'Nom (français)'}),frN,el('label',{text:'תיאור (עברית)'}),heD,el('label',{text:'Description (français)'}),frD]),
-          el('label',{'class':'chk'},[cv,document.createTextNode('להציג כתמונה הראשית בדף הבית')]),
-          el('button',{type:'button','class':'rm',text:'הסרה מהרשימה',onclick:function(){ups.splice(ups.indexOf(u),1);box.remove();check()}})])]);
-      $('ups').appendChild(box); fillSub(subSel,$('upSec').value,''); u.sub=subSel.hidden?'':subSel.value;
-    });
-    this.value=''; check();
+      u.heN=heN; heN.oninput=function(){u.he=heN.value};frN.oninput=function(){u.fr=frN.value};heD.oninput=function(){u.heD=heD.value};frD.oninput=function(){u.frD=frD.value};
+      cv.onchange=function(){if(cv.checked)ups.forEach(function(o){if(o!==u&&o.cv){o.cv.checked=false;o.cover=false}});u.cover=cv.checked};u.cv=cv;
+      u.stText=el('span',{text:'מוכנה להעלאה'}); u.stBar=el('div',{'class':'prog'},[el('i')]); u.stBar.hidden=true;
+      var box=el('div',{'class':'up'},[th,
+        el('div',{},[el('label',{text:'שם (לא חובה)'}),heN,el('label',{text:'תת־קטגוריה'}),subSel]),
+        el('div',{'class':'ust'},[u.stText,u.stBar]),
+        el('div',{'class':'row2'},[el('details',{},[el('summary',{text:'+ צרפתית, תיאור ותמונה ראשית'}),el('label',{text:'Nom (français)'}),frN,el('label',{text:'תיאור (עברית)'}),heD,el('label',{text:'Description (français)'}),frD,
+            el('label',{'class':'chk'},[cv,document.createTextNode('להציג כתמונה הראשית בדף הבית')])]),
+          el('button',{type:'button','class':'rm',text:'הסרה מהרשימה',onclick:function(){if(upRunning)return;ups.splice(ups.indexOf(u),1);box.remove();upCounter();check()}})])]);
+      u.box=box; $('ups').appendChild(box);
+      fillSub(subSel,sec,$('upSub').value); u.sub=subSel.hidden?'':subSel.value; heN.placeholder=defName(u,'he');
+      upCounter(); check();
+      return thumbOf(file).then(function(d){if(d)th.style.backgroundImage='url('+d+')'});
+    })},Promise.resolve());
   });
-  $('upSec').onchange=function(){var sec=this.value;ups.forEach(function(u){fillSub(u.subSel,sec,'');u.sub=u.subSel.hidden?'':u.subSel.value})};
-  function check(){$('doUpload').disabled=!ups.length||ups.some(function(u){return !u.he.trim()})}
-  function shrink(file){ // decode (incl. iPhone HEIC in Safari), max 2400px, JPEG
+  function check(){var todo=ups.filter(function(u){return u.state!=='done'}).length;$('doUpload').disabled=upRunning||!todo;
+    if(!upRunning)$('doUpload').textContent=todo?(ups.some(function(u){return u.state==='error'})?'ניסיון חוזר ('+todo+')':'העלאת '+todo+' תמונות'):'העלאה'}
+  function upProgress(){if($('upbar').hidden)return;var batch=ups.filter(function(u){return u.inBatch}),n=batch.length||1,sum=0,done=0;
+    batch.forEach(function(u){sum+=u.frac||0;if(u.state==='done'||u.state==='sent')done++});
+    $('upFill').style.width=Math.round(100*sum/n)+'%';$('upCount').textContent=done+' מתוך '+batch.length}
+  function shrink(file){ // decode (incl. iPhone HEIC in Safari), max 2048px, JPEG
     return new Promise(function(res,rej){
       var img=new Image(), url=URL.createObjectURL(file);
-      img.onload=function(){var s=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
+      img.onload=function(){var s=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*s),h=Math.round(img.naturalHeight*s);
         var cv=document.createElement('canvas');cv.width=w;cv.height=h;var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
-        cv.toBlob(function(b){b?res(b):rej(new Error('לא הצלחנו לקרוא את התמונה'))},'image/jpeg',0.92)};
-      img.onerror=function(){rej(new Error('הפורמט של התמונה לא נתמך'))}; img.src=url;
+        cv.toBlob(function(b){cv.width=cv.height=0;b?res(b):rej(new Error('לא הצלחנו לקרוא את התמונה'))},'image/jpeg',0.9)};
+      img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('הפורמט של התמונה לא נתמך'))}; img.src=url;
     });
   }
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function blobUp(b64,tries){tries=tries||0; // one photo = one request, retried on network/server errors
+    return gh('/git/blobs',{method:'POST',body:{content:b64,encoding:'base64'}}).catch(function(e){
+      if(e.auth||tries>=3||(e.status&&e.status<500&&e.status!==403&&e.status!==429))throw e;
+      return wait(2000*(tries+1)).then(function(){return blobUp(b64,tries+1)})});
+  }
+  function guard(e){if(upRunning){e.preventDefault();e.returnValue=''}}
+  window.addEventListener('beforeunload',guard);
   $('doUpload').onclick=function(){
-    if(busy) return; busy=true; var btn=this; btn.disabled=true; var sec=$('upSec').value, prog=$('prog'), bar=prog.firstChild; prog.hidden=false; bar.style.width='5%';
-    var files={}, stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
-    var list=ups.slice();
-    list.reduce(function(p,u,i){return p.then(function(){
+    if(upRunning||busy) return;
+    var sec=$('upSec').value, todo=ups.filter(function(u){return u.state!=='done'});
+    if(!todo.length) return;
+    upRunning=true; busy=true; check(); $('doUpload').textContent='מעלה…'; $('upClose').hidden=true;
+    try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){})}catch(e){}
+    ups.forEach(function(u){u.inBatch=u.state!=='done'||u.inBatch});
+    $('upbar').hidden=false;$('upNote').hidden=true;$('upHint').hidden=false;$('upStage').textContent='מכין ומעלה תמונות';
+    todo.forEach(function(u){setState(u,'wait','ממתינה בתור',0)});
+    var stamp=new Date(), base=(sec==='flowers'?'fl':sec==='workshops'?'ws':'fr')+'-'+stamp.getFullYear().toString().slice(2)+('0'+(stamp.getMonth()+1)).slice(-2)+('0'+stamp.getDate()).slice(-2);
+    var queue=todo.slice();
+    function one(u){
+      setState(u,'prep','מכינה (הקטנה)…',0.15);
       return shrink(u.file).then(blobB64).then(function(b64){
-        var id=base+'-'+Math.random().toString(36).slice(2,7);
-        files['originals/'+id+'.jpg']={b64:b64};
-        files['inbox/'+id+'.json']={text:JSON.stringify({id:id,section:sec,he:[u.he.trim(),u.heD.trim()],fr:[u.fr.trim(),u.frD.trim()],sub:u.sub||'',mode:'cutout',cover:!!u.cover})};
-        bar.style.width=(10+70*(i+1)/list.length)+'%';
+        setState(u,'up','מעלה…',0.4);
+        var id=u.id||(u.id=base+'-'+Math.random().toString(36).slice(2,7));
+        return blobUp(b64).then(function(r){
+          var he=[u.he.trim()||defName(u,'he'),u.heD.trim()], fr=[u.fr.trim()||(u.he.trim()?'':defName(u,'fr')),u.frD.trim()];
+          u.files={}; u.files['originals/'+id+'.jpg']={sha:r.sha};
+          u.files['inbox/'+id+'.json']={text:JSON.stringify({id:id,section:sec,he:he,fr:fr,sub:u.sub||'',mode:'cutout',cover:!!u.cover})};
+          setState(u,'sent','הועלתה ✓',0.9);
+        });
+      }).catch(function(e){console.error(e);if(e.auth)throw e;setState(u,'error','נכשלה: '+(e.message||'שגיאת רשת').slice(0,60)+' – אפשר לנסות שוב',0)});
+    }
+    function worker(){var u=queue.shift();if(!u)return Promise.resolve();return one(u).then(worker)}
+    Promise.all([worker(),worker()]).then(function(){
+      var sent=ups.filter(function(u){return u.state==='sent'});
+      if(!sent.length) throw new Error('אף תמונה לא הועלתה');
+      $('upStage').textContent='שומר באתר…';
+      var files={}; sent.forEach(function(u){for(var k in u.files)files[k]=u.files[k]});
+      return commit('Upload '+sent.length+' photo(s) to '+sec,files).then(function(){
+        sent.forEach(function(u){setState(u,'done','נשלחה לעיבוד ✓',1)});
+        try{var bt=JSON.parse(localStorage.getItem('jd-batch')||'null');var ids=(bt&&bt.ids||[]).concat(sent.map(function(u){return u.id}));
+          localStorage.setItem('jd-batch',JSON.stringify({ids:ids,t:Date.now()}))}catch(e){}
+        return sent.length;
       });
-    })},Promise.resolve()).then(function(){
-      return commit('Upload '+list.length+' photo(s) to '+sec,files);
-    }).then(function(){bar.style.width='100%';toast('הועלה ✓ העיבוד התחיל');close('upload');cur=sec;return loadState()}).then(render)
-      .catch(function(e){console.error(e);toast('ההעלאה נכשלה: '+e.message,true);if(e.auth)open('setup')})
-      .then(function(){busy=false;btn.disabled=false});
+    }).then(function(n){
+      var failed=ups.filter(function(u){return u.state==='error'}).length;
+      cur=sec;
+      if(failed){$('upStage').textContent=n+' הועלו, '+failed+' נכשלו';toast(failed+' תמונות לא הועלו – לחצו "ניסיון חוזר"',true)}
+      else{toast(n+' תמונות הועלו ✓ העיבוד התחיל');close('upload');resetUpload()}
+      return loadState().then(render);
+    }).catch(function(e){console.error(e);toast('ההעלאה נכשלה: '+e.message,true);$('upStage').textContent='ההעלאה נעצרה';
+        ups.forEach(function(u){if(u.state==='wait'||u.state==='prep'||u.state==='up'||u.state==='sent')setState(u,'error','לא נשמרה – אפשר לנסות שוב',0)});
+        if(e.auth)open('setup')})
+      .then(function(){upRunning=false;busy=false;$('upClose').hidden=false;$('upHint').hidden=true;try{wake&&wake.release()}catch(e){}wake=null;
+        ups.forEach(function(u){if(u.box)u.box.classList.toggle('lock',u.state==='done')});check()});
   };
 
   // ---------- setup
