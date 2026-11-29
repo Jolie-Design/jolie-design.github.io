@@ -95,6 +95,9 @@ input[dir=ltr]{text-align:left}
 .up details summary::-webkit-details-marker{display:none}
 .chk{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px}
 .chk input{width:20px;height:20px;accent-color:var(--green)}
+.sub-h{font:500 18px/1.3 "Frank Ruhl Libre",serif;margin:22px 0 2px}
+.urow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.urow b{direction:ltr;unicode-bidi:isolate}
 .rm{border:0;background:transparent;color:var(--err);font-size:14px;padding:4px 0}
 .big{width:100%;height:52px;border:0;border-radius:999px;background:var(--green);color:#fff;font-size:17px;font-weight:600;margin-top:16px}
 .big:disabled{opacity:.5}
@@ -128,22 +131,46 @@ a{color:var(--rose)}
 
 <button class="fab" id="addBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>הוספת תמונות</button>
 
-<!-- setup -->
+<!-- login -->
+<div class="sheet" id="login" hidden><div class="panel">
+  <h2>כניסה לניהול הקטלוג</h2>
+  <form id="loginForm" autocomplete="on">
+    <label for="lu">שם משתמש</label>
+    <input type="text" id="lu" name="username" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="lp">סיסמה</label>
+    <input type="password" id="lp" name="password" dir="ltr" autocomplete="current-password">
+    <button class="big" id="doLogin" type="submit">כניסה</button>
+  </form>
+  <p class="note" id="loginMsg" hidden></p>
+  <button class="rm" type="button" id="toSetup" style="color:var(--rose);margin-top:14px">הגדרה ראשונית (פעם אחת, למנהל)</button>
+</div></div>
+
+<!-- users / first-time setup -->
 <div class="sheet" id="setup" hidden><div class="panel">
-  <h2>חיבור לגיטהאב <button class="x" type="button" data-close="setup" id="setupClose">×</button></h2>
-  <p class="note" style="margin-top:0">הדף שומר את השינויים ישירות באתר דרך GitHub. כדי לחבר אותו צריך פעם אחת "מפתח גישה" (token). המפתח נשמר רק בטלפון הזה.</p>
-  <ol class="steps">
-    <li>פתחו את הקישור: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">יצירת מפתח בגיטהאב</a></li>
-    <li>בשדה <code>Resource owner</code> בחרו <code>Jolie-Design</code></li>
-    <li>בתוקף (<code>Expiration</code>) אפשר לבחור שנה</li>
-    <li>ב־<code>Repository access</code> בחרו <code>Only select repositories</code> ואז <code>jolie-design.github.io</code></li>
-    <li>ב־<code>Permissions</code> ← <code>Contents</code> בחרו <code>Read and write</code></li>
-    <li>לחצו <code>Generate token</code>, העתיקו את המפתח והדביקו כאן:</li>
-  </ol>
-  <label for="tok">מפתח גישה</label>
-  <input type="password" id="tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
-  <button class="big" id="saveTok" type="button">שמירה וחיבור</button>
-  <button class="rm" id="forget" type="button" style="margin-top:12px">ניתוק המפתח מהטלפון הזה</button>
+  <h2 id="setupTitle">משתמשים <button class="x" type="button" data-close="setup" id="setupClose">×</button></h2>
+  <div id="tokStep">
+    <p class="note" style="margin-top:0">פעם אחת בלבד: הדף צריך "מפתח" של GitHub כדי לשמור שינויים באתר. המפתח נשמר מוצפן עם הסיסמה שתבחרו, ואחר כך נכנסים רק עם שם משתמש וסיסמה – מכל טלפון.</p>
+    <ol class="steps">
+      <li>פתחו את <a id="tokLink" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">יצירת מפתח בגיטהאב</a> (רוב השדות כבר ממולאים)</li>
+      <li>ודאו: <code>Resource owner</code> = <code>Jolie-Design</code>, ו־<code>Contents</code> = <code>Read and write</code></li>
+      <li>לחצו <code>Generate token</code>, העתיקו והדביקו כאן:</li>
+    </ol>
+    <label for="tok">מפתח GitHub</label>
+    <input type="password" id="tok" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+  </div>
+  <div id="usersBox"></div>
+  <h3 class="sub-h" id="newUserH">משתמש חדש / החלפת סיסמה</h3>
+  <label for="nu">שם משתמש</label>
+  <input type="text" id="nu" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="johanna">
+  <label for="np">סיסמה (לפחות 10 תווים)</label>
+  <input type="password" id="np" dir="ltr" autocomplete="new-password">
+  <label for="np2">הסיסמה שוב</label>
+  <input type="password" id="np2" dir="ltr" autocomplete="new-password">
+  <button class="big" id="saveUser" type="button">שמירת משתמש</button>
+  <div id="sessBox">
+    <p class="note" id="whoami"></p>
+    <button class="rm" id="logout" type="button" style="margin-top:6px">יציאה מהטלפון הזה</button>
+  </div>
 </div></div>
 
 <!-- upload -->
@@ -225,11 +252,12 @@ a{color:var(--rose)}
     });
   }
   // one atomic commit: files = {path: {b64}|{text}|null(delete)}; mutate(cat) edits the catalog (optional)
-  function commit(message,files,mutate,attempt){
+  function commit(message,files,mutate,attempt,prep){
     attempt=attempt||0;
     return head().then(function(h){
-      var catP = mutate ? gh('/git/trees/'+h.tree+'?recursive=1').then(function(t){
-          var sha=null; tree={}; t.tree.forEach(function(n){if(n.type==='blob')tree[n.path]=n.sha});
+      var catP = (mutate||prep) ? gh('/git/trees/'+h.tree+'?recursive=1').then(function(t){
+          tree={}; t.tree.forEach(function(n){if(n.type==='blob')tree[n.path]=n.sha});
+          if(prep) return prep(files,tree);
           return gh('/git/blobs/'+tree['catalog.json']).then(function(b){var c=JSON.parse(utf8b64(b.content));mutate(c);cat=c;files['catalog.json']={text:JSON.stringify(c,null,2)+'\n'}})
         }) : Promise.resolve();
       return catP.then(function(){
@@ -248,7 +276,7 @@ a{color:var(--rose)}
         });
       });
     }).catch(function(e){
-      if((e.status===422||e.status===409)&&attempt<3){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return commit(message,files,mutate,attempt+1)})}
+      if((e.status===422||e.status===409)&&attempt<3){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return commit(message,files,mutate,attempt+1,prep)})}
       throw e;
     });
   }
@@ -326,7 +354,7 @@ a{color:var(--rose)}
   function run(label,fn){
     if(busy) return; busy=true; toast(label+'…');
     return fn().then(function(){toast('נשמר ✓ (האתר מתעדכן תוך כדקה)');return loadState()}).then(render)
-      .catch(function(e){console.error(e);toast(e.auth?e.message:'משהו השתבש: '+e.message,true);if(e.auth)open('setup')})
+      .catch(function(e){console.error(e);toast(e.auth?e.message:'משהו השתבש: '+e.message,true);if(e.auth)goLogin('הכניסה פגה – היכנסו שוב')})
       .then(function(){busy=false});
   }
   function approve(id){run('מפרסם',function(){return commit('Approve photo '+id,{},function(c){var f=findItem(c,id);if(!f)return;delete f.it.status;delete f.it.error;
@@ -469,31 +497,93 @@ a{color:var(--rose)}
       return loadState().then(render);
     }).catch(function(e){console.error(e);toast('ההעלאה נכשלה: '+e.message,true);$('upStage').textContent='ההעלאה נעצרה';
         ups.forEach(function(u){if(u.state==='wait'||u.state==='prep'||u.state==='up'||u.state==='sent')setState(u,'error','לא נשמרה – אפשר לנסות שוב',0)});
-        if(e.auth)open('setup')})
+        if(e.auth)goLogin('הכניסה פגה – היכנסו שוב')})
       .then(function(){upRunning=false;busy=false;$('upClose').hidden=false;$('upHint').hidden=true;try{wake&&wake.release()}catch(e){}wake=null;
         ups.forEach(function(u){if(u.box)u.box.classList.toggle('lock',u.state==='done')});check()});
   };
 
-  // ---------- setup
-  $('setBtn').onclick=function(){$('tok').value='';$('setupClose').hidden=!token;open('setup')};
-  $('forget').onclick=function(){try{localStorage.removeItem('jd-admin-token')}catch(e){}token='';toast('המפתח נמחק מהטלפון');$('tok').value=''};
-  $('saveTok').onclick=function(){
-    var t=$('tok').value.trim(); if(!t){toast('הדביקו את המפתח',true);return}
-    var old=token; token=t;
-    gh('').then(function(r){
-      if(!r.permissions||!r.permissions.push) throw new Error('למפתח אין הרשאת כתיבה (Contents: Read and write)');
-      try{localStorage.setItem('jd-admin-token',t)}catch(e){}
-      close('setup'); start();
-    }).catch(function(e){token=old;toast(e.auth?'המפתח לא תקין':e.message,true)});
+  // ---------- login: username + password unlock the GitHub key, stored encrypted in admin-auth.json
+  var AUTH_PATH='admin-auth.json', ITER=600000, user='';
+  try{user=localStorage.getItem('jd-admin-user')||''}catch(e){}
+  $('tokLink').href='https://github.com/settings/personal-access-tokens/new?name='+encodeURIComponent('Jolie Design admin')+'&description='+encodeURIComponent('admin.html photo uploads')+'&target_name=Jolie-Design&expires_in=none&contents=write';
+  function b64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+  function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function normUser(u){return String(u||'').trim().toLowerCase()}
+  function deriveKey(pw,salt,name,iter){var enc=new TextEncoder(),s=new Uint8Array(salt.length+enc.encode(name).length);s.set(salt);s.set(enc.encode(name),salt.length);
+    return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+  function sealToken(tok,name,pw){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(pw,salt,name,ITER).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok))})
+      .then(function(ct){return {s:b64(salt),i:b64(iv),c:b64(ct),n:ITER,t:new Date().toISOString().slice(0,10)}})}
+  function openToken(rec,name,pw){return deriveKey(pw,unb64(rec.s),name,rec.n||ITER).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(rec.i)},k,unb64(rec.c))})
+      .then(function(pt){return new TextDecoder().decode(pt)})}
+  function fetchAuth(){ // public file; newest copy from the repo, fall back to the site copy
+    return fetch(RAW+AUTH_PATH+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(r.ok)return r.json();throw 0})
+      .catch(function(){return fetch(AUTH_PATH+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{users:{}}})})
+      .catch(function(){return {users:{}}})}
+  function remember(){try{localStorage.setItem('jd-admin-token',token);localStorage.setItem('jd-admin-user',user)}catch(e){}}
+  function goLogin(msg){token='';try{localStorage.removeItem('jd-admin-token')}catch(e){}
+    $('loginMsg').hidden=!msg;$('loginMsg').textContent=msg||'';$('lu').value=$('lu').value||user;$('lp').value='';open('login')}
+  function checkToken(t){var old=token;token=t;return gh('').then(function(r){if(!r.permissions||!r.permissions.push)throw new Error('למפתח אין הרשאת כתיבה (Contents: Read and write)');return r})
+    .catch(function(e){token=old;throw e})}
+  $('loginForm').onsubmit=function(ev){ev.preventDefault();
+    var name=normUser($('lu').value), pw=$('lp').value, btn=$('doLogin');
+    if(!name||!pw){toast('מלאו שם משתמש וסיסמה',true);return}
+    btn.disabled=true;btn.textContent='בודק…';
+    fetchAuth().then(function(a){var rec=a.users&&a.users[name];if(!rec)throw new Error('bad');
+      return openToken(rec,name,pw).catch(function(){throw new Error('bad')})})
+    .then(function(t){return checkToken(t).catch(function(e){throw new Error(e.auth?'expired':e.message)})})
+    .then(function(){user=name;remember();close('login');start()})
+    .catch(function(e){var m=e.message==='bad'?'שם המשתמש או הסיסמה לא נכונים':e.message==='expired'?'הסיסמה נכונה, אבל מפתח GitHub שמאחוריה פג או בוטל – צריך הגדרה ראשונית מחדש':e.message;
+      $('loginMsg').hidden=false;$('loginMsg').textContent=m;$('loginMsg').style.color='var(--err)'})
+    .then(function(){btn.disabled=false;btn.textContent='כניסה'});
   };
+  var authCache=null;
+  function renderUsers(){var box=$('usersBox');box.innerHTML='';var names=Object.keys((authCache&&authCache.users)||{}).sort();
+    if(!names.length)return;
+    box.appendChild(el('h3',{'class':'sub-h',text:'משתמשים קיימים'}));
+    names.forEach(function(n){box.appendChild(el('div',{'class':'urow'},[el('b',{text:n}),
+      n===user?el('span',{'class':'note',style:'margin:0',text:'(את/ה)'}):el('button',{type:'button','class':'rm',text:'הסרה',onclick:function(){removeUser(n)}})]))})}
+  function openSetup(){var logged=!!token;
+    $('tokStep').hidden=logged;$('sessBox').hidden=!logged;$('setupClose').hidden=false;
+    $('setupTitle').firstChild.textContent=logged?'משתמשים ':'הגדרה ראשונית ';
+    $('whoami').textContent=logged?'מחובר/ת כ־'+(user||'?'):'';
+    $('tok').value='';$('nu').value='';$('np').value='';$('np2').value='';
+    authCache=null;renderUsers();fetchAuth().then(function(a){authCache=a;renderUsers()});
+    close('login');open('setup')}
+  $('toSetup').onclick=openSetup;
+  $('setBtn').onclick=openSetup;
+  $('setupClose').addEventListener('click',function(){if(!token)setTimeout(function(){goLogin()},0)});
+  $('saveUser').onclick=function(){
+    var name=normUser($('nu').value), pw=$('np').value, btn=this;
+    if(!/^[a-z0-9._-]{2,30}$/.test(name)){toast('שם משתמש באנגלית/מספרים, בלי רווחים',true);return}
+    if(pw.length<10){toast('הסיסמה צריכה לפחות 10 תווים',true);return}
+    if(pw!==$('np2').value){toast('הסיסמאות לא זהות',true);return}
+    var first=!token, t=first?$('tok').value.trim():token;
+    if(!t){toast('הדביקו את מפתח GitHub',true);return}
+    btn.disabled=true;
+    (first?checkToken(t):Promise.resolve()).then(function(){return sealToken(t,name,pw)}).then(function(rec){
+      return commit((first?'Admin login: add user ':'Admin login: set user ')+name,{},null,0,function(files,tr){
+        return (tr[AUTH_PATH]?gh('/git/blobs/'+tr[AUTH_PATH]).then(function(b){return JSON.parse(utf8b64(b.content))}):Promise.resolve(null))
+          .then(function(a){a=(a&&a.users)?a:{v:1,users:{}};a.users[name]=rec;authCache=a;files[AUTH_PATH]={text:JSON.stringify(a,null,2)+'\n'}})});
+    }).then(function(){
+      toast('המשתמש '+name+' נשמר ✓');renderUsers();$('nu').value='';$('np').value='';$('np2').value='';
+      if(first){user=name;remember();close('setup');start()}
+    }).catch(function(e){console.error(e);toast(e.auth?'מפתח GitHub לא תקין':'לא נשמר: '+e.message,true)}).then(function(){btn.disabled=false});
+  };
+  function removeUser(n){if(!confirm('להסיר את המשתמש '+n+'?'))return;
+    commit('Admin login: remove user '+n,{},null,0,function(files,tr){
+      return gh('/git/blobs/'+tr[AUTH_PATH]).then(function(b){var a=JSON.parse(utf8b64(b.content));delete a.users[n];authCache=a;files[AUTH_PATH]={text:JSON.stringify(a,null,2)+'\n'}})})
+    .then(function(){toast('הוסר ✓');renderUsers()}).catch(function(e){toast('לא הוסר: '+e.message,true)})}
+  $('logout').onclick=function(){try{localStorage.removeItem('jd-admin-token')}catch(e){}token='';close('setup');$('list').innerHTML='';$('addBtn').hidden=true;goLogin()};
 
   function start(){
     $('list').innerHTML='<div class="empty">טוען…</div>';
     loadState().then(function(){$('addBtn').hidden=false;render()})
-      .catch(function(e){console.error(e);if(e.auth){$('setupClose').hidden=true;open('setup')}else{$('list').innerHTML='';toast('לא הצלחנו לטעון: '+e.message,true)}});
+      .catch(function(e){console.error(e);if(e.auth){goLogin('הכניסה פגה – היכנסו שוב')}else{$('list').innerHTML='';toast('לא הצלחנו לטעון: '+e.message,true)}});
   }
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&token&&cat&&!busy)loadState().then(render).catch(function(){})});
-  if(token) start(); else {$('setupClose').hidden=true; open('setup');}
+  if(token) start(); else goLogin();
 })();
 </script>
 </body>
