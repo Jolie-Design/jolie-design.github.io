@@ -66,9 +66,10 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 
 /* ---------- sticky header ---------- */
-.head{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(242,223,227,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+.head{position:fixed;top:0;left:0;right:0;z-index:40;background:transparent;
   border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s;padding-top:env(safe-area-inset-top)}
-.head.scrolled{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(30,91,67,.35)}
+.head{transition:background-color .25s,border-color .25s,box-shadow .25s}
+.head.scrolled{background:rgba(242,223,227,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line);box-shadow:0 10px 30px -26px rgba(30,91,67,.35)}
 .bar{display:flex;align-items:center;gap:10px;height:60px}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;margin-inline-end:auto;min-width:0}
 .hacts{display:flex;align-items:center;gap:10px;flex:none}
@@ -99,30 +100,30 @@ html[lang="fr"] .lang{font-family:"Heebo",sans-serif}
   .hacts{grid-column:3;grid-row:1;justify-self:end}
 }
 
-/* ---------- hero (compact: the categories are the content) ---------- */
-.hero{position:relative;text-align:center;padding:clamp(14px,4vw,40px) 0 clamp(22px,5vw,40px);overflow:hidden;isolation:isolate}
+/* ---------- hero: logo, tagline, categories – sized to the screen, centred in the first view ---------- */
+.hero{position:relative;text-align:center;overflow:hidden;isolation:isolate;
+  min-height:calc(100vh - 60px - env(safe-area-inset-top));min-height:calc(100svh - 60px - env(safe-area-inset-top));
+  display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vh,28px) 0 clamp(56px,9vh,96px);box-sizing:border-box}
 .hero::before{content:"";position:absolute;inset:-10% -20% auto;height:120%;z-index:-1;
   background:radial-gradient(46% 44% at 50% 40%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%)}
-/* mobile: the hero alone fills the first screen; the categories start below the fold */
-.scroll-cue{display:none}
-@media (max-width:899px){
-  .hero{min-height:calc(100vh - 60px - env(safe-area-inset-top));min-height:calc(100svh - 60px - env(safe-area-inset-top));
-    display:flex;flex-direction:column;justify-content:center;padding:12px 0 118px;box-sizing:border-box}
-  .hero .logo{width:min(64vw,300px)}
-  .scroll-cue{display:flex;position:absolute;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);width:44px;height:44px;
-    align-items:center;justify-content:center;border-radius:50%;color:var(--green);opacity:.55;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cue 2.4s ease-in-out infinite}
-  .scroll-cue svg{width:22px;height:22px}
-}
-@media (max-width:899px) and (max-height:700px){.hero .logo{width:min(46vw,230px)}.hero .tagline{font-size:18.5px;line-height:1.4}.hero-cats{margin-top:14px}.hero-cats a{height:38px}.scroll-cue{display:none!important}.hero{padding-bottom:86px}}
-@media (max-width:899px) and (max-height:560px){.hero{min-height:0;padding-bottom:28px}.scroll-cue{display:none}}
+.logo{width:min(78vw,40svh,460px);width:min(78vw,40vh,460px);height:auto;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(30,91,67,.09))}
+@supports (height:1svh){.logo{width:min(78vw,40svh,460px)}}
+.tagline{font-family:var(--serif);font-weight:400;font-size:clamp(20px,min(5.6vw,3.3vh),32px);line-height:1.42;margin:clamp(6px,1.4vh,16px) auto 0;max-width:22em;text-wrap:balance}
+.hero-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.2vh,12px);margin:clamp(16px,3vh,32px) auto 4px;max-width:640px}
+.hero-cats a{display:inline-flex;align-items:center;height:clamp(42px,5.4vh,50px);padding:0 clamp(16px,2vw,24px);border-radius:999px;text-decoration:none;font-size:clamp(15.5px,2.1vh,17.5px);font-weight:500;color:var(--green);border:1px solid rgba(30,91,67,.22);background:rgba(255,255,255,.55);transition:background .2s,color .2s}
+@media (hover:hover){.hero-cats a:hover{background:var(--green);color:#fff}}
+.scroll-cue{display:flex;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:44px;height:44px;
+  align-items:center;justify-content:center;border-radius:50%;color:var(--green);opacity:.55;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cue 2.4s ease-in-out infinite}
+.scroll-cue svg{width:22px;height:22px}
+@media (min-width:900px){.hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px)}
+  .hero .logo{width:min(46vh,540px)}.tagline{font-size:clamp(24px,3.6vh,34px);max-width:24em}
+  .hero-cats a{height:clamp(46px,6vh,54px);font-size:clamp(16px,2.2vh,18px);padding:0 26px}.about-link{font-size:17px}}
+/* category pages on phones: the header also holds the category tabs, so start the page below them */
+@media (max-width:899px){body.catview{padding-top:calc(108px + env(safe-area-inset-top))}}
+@media (max-height:520px){.hero{min-height:0;padding-bottom:28px}.scroll-cue{display:none}.logo{width:min(50vw,260px)}}
 @keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
-.logo{width:min(54vw,290px);height:auto;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(30,91,67,.09))}
-.tagline{font-family:var(--serif);font-weight:400;font-size:clamp(21px,5.7vw,28px);line-height:1.45;margin:8px auto 0;max-width:21em;text-wrap:balance}
-.hero-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 4px;max-width:560px}
-.hero-cats a{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:500;color:var(--green);border:1px solid rgba(30,91,67,.22);background:rgba(255,255,255,.5);transition:background .2s,color .2s}
-@media (hover:hover){.hero-cats a:hover{background:var(--green);color:#fff}}
-.about-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;color:var(--rose);font-weight:500;font-size:15.5px;text-decoration:none}
+.about-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:clamp(6px,1.2vh,14px);color:var(--rose);font-weight:500;font-size:clamp(15.5px,2vh,17px);text-decoration:none}
 .about-link span{border-bottom:1px solid rgba(166,62,102,.3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;
   background:var(--green);color:#fff;text-decoration:none;font-weight:500;font-size:16px;border:0;box-shadow:0 10px 22px -16px rgba(30,91,67,.7);transition:transform .2s,background .2s}
@@ -303,7 +304,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       <div class="wrap">
         <h1 style="margin:0">
           <picture>
-            <source type="image/webp" srcset="brand/logo-520.webp?v=2 520w, brand/logo-1040.webp?v=2 1040w" sizes="(min-width:540px) 300px, 56vw">
+            <source type="image/webp" srcset="brand/logo-520.webp?v=2 520w, brand/logo-1040.webp?v=2 1040w" sizes="(min-width:900px) min(46vh, 540px), min(78vw, 460px)">
             <img class="logo" src="brand/logo-520.png?v=2" width="520" height="424" alt="Jolie Design · ג׳ולי עיצובים – מגשי פירות מפוסלים, זרי כלה וסדנאות" fetchpriority="high">
           </picture>
         </h1>
@@ -492,13 +493,13 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     var id=decodeURIComponent(location.hash.replace(/^#/,'')), sub=id.split('/')[1]||''; id=id.split('/')[0]; var sec=findSec(id);
     if(sec){
       if(view==='home') {homeY=window.scrollY; fromHome=true;}
-      view=sec.id; buildCat(sec,sub); homeEl.hidden=true; catEl.hidden=false;
+      view=sec.id; buildCat(sec,sub); homeEl.hidden=true; catEl.hidden=false; document.body.classList.add('catview');
       document.title=sec.title[lang]+' · Jolie Design';
       var y=0;
       if(pendingImg){var f=catEl.querySelector('[data-img="'+pendingImg+'"]'); if(f){y=f.getBoundingClientRect().top+window.scrollY-headH()-12; f.classList.add('flash')}}
       pendingImg=null; jump(y);
     } else {
-      var was=view; view='home'; catEl.hidden=true; catEl.innerHTML=''; homeEl.hidden=false;
+      var was=view; view='home'; catEl.hidden=true; catEl.innerHTML=''; homeEl.hidden=false; document.body.classList.remove('catview');
       document.title=ui.siteTitle||document.title;
       if(id==='about'){var ab=document.getElementById('about'); jump(ab.getBoundingClientRect().top+window.scrollY-headH()-12)}
       else if(was && was!=='home'){ if(fromHome) jump(homeY); else {var c=document.getElementById('c-'+was); jump(c?c.getBoundingClientRect().top+window.scrollY-headH()-12:0)} }
