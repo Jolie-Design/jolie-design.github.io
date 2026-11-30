@@ -266,8 +266,13 @@ html[dir="ltr"] .wa-float{left:max(16px,env(safe-area-inset-left));right:auto}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 .lb{position:fixed;inset:0;z-index:60;background:var(--cream) var(--grain);display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
 .lb.open{display:flex}
-.lb img{width:min(94vw,74vh,760px);width:min(94vw,74svh,760px);height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transition:transform .2s ease}
+.lb img{width:min(94vw,66vh,720px);width:min(94vw,66svh,720px);height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transition:transform .2s ease}
 .lb .cap{margin-top:4px;text-align:center;font-family:var(--serif);font-weight:500;font-size:21px;padding:0 24px}
+.lb-ask{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;height:50px;padding:0 24px;border-radius:999px;background:var(--green);color:#fff;
+  text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;box-shadow:0 12px 26px -12px rgba(30,91,67,.6);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.lb-ask svg{width:22px;height:22px;flex:none}
+.lb-ask:active{transform:scale(.97)}
+@media (hover:hover){.lb-ask:hover{transform:translateY(-2px)}}
 .lb .count{font-size:14px;color:var(--ink-soft);margin-top:4px;letter-spacing:.04em}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(30,91,67,.18);background:var(--paper);color:var(--green);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-appearance:none;appearance:none}
 .lb button svg{width:22px;height:22px}
@@ -335,7 +340,8 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="">
   <img id="lbImg" alt="">
-  <div class="cap" id="lbCap"></div><div class="count" id="lbCount"></div>
+  <div class="cap" id="lbCap"></div><div class="count" id="lbCount" dir="ltr"></div>
+  <a class="lb-ask" id="lbAsk" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg><span id="lbAskT">לשאול על העיצוב הזה</span></a>
   <button class="x" id="lbX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button class="pv" id="lbP" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="nx" id="lbN" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -449,7 +455,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     function addGrid(list){
       var grid=el('div',{'class':list.length===1?'grid single':'grid'});
       list.forEach(function(it){
-        var idx=flat.length, t=T(it)[0], d=''; /* names only, no descriptions */ flat.push({img:it.img,t:t});
+        var idx=flat.length, t=T(it)[0], d=''; /* names only, no descriptions */ var zz=(sec.sizes||[]).filter(function(z){return z.id===it.size})[0]; flat.push({img:it.img,t:t,sec:sec.title[lang],size:zz?(zz[lang]||zz.he):''});
         var src='images/'+it.img;
         var img=el('img',{src:src+'-600.webp',srcset:src+'-600.webp 600w, '+src+'-1200.webp 1200w',sizes:'(min-width:980px) 360px, (min-width:620px) 46vw, 92vw',
           width:'600',height:'600',loading:idx<2?'eager':'lazy',decoding:'async',alt:d?t+' – '+d:t});
@@ -521,8 +527,12 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
   // ---- lightbox
   var lbEl=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap'), lastFocus=null, lockY=0;
   function show(i){cur=(i+flat.length)%flat.length;var f=flat[cur];
-    lbImg.src='images/'+f.img+'-1200.webp'; lbImg.alt=f.t; lbCap.textContent=''; document.getElementById('lbCount').textContent=(cur+1)+' / '+flat.length; lbEl.setAttribute('aria-label',f.t);
+    lbImg.src='images/'+f.img+'-1200.webp'; lbImg.alt=f.t; lbCap.textContent=''; setAsk(f); document.getElementById('lbCount').textContent=(cur+1)+' / '+flat.length; lbEl.setAttribute('aria-label',f.t);
     var n=flat[(cur+1)%flat.length]; (new Image()).src='images/'+n.img+'-1200.webp';}
+  function setAsk(f){var url='https://jolie-design.github.io/images/'+f.img+'-1200.webp', what=f.sec+(f.size?' – '+f.size:'');
+    document.getElementById('lbAskT').textContent=lang==='fr'?'Demander ce modèle':'לשאול על העיצוב הזה';
+    document.getElementById('lbAsk').href=wa(lang==='fr'?'Bonjour Jolie Design, je souhaite des informations sur ce modèle ('+what+') :\n'+url
+      :'שלום ג׳ולי עיצובים, אשמח לפרטים על העיצוב הזה ('+what+'):\n'+url)}
   function openLb(i){lastFocus=document.activeElement;show(i);lbEl.classList.add('open');lockY=window.scrollY;document.body.style.overflow='hidden';document.getElementById('lbX').focus({preventScroll:true});history.pushState({lb:1},'')}
   function closeLb(fromPop){if(!lbEl.classList.contains('open'))return;lbEl.classList.remove('open');document.body.style.overflow='';lbImg.style.transform='';
     if(lastFocus)lastFocus.focus({preventScroll:true}); jump(lockY); if(!fromPop&&history.state&&history.state.lb)history.back()}
