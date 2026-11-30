@@ -52,6 +52,12 @@ html[lang="fr"]{--font:"Bricolage Grotesque",system-ui,-apple-system,sans-serif}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--head-h) + 8px)}
 body{margin:0;padding-top:calc(60px + env(safe-area-inset-top));background:var(--cream) var(--grain);color:var(--green);font-family:var(--font);font-weight:400;line-height:1.55;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+/* gentle colour play over the whole page (fixed, so it stays put while scrolling) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 50% at 50% -5%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),
+    radial-gradient(55% 45% at 105% 85%,rgba(214,150,175,.34),rgba(214,150,175,0) 70%),
+    radial-gradient(50% 40% at -5% 55%,rgba(255,244,247,.55),rgba(255,244,247,0) 70%),
+    radial-gradient(40% 30% at 15% 105%,rgba(196,214,170,.18),rgba(196,214,170,0) 70%)}
 img{max-width:100%;display:block}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -166,7 +172,11 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .band > .wrap{position:relative;z-index:1}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--green);text-decoration:none;font-weight:500;font-size:15px}
 .back svg{width:18px;height:18px}
-.sec-head{text-align:center;margin:clamp(6px,2vw,16px) auto clamp(26px,5vw,44px);max-width:640px}
+.sec-head{position:relative;isolation:isolate;text-align:center;margin:clamp(6px,2vw,16px) auto clamp(26px,5vw,44px);max-width:640px}
+/* soft light behind each page title, like the glow behind the logo on the home page */
+.sec-head::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(140vw,980px);height:calc(100% + 220px);transform:translate(-50%,-55%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 100%)}
+.band{overflow-x:clip}
 .sec-head .mark{display:block;width:32px;height:1px;background:var(--green);opacity:.35;margin:0 auto 16px}
 .sec-head h2{font-family:var(--serif);font-size:clamp(30px,7.4vw,42px);font-weight:500;margin:0;line-height:1.15}
 .sec-intro{margin:12px auto 0;font-size:17.5px;font-weight:400;line-height:1.7;color:var(--ink-soft)}
