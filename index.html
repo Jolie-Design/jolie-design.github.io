@@ -196,6 +196,24 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 @media (min-width:980px){.grid.single{grid-template-columns:minmax(0,calc(33.33% - 20px))}}
 .item{margin:0;text-align:center}
 .grid{row-gap:clamp(10px,3vw,28px)}
+/* bigger photos on phones: tighter page margins and gaps, a single photo gets more room */
+@media (max-width:619px){
+  .band > .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .band .sec-head,.band .soon{padding:0 10px}
+  .grid{column-gap:6px;row-gap:6px}
+  .grid.single{grid-template-columns:minmax(0,72%)}
+  .item img{transform:scale(1.07)}
+}
+/* sizes: one column per size, side by side, from tablet width up */
+.band > .wrap{max-width:1320px}
+@media (min-width:700px){
+  .sizes-row{display:grid;grid-template-columns:repeat(min(var(--n,4),2),minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+  .size-col .size-h{margin-top:4px}
+  .size-col .grid,.size-col .grid.single{grid-template-columns:minmax(0,1fr)}
+  .sizes-row + .size-h{margin-top:clamp(40px,6vw,64px)}
+}
+@media (min-width:1000px){.sizes-row{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}
+@media (min-width:1000px){.band .grid:not(.single){grid-template-columns:repeat(4,minmax(0,1fr))}.size-col .grid:not(.single){grid-template-columns:minmax(0,1fr)}}
 .item button{all:unset;cursor:zoom-in;display:block;position:relative;aspect-ratio:1/1;margin:0 auto -6px;width:100%;-webkit-tap-highlight-color:transparent}
 .item button::before{content:"";position:absolute;inset:14% 12% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));z-index:0}
 .item img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -427,14 +445,17 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       inner.appendChild(grid);
     }
     var sizes=sec.sizes||[], sized=sizes.length&&its.some(function(it){return it.size});
-    if(sized){ // one block per size (small → giant), each with its people count / dimensions
-      var nh=0;
+    if(sized){ // sizes side by side on wide screens (small → giant), stacked on phones
+      var nh=0, row=el('div',{'class':'sizes-row'}), target=inner;
+      inner.appendChild(row);
       sizes.forEach(function(z){
         var g=its.filter(function(it){return it.size===z.id}); if(!g.length) return;
         var note=[z.note&&z.note[lang],z.dims&&z.dims[lang]].filter(Boolean).join(' · ');
-        inner.appendChild(el('div',{'class':'size-h'+(nh++?'':' first'),id:'size-'+z.id},[el('h3',{text:z[lang]||z.he}),note?el('p',{text:note}):null].filter(Boolean)));
+        var col=el('div',{'class':'size-col'}); row.appendChild(col); inner=col;
+        col.appendChild(el('div',{'class':'size-h'+(nh++?'':' first'),id:'size-'+z.id},[el('h3',{text:z[lang]||z.he}),note?el('p',{text:note}):null].filter(Boolean)));
         addGrid(g);
       });
+      inner=target; row.style.setProperty('--n',row.children.length);
       var rest=its.filter(function(it){return !sizes.some(function(z){return z.id===it.size})});
       if(rest.length){inner.appendChild(el('div',{'class':'size-h'+(nh++?'':' first')},[el('h3',{text:ui.moreItems||'עוד עיצובים'})]));addGrid(rest)}
     } else if(its.length) addGrid(its);
