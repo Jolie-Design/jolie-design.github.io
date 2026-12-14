@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Frank+Ruhl+Libre:wght@300;400;500;600&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="format-detection" content="telephone=no">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://jolie-design.github.io/#business", "name": "Jolie Design · ג׳ולי עיצובים", "alternateName": ["ג׳ולי עיצובים", "Jolie Design"], "description": "עשר שנים של אומנות בפירות ובפרחים: מגשי פירות וירקות מעוצבים בעבודת יד, זרי כלה ועיצוב בפרחים, וסדנאות. עסק משפחתי – ג׳והנה ונטלי.", "url": "https://jolie-design.github.io/", "telephone": "+972-54-807-1343", "image": "https://jolie-design.github.io/og-3.jpg", "logo": "https://jolie-design.github.io/brand/logo-520.png", "sameAs": ["https://www.instagram.com/jolie_design7/"], "areaServed": {"@type": "Country", "name": "Israel"}, "knowsLanguage": ["he", "fr"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שירותים · Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "מגשים מעוצבים – מגשי פירות ומגשי ירקות", "alternateName": "Plateaux sculptés de fruits et de légumes"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "גילוף אומנותי בפירות – דיוקנאות וציורים מגולפים באבטיח", "alternateName": "Sculpture artistique sur fruits – portraits et dessins sculptés dans la pastèque"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "פרחים – זרי כלה, עיצוב בפרחים וזרים מעוצבים", "alternateName": "Créations florales – bouquets de mariée, décoration florale, bouquets de créateur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "סדנאות פיסול פירות ושזירת פרחים", "alternateName": "Ateliers de sculpture de fruits et d'art floral"}}]}}</script>
-<link rel="stylesheet" href="brand/tokens.css?v=2">
+<link rel="stylesheet" href="brand/tokens.css?v=3">
 <style>:root{--head-h:108px} /* page-local: header height incl. category tabs on phones */
 
 *{box-sizing:border-box}
@@ -97,15 +97,15 @@ html[lang="fr"] .lang{font-family:var(--font-sans-he)}
   background:var(--glow-hero)}
 .logo{width:min(78vw,40svh,460px);width:min(78vw,40vh,460px);height:auto;margin:0 auto;filter:drop-shadow(var(--shadow-logo-lg))}
 @supports (height:1svh){.logo{width:min(78vw,40svh,460px)}}
-.tagline{font-family:var(--font-serif);font-weight:var(--fw-regular);font-size:var(--fs-tagline);line-height:1.42;margin:clamp(var(--space-6),1.4vh,var(--space-16)) auto 0;max-width:22em;text-wrap:balance}
+.tagline{font-family:var(--font-serif);font-weight:var(--fw-light);font-size:calc(var(--fs-tagline) * 1.07);letter-spacing:var(--tracking-display);line-height:1.38;margin:clamp(var(--space-6),1.4vh,var(--space-16)) auto 0;max-width:22em;text-wrap:balance}
 .hero-cats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(var(--space-8),1.2vh,var(--space-12));margin:clamp(var(--space-16),3vh,var(--space-32)) auto var(--space-4);max-width:640px}
-.hero-cats a{display:inline-flex;align-items:center;height:clamp(42px,5.4vh,50px);padding:0 clamp(var(--space-16),2vw,var(--space-24));border-radius:var(--radius-pill);text-decoration:none;font-size:clamp(15.5px,2.1vh,17.5px);font-weight:var(--fw-medium);color:var(--color-text);border:var(--border-hairline) solid var(--color-border-strong);background:var(--color-surface-veil);transition:background var(--dur-base),color var(--dur-base)}
-@media (hover:hover){.hero-cats a:hover{background:var(--color-action);color:var(--color-text-on-action)}}
+.hero-cats a{display:inline-flex;align-items:center;height:clamp(42px,5.4vh,50px);padding:0 clamp(var(--space-16),2vw,var(--space-24));border-radius:var(--radius-pill);text-decoration:none;font-size:clamp(15.5px,2.1vh,17.5px);font-weight:var(--fw-medium);color:var(--color-text);border:var(--border-hairline) solid var(--color-border-strong);background:var(--color-surface-veil);box-shadow:var(--highlight-top);transition:background var(--dur-base),color var(--dur-base),box-shadow var(--dur-base),border-color var(--dur-base)}
+@media (hover:hover){.hero-cats a:hover{background:var(--sheen-action),var(--color-action);color:var(--color-text-on-action);border-color:var(--color-action);box-shadow:var(--shadow-action)}}
 .scroll-cue{display:flex;position:absolute;left:50%;bottom:calc(var(--space-14) + env(safe-area-inset-bottom));transform:translateX(-50%);width:var(--control-touch);height:var(--control-touch);
   align-items:center;justify-content:center;border-radius:var(--radius-round);color:var(--color-text);opacity:.55;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cue 2.4s ease-in-out infinite}
 .scroll-cue svg{width:var(--icon-lg);height:var(--icon-lg)}
 @media (min-width:900px){.hero{min-height:calc(100vh - var(--header-h-desk));min-height:calc(100svh - var(--header-h-desk))}
-  .hero .logo{width:min(46vh,540px)}.tagline{font-size:clamp(24px,3.6vh,34px);max-width:24em}
+  .hero .logo{width:min(46vh,540px)}.tagline{font-size:clamp(25px,3.85vh,36px);max-width:24em}
   .hero-cats a{height:clamp(46px,6vh,54px);font-size:clamp(16px,2.2vh,18px);padding:0 var(--space-24)}.about-link{font-size:var(--fs-lg)}}
 /* category pages on phones: the header also holds the category tabs, so start the page below them */
 @media (max-width:899px){body.catview{padding-top:calc(var(--head-h) + env(safe-area-inset-top))}}
