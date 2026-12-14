@@ -103,6 +103,11 @@ def cutout(im):
     refined = ndi.binary_fill_holes(largest(refined))
     refined = cv2.morphologyEx(refined.astype(np.uint8), cv2.MORPH_OPEN, disk(diag * 0.0025)) > 0
     refined = ndi.binary_fill_holes(largest(refined))
+    # smooth out bites GrabCut takes where subject and background have similar colours
+    # (e.g. a dark-green watermelon against a dark wall): close the outline, but only
+    # take back pixels the models also think belong to the subject
+    closed = cv2.morphologyEx(refined.astype(np.uint8), cv2.MORPH_CLOSE, disk(diag * 0.02)) > 0
+    refined = refined | (closed & (fused > 0.5))
     sm = cv2.GaussianBlur(refined.astype(np.float32), (0, 0), diag * 0.0012)
     hard = sm > 0.5
     alpha = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 1.0)
@@ -114,22 +119,28 @@ def cutout(im):
     out = rgb.astype(np.float64) / 255.
     out[band] = fg[band]
 
-    # soft fade where the subject runs off the photo frame (no hard straight cuts)
+    # soft fade where the subject runs off the photo frame (no hard straight cuts).
+    # The longer the contact, the longer and gentler the fade, so a cut-off edge melts away.
     m = max(2, int(0.005 * min(W, H)))
     near = {'top': hard[:m].any(0).mean(), 'bottom': hard[-m:].any(0).mean(),
             'left': hard[:, :m].any(1).mean(), 'right': hard[:, -m:].any(1).mean()}
-    f = max(12, int(0.035 * min(W, H)))
     yy = np.arange(H)[:, None].astype(np.float32); xx = np.arange(W)[None, :].astype(np.float32)
     fade = np.ones((H, W), np.float32)
-    if near['top'] > 0.004: fade = np.minimum(fade, np.clip(yy / f, 0, 1))
-    if near['bottom'] > 0.004: fade = np.minimum(fade, np.clip((H - 1 - yy) / f, 0, 1))
-    if near['left'] > 0.004: fade = np.minimum(fade, np.clip(xx / f, 0, 1))
-    if near['right'] > 0.004: fade = np.minimum(fade, np.clip((W - 1 - xx) / f, 0, 1))
+    def ramp(d, c):
+        f = max(12.0, min(W, H) * (0.035 + 0.20 * min(c, 0.5)))   # 3.5% .. 13.5% of the short side
+        t = np.clip(d / f, 0, 1)
+        return t * t * (3 - 2 * t)                                  # smoothstep
+    if near['top'] > 0.004: fade = np.minimum(fade, ramp(yy, near['top']))
+    if near['bottom'] > 0.004: fade = np.minimum(fade, ramp(H - 1 - yy, near['bottom']))
+    if near['left'] > 0.004: fade = np.minimum(fade, ramp(xx, near['left']))
+    if near['right'] > 0.004: fade = np.minimum(fade, ramp(W - 1 - xx, near['right']))
     alpha = alpha * fade
 
     rgba = np.dstack([np.clip(out * 255, 0, 255).astype(np.uint8), (alpha * 255).astype(np.uint8)])
     qa = dict(area=round(float(hard.mean()), 3), gc_ratio=round(float(ratio), 3),
               frame_contact={k: round(float(v), 3) for k, v in near.items() if v > 0.004})
+    # the photo itself cuts the subject off: the cutout will show a faded edge, so suggest the photo version
+    qa['cut_off'] = bool(sum(near.values()) > 0.35 or max(near.values()) > 0.25)
     return rgba, qa
 
 

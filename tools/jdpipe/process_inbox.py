@@ -108,6 +108,10 @@ def main():
             item['size'] = str(job['size'])[:20]
         item['status'] = status
         item['mode'] = mode
+        if qa.get('cut_off'):
+            item['cut'] = 1      # the photo itself cuts the subject off -> admin suggests the photo version
+        else:
+            item.pop('cut', None)
         item['added'] = item.get('added') or time.strftime('%Y-%m-%d')
         if err:
             item['error'] = err
