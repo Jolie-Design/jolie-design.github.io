@@ -477,34 +477,6 @@
           "status": "pending",
           "mode": "photo",
           "added": "2026-12-14"
-        },
-        {
-          "img": "ca-261214-hbmn9",
-          "he": [
-            "גילוף אומנותי",
-            ""
-          ],
-          "fr": [
-            "Sculpture artistique",
-            ""
-          ],
-          "status": "pending",
-          "mode": "cutout",
-          "added": "2026-12-14"
-        },
-        {
-          "img": "ca-261214-jx676",
-          "he": [
-            "גילוף אומנותי",
-            ""
-          ],
-          "fr": [
-            "Sculpture artistique",
-            ""
-          ],
-          "status": "pending",
-          "mode": "cutout",
-          "added": "2026-12-14"
         }
       ]
     },
