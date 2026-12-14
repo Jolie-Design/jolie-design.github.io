@@ -200,13 +200,14 @@
           "img": "b1-13",
           "he": [
             "עלי תפוח",
-            "עלי תפוח מגולפים, אבטיח במדרגות, אננס, תאנים ותמרים."
+            ""
           ],
           "fr": [
             "Feuilles de pomme",
-            "Pommes sculptées en feuilles, pastèque en escalier, ananas, figues et dattes."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "platter-05",
