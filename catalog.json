@@ -267,6 +267,22 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-hpum9",
+          "he": [
+            "מגש קוקוס מפואר",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "xl",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
