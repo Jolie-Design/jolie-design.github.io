@@ -96,13 +96,14 @@
           "img": "b1-01",
           "he": [
             "פרח המלון",
-            "פרח גדול מגולף ממלון ובמרכזו קיווי, בין אבטיח, אננס וענבים."
+            ""
           ],
           "fr": [
             "La fleur de melon",
-            "Une grande fleur sculptée dans un melon, cœur de kiwi, entourée de pastèque, ananas et raisin."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "s"
         },
         {
           "img": "b1-04",
