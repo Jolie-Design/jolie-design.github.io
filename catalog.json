@@ -397,6 +397,20 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "ca-261214-h173b",
+          "he": [
+            "נסיך קטן נולד",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ]
     },
