@@ -1118,6 +1118,22 @@
           "mode": "cutout",
           "cut": 1,
           "added": "2026-12-14"
+        },
+        {
+          "img": "fl-261214-yevlo",
+          "he": [
+            "זר מיוחד בצבעים של סגול",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "designer",
+          "status": "pending",
+          "mode": "cutout",
+          "cut": 1,
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
