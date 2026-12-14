@@ -297,21 +297,6 @@
           "added": "2026-12-14"
         },
         {
-          "img": "fr-261214-0s3le",
-          "he": [
-            "מגשי ירקות",
-            ""
-          ],
-          "fr": [
-            "Plateaux de légumes",
-            ""
-          ],
-          "sub": "veg",
-          "status": "pending",
-          "mode": "cutout",
-          "added": "2026-12-14"
-        },
-        {
           "img": "fr-261214-655dv",
           "he": [
             "מגשי ירקות",
@@ -496,6 +481,22 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-0s3le",
+          "he": [
+            "מגשי ירקות",
+            ""
+          ],
+          "fr": [
+            "Plateaux de légumes",
+            ""
+          ],
+          "sub": "veg",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14",
+          "of": "fr-261214-yjoln"
         }
       ],
       "navTitle": {
@@ -1274,13 +1275,6 @@
         "fr-261214-j2g66",
         "fr-261214-9d3ef",
         "fr-261214-vlo73"
-      ]
-    },
-    {
-      "sec": "fruit",
-      "ids": [
-        "fr-261214-yjoln",
-        "fr-261214-0s3le"
       ]
     }
   ]
