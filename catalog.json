@@ -477,6 +477,20 @@
           "status": "pending",
           "mode": "photo",
           "added": "2026-12-14"
+        },
+        {
+          "img": "ca-261214-4vfqg",
+          "he": [
+            "גילוף אומנותי",
+            ""
+          ],
+          "fr": [
+            "Sculpture artistique",
+            ""
+          ],
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ]
     },
