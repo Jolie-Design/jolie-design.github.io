@@ -120,6 +120,8 @@ def main():
             item['sub'] = str(job['sub'])[:40]
         if job.get('size'):
             item['size'] = str(job['size'])[:20]
+        if job.get('of') and ID_RE.match(str(job['of'])) and job['of'] != iid:
+            item['of'] = str(job['of'])  # another photo of an existing design (shown together on the site)
         item['status'] = status
         item['mode'] = mode
         if qa.get('cut_off'):
