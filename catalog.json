@@ -411,6 +411,20 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "ca-261214-psevf",
+          "he": [
+            "אבטיח בצורת אריסה",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ]
     },
