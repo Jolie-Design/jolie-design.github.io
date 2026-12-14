@@ -283,6 +283,21 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-qnxki",
+          "he": [
+            "חנוכיה מירקות",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "veg",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
