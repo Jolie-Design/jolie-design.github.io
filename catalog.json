@@ -119,13 +119,14 @@
           "img": "platter-10",
           "he": [
             "ורד לבן",
-            "ורד ממלון לבן במרכז, מנגו, אננס ופרחי קלמנטינה."
+            ""
           ],
           "fr": [
             "La rose blanche",
-            "Une rose de melon blanc au centre, mangue, ananas et fleurs de clémentine."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "b1-09",
