@@ -758,6 +758,20 @@
           "added": "2026-12-14"
         },
         {
+          "img": "ca-261214-goysd",
+          "he": [
+            "גילוף אומנותי",
+            ""
+          ],
+          "fr": [
+            "Sculpture artistique",
+            ""
+          ],
+          "mode": "cutout",
+          "added": "2026-12-14",
+          "of": "ca-261214-cmd7c"
+        },
+        {
           "img": "ca-261214-cv0cl",
           "he": [
             "גילוף אומנותי",
@@ -768,19 +782,6 @@
             ""
           ],
           "status": "pending",
-          "mode": "cutout",
-          "added": "2026-12-14"
-        },
-        {
-          "img": "ca-261214-goysd",
-          "he": [
-            "גילוף אומנותי",
-            ""
-          ],
-          "fr": [
-            "Sculpture artistique",
-            ""
-          ],
           "mode": "cutout",
           "added": "2026-12-14"
         },
@@ -1220,13 +1221,6 @@
     }
   },
   "hints": [
-    {
-      "sec": "carving",
-      "ids": [
-        "ca-261214-cmd7c",
-        "ca-261214-goysd"
-      ]
-    },
     {
       "sec": "carving",
       "ids": [
