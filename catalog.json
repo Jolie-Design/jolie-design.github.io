@@ -425,6 +425,20 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "ca-261214-yxiwu",
+          "he": [
+            "חייל גולני מתגייס",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ]
     },
