@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://jolie-design.github.io/sitemap.xml
+Sitemap: https://joliedesign.co.il/sitemap.xml
