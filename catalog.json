@@ -109,13 +109,14 @@
           "img": "b1-04",
           "he": [
             "לוטוס ירוק",
-            "פרח לוטוס ממלון ירוק, קרמבולות, תותים ותמרים ממולאים באגוזים."
+            ""
           ],
           "fr": [
             "Le lotus vert",
-            "Un lotus de melon vert, des caramboles, des fraises et des dattes fourrées aux noix."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "platter-10",
