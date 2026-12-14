@@ -83,13 +83,14 @@
           "img": "b1-03",
           "he": [
             "ורד אבטיח",
-            "ורד מגולף מאבטיח, פרחי קלמנטינה ומנגו חתוך לקוביות."
+            ""
           ],
           "fr": [
             "La rose de pastèque",
-            "Une rose sculptée dans la pastèque, des fleurs de clémentine et une mangue en cubes."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "b1-01",
