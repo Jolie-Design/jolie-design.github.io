@@ -172,6 +172,8 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .hero-fl{margin-top:clamp(var(--space-6),1.2vh,var(--space-14))}
 .sec-head h2{font-family:var(--font-serif);font-size:var(--fs-display);font-weight:var(--fw-light);letter-spacing:var(--tracking-display);margin:0;line-height:var(--lh-display)}
 .sec-intro{margin:var(--space-12) auto 0;font-size:var(--fs-lg);font-weight:var(--fw-regular);line-height:var(--lh-loose);color:var(--color-text-muted)}
+.sec-head.compact{margin-bottom:clamp(var(--space-20),3vw,var(--space-32))}
+.sec-head.compact h2{font-size:clamp(30px,7vw,44px)}
 .sec-cta{text-align:center;margin-top:clamp(var(--space-24),5vw,var(--space-40))}
 /* sub-categories: a quiet segmented control, visually distinct from the main category pills */
 .subchips{display:flex;width:max-content;max-width:100%;gap:var(--space-2);padding:var(--space-4);margin:calc(-1*clamp(var(--space-10),2vw,var(--space-20))) auto clamp(var(--space-24),4vw,var(--space-40));
@@ -196,6 +198,25 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .grid.single{grid-template-columns:minmax(0,calc(50% - 6px));justify-content:center}
 @media (min-width:980px){.grid.single{grid-template-columns:minmax(0,calc(33.33% - 20px))}}
 .item{margin:0;text-align:center}
+/* trays: one card per size */
+.szgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-14) var(--space-10)}
+@media (min-width:700px){.szgrid{grid-template-columns:repeat(min(var(--n,4),4),minmax(0,1fr));gap:clamp(var(--space-16),2.5vw,var(--space-28))}}
+@media (min-width:700px){.szgrid[style*="--n:1"],.szgrid[style*="--n:2"]{max-width:640px;margin:0 auto}}
+.szcard{display:block;text-decoration:none;color:inherit;text-align:center;-webkit-tap-highlight-color:transparent}
+.szcard .ph{display:block;position:relative;aspect-ratio:4/5;border-radius:var(--shape-arch);background:var(--fill-arch);box-shadow:var(--shadow-arch-edge)}
+.szcard img{position:absolute;left:0;width:100%;max-width:none;height:auto;bottom:6%;filter:drop-shadow(var(--shadow-photo-soft));transition:transform var(--dur-photo) var(--ease-out)}
+@media (hover:hover){.szcard:hover img{transform:translateY(-6px) scale(1.015)}}
+.szcard:active img{transform:scale(.98)}
+.szt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--space-10) var(--space-4) 0}
+.szt b{font-family:var(--font-serif);font-weight:var(--fw-light);font-size:clamp(24px,6vw,30px);letter-spacing:var(--tracking-display);line-height:1.1}
+.szt small{font-size:var(--fs-xs);color:var(--color-accent);font-weight:var(--fw-medium)}
+.szn{display:inline-flex;align-items:center;gap:var(--space-6);margin-top:var(--space-6);min-height:36px;padding:0 var(--space-14);border-radius:var(--radius-pill);border:var(--border-hairline) solid var(--color-action);font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--color-text)}
+.szn svg{width:14px;height:14px}
+html[dir="rtl"] .szn svg,html[dir="rtl"] .size-h.sub-h svg{transform:scaleX(-1)}
+@media (hover:hover){.szcard:hover .szn{background:var(--color-action);color:var(--color-text-on-action)}}
+a.size-h{text-decoration:none;color:inherit}
+.size-h.sub-h p{display:inline-flex;align-items:center;gap:var(--space-6)}
+.size-h.sub-h svg{width:14px;height:14px}
 .grid{row-gap:clamp(var(--space-10),3vw,var(--space-28))}
 /* bigger photos on phones: tighter page margins and gaps, a single photo gets more room */
 @media (max-width:619px){
@@ -448,19 +469,36 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     route(true);
   }
 
-  function buildCat(sec,sub){
+  function buildCat(sec,sub,size){
     catEl.innerHTML=''; flat=[];
     var ls=liveSubs(sec), allSubs=sec.subs||[]; if(!allSubs.some(function(x){return x.id===sub})) sub='';
+    var sizes=sec.sizes||[], fr=lang==='fr';
+    // sections with sizes (trays): overview = one photo per size, then a page per size with all its designs
+    function bucketsOf(list){var b=[];sizes.forEach(function(z){var g=list.filter(function(it){return it.size===z.id});if(g.length)b.push({id:z.id,z:z,items:g})});
+      var rest=list.filter(function(it){return !sizes.some(function(z){return z.id===it.size})});if(rest.length)b.push({id:'more',z:null,items:rest});return b}
+    function bName(b){return b.z?(b.z[lang]||b.z.he):(ui.moreItems||(fr?'Autres':'עוד עיצובים'))}
+    function bNote(b){return b.z?[b.z.note&&b.z.note[lang],b.z.dims&&b.z.dims[lang]].filter(Boolean).join(' · '):''}
+    function subHref(sb){return '#'+sec.id+(sb?'/'+sb:'')}
+    function sizeHref(sb,bid){return '#'+sec.id+'/'+(sb||'all')+'/'+bid}
     var hasIntro=sec.intro&&sec.intro[lang];
     var back=el('a',{'class':'back',href:'#'},[svg('i-back'),el('span',{text:ui.back})]);
     back.addEventListener('click',function(e){if(fromHome){e.preventDefault();history.back()}});
     var hk=[el('h2',{text:sec.title[lang]})];
     if(sec.draft) hk.push(el('span',{'class':'draft-badge',text:ui.draft||'DRAFT'}));
-    if(hasIntro) hk.push(el('p',{'class':'sec-intro',text:sec.intro[lang]}));
-    else if(sec.teaser&&sec.teaser[lang]) hk.push(el('p',{'class':'sec-intro',text:sec.teaser[lang]}));
-    var fl=svg('i-flourish'); fl.setAttribute('class','flourish'); fl.setAttribute('viewBox','0 0 180 34'); hk.push(fl);
-    var inner=el('div',{'class':'wrap'},[back,el('div',{'class':'sec-head'},hk)]);
-    if(allSubs.length>1){
+    var compact=!!(sizes.length&&size); // a size page: short header, photos first
+    if(!compact){
+      if(hasIntro) hk.push(el('p',{'class':'sec-intro',text:sec.intro[lang]}));
+      else if(sec.teaser&&sec.teaser[lang]) hk.push(el('p',{'class':'sec-intro',text:sec.teaser[lang]}));
+      var fl=svg('i-flourish'); fl.setAttribute('class','flourish'); fl.setAttribute('viewBox','0 0 180 34'); hk.push(fl);
+    }
+    var inner=el('div',{'class':'wrap'},[back,el('div',{'class':'sec-head'+(compact?' compact':'')},hk)]);
+    var baseIts=items(sec).filter(function(it){return !sub||it.sub===sub});
+    var sizePage=null; if(sizes.length&&size){var bb=bucketsOf(baseIts);sizePage=bb.filter(function(b){return b.id===size})[0]||null;if(sizePage)sizePage.all=bb}
+    if(sizePage){ // back link goes to the sizes overview of this sub-category
+      back.setAttribute('href',subHref(sub)); back.lastChild.textContent=fr?'Toutes les tailles':'כל הגדלים';
+      back.replaceWith(back.cloneNode(true)); back=inner.querySelector('.back');
+    }
+    if(allSubs.length>1&&!sizePage){
       var chips=el('nav',{'class':'subchips','aria-label':sec.title[lang]});
       [{id:'',name:ui.all||'הכל'}].concat(allSubs.map(function(x){return {id:x.id,name:(x.short&&x.short[lang])||x[lang]||x.he}})).forEach(function(x){
         var a=el('a',{href:'#'+sec.id+(x.id?'/'+x.id:''),'class':x.id===sub?'on':'',text:x.name});
@@ -469,7 +507,7 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       });
       inner.appendChild(chips);
     }
-    var its=items(sec).filter(function(it){return !sub||it.sub===sub});
+    var its=baseIts;
     function addGrid(list){
       var grid=el('div',{'class':list.length===1?'grid single':'grid'});
       list.forEach(function(it){
@@ -484,24 +522,31 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
       });
       inner.appendChild(grid);
     }
-    var sizes=sec.sizes||[], sized=sizes.length&&its.some(function(it){return it.size});
-    if(sized){ // sizes side by side on wide screens (small → giant), stacked on phones
-      var nh=0, row=el('div',{'class':'sizes-row'}), target=inner;
-      inner.appendChild(row);
-      sizes.forEach(function(z){
-        var g=its.filter(function(it){return it.size===z.id}); if(!g.length) return;
-        var note=[z.note&&z.note[lang],z.dims&&z.dims[lang]].filter(Boolean).join(' · ');
-        var col=el('div',{'class':'size-col'}); row.appendChild(col); inner=col;
-        col.appendChild(el('div',{'class':'size-h'+(nh++?'':' first'),id:'size-'+z.id},[el('h3',{text:z[lang]||z.he}),note?el('p',{text:note}):null].filter(Boolean)));
-        addGrid(g);
+    function sizeCards(sb,list){ // one photo per size, with the number of designs; tap = that size's page
+      var bs=bucketsOf(list), row=el('div',{'class':'szgrid','style':'--n:'+bs.length});
+      bs.forEach(function(b){var it=b.items[0], src='images/'+it.img, n=b.items.length, note=bNote(b);
+        var img=el('img',{src:src+'-600.webp',srcset:src+'-600.webp 600w, '+src+'-1200.webp 1200w',sizes:'(min-width:1000px) 300px, (min-width:700px) 30vw, 46vw',width:'600',height:'600',loading:'lazy',decoding:'async',alt:''});
+        var kids=[el('span',{'class':'ph'},[img]),el('span',{'class':'szt'},[el('b',{text:bName(b)}),note?el('small',{text:note}):null,
+          el('span',{'class':'szn'},[el('span',{text:ui.count.replace('{n}',n)}),svg('i-arrow')])].filter(Boolean))];
+        row.appendChild(el('a',{'class':'szcard',href:sizeHref(sb,b.id),'aria-label':bName(b)+(note?' – '+note:'')+' – '+ui.count.replace('{n}',n)},kids))});
+      return row}
+    if(sizePage){
+      var sw=el('nav',{'class':'subchips','aria-label':fr?'Tailles':'גדלים'});
+      sizePage.all.forEach(function(b){sw.appendChild(el('a',{href:sizeHref(sub,b.id),'class':b.id===sizePage.id?'on':'',text:bName(b)}))});
+      if(sizePage.all.length>1) inner.appendChild(sw);
+      var nt=bNote(sizePage), sn=sub?subName(sec,sub):'';
+      inner.appendChild(el('div',{'class':'size-h first'},[el('h3',{text:bName(sizePage)+(sn?' · '+sn:'')}),nt?el('p',{text:nt}):null].filter(Boolean)));
+      addGrid(sizePage.items);
+    } else if(sizes.length&&its.length){
+      var groups=sub||!allSubs.length?[{id:sub,list:its}]:allSubs.map(function(x){return {id:x.id,x:x,list:its.filter(function(it){return it.sub===x.id})}}).filter(function(g){return g.list.length});
+      groups.forEach(function(g,gi){
+        if(g.x) inner.appendChild(el('a',{'class':'size-h sub-h'+(gi?'':' first'),href:subHref(g.id)},[el('h3',{text:g.x[lang]||g.x.he}),el('p',{},[el('span',{text:ui.count.replace('{n}',g.list.length)}),svg('i-arrow')])]));
+        if(bucketsOf(g.list).length>1) inner.appendChild(sizeCards(g.id,g.list)); else addGrid(g.list);
       });
-      inner=target; row.style.setProperty('--n',row.children.length);
-      var rest=its.filter(function(it){return !sizes.some(function(z){return z.id===it.size})});
-      if(rest.length){inner.appendChild(el('div',{'class':'size-h'+(nh++?'':' first')},[el('h3',{text:ui.moreItems||'עוד עיצובים'})]));addGrid(rest)}
     } else if(its.length) addGrid(its);
     else inner.appendChild(el('p',{'class':'soon',text:ui.soon||''}));
     catEl.appendChild(el('section',{'class':'band '+sec.id,'aria-labelledby':''},[inner]));
-    reveal(catEl.querySelectorAll('.item,.size-h'));
+    reveal(catEl.querySelectorAll('.item,.size-h,.szcard'));
   }
 
   // ---- router: '' / #about = home, #<section id> = category page
@@ -510,10 +555,10 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
     f.href=wa(sec?(lang==='fr'?'Bonjour Jolie Design, je souhaite des informations sur « '+sec.title.fr+' ».':'שלום ג׳ולי עיצובים, אשמח לפרטים על '+sec.title.he+'.'):ui.waGeneral);
     f.setAttribute('aria-label',(lang==='fr'?'WhatsApp – infos et commandes':'וואטסאפ – לפרטים והזמנות'))}
   function route(initial){
-    var id=decodeURIComponent(location.hash.replace(/^#/,'')), sub=id.split('/')[1]||''; id=id.split('/')[0]; var sec=findSec(id);
+    var id=decodeURIComponent(location.hash.replace(/^#/,'')), parts=id.split('/'), sub=parts[1]||'', size=parts[2]||''; if(sub==='all')sub=''; id=parts[0]; var sec=findSec(id);
     if(sec){
-      if(view==='home') {homeY=window.scrollY; fromHome=true;}
-      view=sec.id; buildCat(sec,sub); homeEl.hidden=true; catEl.hidden=false; document.body.classList.add('catview');
+      if(view==='home') {homeY=window.scrollY; fromHome=true;} else if(view===sec.id) fromHome=false; // moving inside a category: "back" then goes home by link
+      view=sec.id; buildCat(sec,sub,size); homeEl.hidden=true; catEl.hidden=false; document.body.classList.add('catview');
       document.title=sec.title[lang]+' · Jolie Design';
       var y=0;
       if(pendingImg){var f=catEl.querySelector('[data-img="'+pendingImg+'"]'); if(f){y=f.getBoundingClientRect().top+window.scrollY-headH()-12; f.classList.add('flash')}}
