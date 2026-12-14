@@ -435,7 +435,8 @@
           ],
           "status": "pending",
           "mode": "cutout",
-          "added": "2026-12-14"
+          "added": "2026-12-14",
+          "cut": 1
         },
         {
           "img": "ca-261214-6kdt2",
