@@ -925,7 +925,8 @@
             "Composition piments et citrons",
             "Poivron vert, citrons et chrysanthèmes vert et blanc sur un lit de lierre."
           ],
-          "sub": "design"
+          "sub": "design",
+          "of": "fl-01"
         },
         {
           "img": "fl-03",
@@ -1230,13 +1231,6 @@
       "ids": [
         "ca-261214-ovf3b",
         "ca-261214-8bmrg"
-      ]
-    },
-    {
-      "sec": "flowers",
-      "ids": [
-        "fl-01",
-        "fl-02"
       ]
     },
     {
