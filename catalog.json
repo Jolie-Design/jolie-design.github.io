@@ -187,13 +187,14 @@
           "img": "platter-12",
           "he": [
             "מגש חגיגי מלבני",
-            "מנגו, תאנים, ליצ׳י ופרח מלון, במגש מלבני גדול לאירוח."
+            ""
           ],
           "fr": [
             "Le grand plateau de fête",
-            "Mangue, figues, litchis et fleur de melon, sur un grand plateau rectangulaire."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "b1-13",
