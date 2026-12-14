@@ -213,13 +213,14 @@
           "img": "platter-05",
           "he": [
             "גלי הדרים",
-            "גלים של מלון והדרים, פרחי תפוז, ענבים ותמרים ממולאים."
+            ""
           ],
           "fr": [
             "Vagues d'agrumes",
-            "Des vagues de melon et d'agrumes, fleurs d'orange, raisin et dattes fourrées."
+            ""
           ],
-          "sub": "fruit"
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "b1-12",
