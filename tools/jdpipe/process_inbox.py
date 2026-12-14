@@ -61,7 +61,19 @@ def clean_pair(v):
     return v
 
 
+def sync_with_main():
+    """Actions checks out the commit that triggered the run. When runs queue up behind each other
+    that commit is stale: its inbox still holds jobs an earlier run already finished, so the photo
+    would be processed twice and the push would fail. Start from the latest main instead."""
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return
+    if git('fetch', 'origin', 'main').returncode == 0:
+        git('checkout', '-B', 'main', 'origin/main')
+        print('synced to', git('rev-parse', '--short', 'HEAD').stdout.strip(), flush=True)
+
+
 def main():
+    sync_with_main()
     if not glob.glob('inbox/*.json'):
         print('no jobs'); return
     os.makedirs('images', exist_ok=True)
@@ -90,6 +102,8 @@ def main():
             qa, status, err = {'mode': mode}, 'error', str(e)[:200]
         print(f'{iid}: {status} in {time.time() - t:.1f}s {qa}', flush=True)
 
+        if PUSH_EACH:  # pick up approvals/edits made in the admin page while this photo was processing
+            git('pull', '--rebase', '--autostash', 'origin', 'main')
         c = load_catalog()
         sec = next((s for s in c['sections'] if s['id'] == job.get('section')), None)
         if sec is None:
@@ -120,7 +134,8 @@ def main():
         if job.get('cover') and status == 'pending':
             sec['pendingCover'] = iid
         save_catalog(c)
-        os.remove(path)
+        if os.path.exists(path):
+            os.remove(path)
         if PUSH_EACH:
             push_now(iid)
 
