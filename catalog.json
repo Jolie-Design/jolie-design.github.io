@@ -1217,5 +1217,71 @@
         "Nous faisons ce métier parce que nous aimons décorer, et que rien ne nous rend plus heureuses que le sourire de ceux qui découvrent notre travail."
       ]
     }
-  }
+  },
+  "hints": [
+    {
+      "sec": "carving",
+      "ids": [
+        "ca-261214-cmd7c",
+        "ca-261214-goysd"
+      ]
+    },
+    {
+      "sec": "carving",
+      "ids": [
+        "ca-261214-h173b",
+        "ca-261214-psevf"
+      ]
+    },
+    {
+      "sec": "carving",
+      "ids": [
+        "ca-261214-ovf3b",
+        "ca-261214-8bmrg"
+      ]
+    },
+    {
+      "sec": "flowers",
+      "ids": [
+        "fl-04",
+        "fl-261214-m832i"
+      ]
+    },
+    {
+      "sec": "flowers",
+      "ids": [
+        "fl-03",
+        "fl-261214-y27br"
+      ]
+    },
+    {
+      "sec": "flowers",
+      "ids": [
+        "fl-261214-2nms1",
+        "fl-261214-fvogn"
+      ]
+    },
+    {
+      "sec": "flowers",
+      "ids": [
+        "fl-01",
+        "fl-02"
+      ]
+    },
+    {
+      "sec": "fruit",
+      "ids": [
+        "fr-261214-j2g66",
+        "fr-261214-9d3ef",
+        "fr-261214-vlo73"
+      ]
+    },
+    {
+      "sec": "fruit",
+      "ids": [
+        "fr-261214-yjoln",
+        "fr-261214-0s3le"
+      ]
+    }
+  ]
 }
