@@ -234,6 +234,22 @@
           ],
           "sub": "fruit",
           "size": "l"
+        },
+        {
+          "img": "fr-261214-rih7o",
+          "he": [
+            "ורודים לוטוס לבן",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "l",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
