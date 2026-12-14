@@ -1086,6 +1086,22 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fl-261214-pyzfw",
+          "he": [
+            "קומפוזיציית פרחים מטריף בוואזה",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "designer",
+          "status": "pending",
+          "mode": "cutout",
+          "cut": 1,
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
