@@ -356,6 +356,23 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-b87gt",
+          "he": [
+            "מגש ירקות למסיבת רווקות",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "veg",
+          "size": "xl",
+          "status": "pending",
+          "mode": "cutout",
+          "cut": 1,
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
