@@ -251,6 +251,22 @@
           "size": "l",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-8fbnu",
+          "he": [
+            "מגש טו בשבט שמח",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "m",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
