@@ -210,6 +210,19 @@
           "size": "m"
         },
         {
+          "img": "platter-05",
+          "he": [
+            "גלי הדרים",
+            ""
+          ],
+          "fr": [
+            "Vagues d'agrumes",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "l"
+        },
+        {
           "img": "fr-261214-rih7o",
           "he": [
             "ורודים לוטוס לבן",
@@ -223,19 +236,6 @@
           "size": "l",
           "mode": "cutout",
           "added": "2026-12-14"
-        },
-        {
-          "img": "platter-05",
-          "he": [
-            "גלי הדרים",
-            ""
-          ],
-          "fr": [
-            "Vagues d'agrumes",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "l"
         },
         {
           "img": "b1-12",
