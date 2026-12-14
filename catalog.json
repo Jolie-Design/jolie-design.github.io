@@ -1003,6 +1003,22 @@
           "added": "2026-12-14"
         },
         {
+          "img": "fl-261214-fvogn",
+          "he": [
+            "מרכז שולחן לחתונה בצבעים עדינים",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "designer",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14",
+          "of": "fl-261214-2nms1"
+        },
+        {
           "img": "fl-261214-8z5bn",
           "he": [
             "זר עגול קלאסי",
@@ -1074,21 +1090,6 @@
             ""
           ],
           "sub": "bridal",
-          "status": "pending",
-          "mode": "cutout",
-          "added": "2026-12-14"
-        },
-        {
-          "img": "fl-261214-fvogn",
-          "he": [
-            "מרכז שולחן לחתונה בצבעים עדינים",
-            ""
-          ],
-          "fr": [
-            "",
-            ""
-          ],
-          "sub": "designer",
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
@@ -1229,13 +1230,6 @@
       "ids": [
         "ca-261214-ovf3b",
         "ca-261214-8bmrg"
-      ]
-    },
-    {
-      "sec": "flowers",
-      "ids": [
-        "fl-261214-2nms1",
-        "fl-261214-fvogn"
       ]
     },
     {
