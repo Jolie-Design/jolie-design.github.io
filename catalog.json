@@ -481,6 +481,21 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-yjoln",
+          "he": [
+            "מגשי ירקות",
+            ""
+          ],
+          "fr": [
+            "Plateaux de légumes",
+            ""
+          ],
+          "sub": "veg",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
