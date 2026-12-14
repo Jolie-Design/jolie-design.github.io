@@ -250,6 +250,22 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fr-261214-bigfs",
+          "he": [
+            "מגש פירות צבעוניים",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "l",
+          "status": "pending",
+          "mode": "cutout",
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
