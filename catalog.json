@@ -934,6 +934,22 @@
           "status": "pending",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "fl-261214-1lsl5",
+          "he": [
+            "פרחי כותנה",
+            ""
+          ],
+          "fr": [
+            "",
+            ""
+          ],
+          "sub": "bridal",
+          "status": "pending",
+          "mode": "cutout",
+          "cut": 1,
+          "added": "2026-12-14"
         }
       ],
       "navTitle": {
