@@ -223,19 +223,6 @@
           "size": "l"
         },
         {
-          "img": "b1-12",
-          "he": [
-            "סירות אננס",
-            ""
-          ],
-          "fr": [
-            "Les barques d'ananas",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "l"
-        },
-        {
           "img": "fr-261214-rih7o",
           "he": [
             "ורודים לוטוס לבן",
@@ -249,6 +236,19 @@
           "size": "l",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "b1-12",
+          "he": [
+            "סירות אננס",
+            ""
+          ],
+          "fr": [
+            "Les barques d'ananas",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "fr-261214-bigfs",
