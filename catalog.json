@@ -212,19 +212,6 @@
           "added": "2026-12-14"
         },
         {
-          "img": "b1-13",
-          "he": [
-            "עלי תפוח",
-            ""
-          ],
-          "fr": [
-            "Feuilles de pomme",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "m"
-        },
-        {
           "img": "platter-05",
           "he": [
             "גלי הדרים",
@@ -236,6 +223,19 @@
           ],
           "sub": "fruit",
           "size": "l"
+        },
+        {
+          "img": "b1-13",
+          "he": [
+            "עלי תפוח",
+            ""
+          ],
+          "fr": [
+            "Feuilles de pomme",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "b1-12",
