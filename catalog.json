@@ -635,7 +635,8 @@
             ""
           ],
           "mode": "cutout",
-          "added": "2026-12-14"
+          "added": "2026-12-14",
+          "of": "ca-261214-h173b"
         },
         {
           "img": "ca-261214-yxiwu",
@@ -1221,13 +1222,6 @@
     }
   },
   "hints": [
-    {
-      "sec": "carving",
-      "ids": [
-        "ca-261214-h173b",
-        "ca-261214-psevf"
-      ]
-    },
     {
       "sec": "carving",
       "ids": [
