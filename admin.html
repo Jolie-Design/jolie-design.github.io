@@ -141,6 +141,39 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .up.lean1{align-items:center}
 .onechk{background:var(--color-surface-solid);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-10) var(--space-12);margin-top:var(--space-12);font-size:var(--fs-md)!important;font-weight:var(--fw-medium)}
 .onechk small{display:block;font-weight:var(--fw-regular);font-size:var(--fs-xs);color:var(--color-text-muted)}
+/* zoom viewer */
+.th{cursor:zoom-in}
+.zoombtn{position:absolute;top:5px;inset-inline-end:5px;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:color-mix(in srgb,var(--color-surface-solid) 88%,transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;color:var(--color-text);z-index:2}
+.zoombtn svg{width:16px;height:16px}
+.vbig img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:calc(var(--z-sheet) + 5);background:#161616;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom}
+.zoom .zwrap{direction:ltr;width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
+.zoom img{max-width:96vw;max-height:88vh;max-height:88dvh;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.zoom.zbig .zwrap{display:block}
+.zoom.zbig img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+@media (max-width:699px){.zoom.zbig img{width:260%}}
+.zoom button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#222;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:2}
+.zoom .zx{top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px}
+.zoom .zp{inset-inline-start:14px;top:50%;margin-top:-24px}
+.zoom .zn{inset-inline-end:14px;top:50%;margin-top:-24px}
+.zoom .zc{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;font-size:var(--fs-sm);background:rgba(0,0,0,.45);border-radius:var(--radius-pill);padding:4px 12px;direction:ltr}
+/* tablets and computers: bigger photos, two cards per row */
+@media (min-width:760px){
+  main{max-width:1180px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
+  .list > .hint-card,.list > .empty{grid-column:1 / -1}
+  .it{grid-template-columns:200px 1fr;padding:var(--space-12)}
+  .th{width:200px;height:200px}
+  .th .orig{width:56px;height:56px}
+  .nm{font-size:var(--fs-lg)}
+  .vt{width:88px;height:88px}
+  .hint1 .ht{width:150px;height:150px}
+  .hint-card .hint1{display:inline-block;vertical-align:top;margin-inline-end:var(--space-24)}
+  .pgrid{grid-template-columns:repeat(4,1fr)}
+  .panel{max-width:860px}
+  .vbig img{max-height:62vh}
+}
+@media (min-width:1180px){.it{grid-template-columns:240px 1fr}.th{width:240px;height:240px}.pgrid{grid-template-columns:repeat(5,1fr)}}
 .empty{text-align:center;color:var(--color-text-muted);padding:var(--space-28) var(--space-10)}
 .fab{white-space:nowrap;position:fixed;bottom:calc(var(--space-20) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:25;height:var(--control-2xl);padding:0 var(--space-24);border:0;border-radius:var(--radius-pill);background:var(--sheen-action),var(--color-action);color:var(--color-text-on-action);font-size:var(--fs-lg);font-weight:var(--fw-semibold);box-shadow:var(--shadow-action),var(--shadow-float);display:flex;align-items:center;gap:var(--space-8)}
 .fab svg{width:var(--icon-lg);height:var(--icon-lg)}
@@ -322,6 +355,14 @@ a{color:var(--color-link)}
   <div class="pbar"><button class="big" id="pDo" type="button" disabled>הוספה</button></div>
 </div></div>
 
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="תמונה בגדול">
+  <div class="zwrap" id="zWrap"><img id="zImg" alt=""></div>
+  <button class="zx" id="zX" type="button" aria-label="סגירה">×</button>
+  <button class="zp" id="zP" type="button" aria-label="הקודמת">›</button>
+  <button class="zn" id="zN" type="button" aria-label="הבאה">‹</button>
+  <div class="zc" id="zC"></div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -440,6 +481,23 @@ a{color:var(--color-link)}
       if(ids.length<2)return false;var g=groupOf(sec,ids[0]);return !ids.every(function(id){return g&&allImgs(g).indexOf(id)>=0})})}
   function coverOf(s){var ok=s.items.filter(function(it){return !it.status&&!mainOfIt(s,it)});if(!ok.length)return null;var c=ok.filter(function(it){return it.img===s.cover})[0];return (c||ok[0]).img}
   function imgUrl(id){return RAW+'images/'+id+'-600.webp?v='+(tree&&tree['images/'+id+'-600.webp']||'').slice(0,8)}
+  function bigUrl(id){var k='images/'+id+'-1200.webp';return tree&&tree[k]?RAW+k+'?v='+tree[k].slice(0,8):(tree&&tree['originals/'+id+'.jpg']?RAW+'originals/'+id+'.jpg':imgUrl(id))}
+  // ---------- zoom: tap a photo to see it big; tap again (or pinch) to zoom in; arrows/swipe for the design's other photos
+  var zList=[],zI=0;
+  function zoomOpen(list,i){zList=list.filter(Boolean);if(!zList.length)return;zI=i||0;zShow();$('zoom').hidden=false;document.body.style.overflow='hidden'}
+  function zShow(){var z=$('zoom');z.classList.remove('zbig');$('zImg').src=bigUrl(zList[zI]);var many=zList.length>1;$('zP').hidden=$('zN').hidden=$('zC').hidden=!many;$('zC').textContent=(zI+1)+' / '+zList.length}
+  function zClose(){$('zoom').hidden=true;if([].every.call(document.querySelectorAll('.sheet'),function(x){return x.hidden}))document.body.style.overflow=''}
+  function zStep(d){if(zList.length<2)return;zI=(zI+d+zList.length)%zList.length;zShow()}
+  function zoomBtn(list,i){return el('span',{'class':'zoombtn',role:'button','aria-label':'הגדלה',onclick:function(e){e.stopPropagation();e.preventDefault();zoomOpen(list,i)}},[(function(){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML='<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';return s})()])}
+  $('zX').onclick=zClose;$('zP').onclick=function(e){e.stopPropagation();zStep(-1)};$('zN').onclick=function(e){e.stopPropagation();zStep(1)};
+  $('zImg').onclick=function(e){e.stopPropagation();var z=$('zoom'),w=$('zWrap'),r=this.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+    z.classList.toggle('zbig');if(z.classList.contains('zbig'))requestAnimationFrame(function(){w.scrollLeft=fx*w.scrollWidth-w.clientWidth/2;w.scrollTop=fy*w.scrollHeight-w.clientHeight/2})};
+  $('zWrap').onclick=function(e){if(e.target===this)zClose()};
+  document.addEventListener('keydown',function(e){if($('zoom').hidden)return;if(e.key==='Escape')zClose();if(e.key==='ArrowLeft')zStep(1);if(e.key==='ArrowRight')zStep(-1)});
+  (function(){var sx=0,sy=0,t=false;var z=$('zoom');
+    z.addEventListener('touchstart',function(e){t=e.touches.length===1&&!z.classList.contains('zbig');if(t){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+    z.addEventListener('touchend',function(e){if(!t)return;t=false;var c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;
+      if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))zStep(dx>0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))zClose()},{passive:true})})();
   function renderSegs(){
     var n=$('segs'); n.innerHTML='';
     SECS.forEach(function(s){var sec=secOf(cat,s.id); var cnt=sec?groupsOf(sec).length:0;
@@ -458,7 +516,7 @@ a{color:var(--color-link)}
     if(!gs.length){list.appendChild(el('div',{'class':'empty',text:'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
     gs.forEach(function(g,i){
       var it=g.main, st=it.status, he=it.he||['',''], fr=it.fr||['',''];
-      var th=el('div',{'class':'th'},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:'lazy'}) ]);
+      var th=el('div',{'class':'th',role:'button','aria-label':'הגדלת התמונה',onclick:function(){zoomOpen(allImgs(g),0)}},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:'lazy'}) ]);
       if(st && tree['originals/'+it.img+'.jpg']) th.appendChild(el('img',{'class':'orig',src:RAW+'originals/'+it.img+'.jpg',alt:'מקור'}));
       var badges=el('div',{'class':'badges'});
       if(st==='pending') badges.appendChild(el('span',{'class':'b pend',text:'ממתין לאישור'}));
@@ -509,7 +567,7 @@ a{color:var(--color-link)}
     function mainPick(c){return c.filter(function(id){var f=findItem(cat,id);return f&&!f.it.status})[0]||c[0]} // a published photo leads the design
     function upd(){var c=chosen(),m0=mainPick(c);yes.disabled=c.length<2;yes.textContent=c.length<2?'צריך לפחות 2':'כן, עיצוב אחד';
       ids.forEach(function(id){var t=tiles[id];t.classList.toggle('on',!!on[id]);var m=t.querySelector('.mainlbl');if(m)m.remove();if(id===m0)t.appendChild(el('span',{'class':'mainlbl',text:'ראשית'}))})}
-    ids.forEach(function(id){var t=el('button',{type:'button','class':'ht on','aria-label':'תמונה בהצעה',onclick:function(){on[id]=!on[id];upd()}},[el('img',{src:imgUrl(id),alt:'',loading:'lazy'}),el('span',{'class':'tick',text:'✓'})]);tiles[id]=t;row.appendChild(t)});
+    ids.forEach(function(id){var t=el('button',{type:'button','class':'ht on','aria-label':'תמונה בהצעה',onclick:function(){on[id]=!on[id];upd()}},[el('img',{src:imgUrl(id),alt:'',loading:'lazy'}),el('span',{'class':'tick',text:'✓'}),zoomBtn(ids,ids.indexOf(id))]);tiles[id]=t;row.appendChild(t)});
     yes=el('button',{type:'button','class':'yes',onclick:function(){var c=chosen();if(c.length<2)return;var m0=mainPick(c);
       change(m0,'Group photos into one design',function(cc){mJoin(cc,h.sec,m0,c);cc.hints=(cc.hints||[]).filter(function(x){return hintKey(x)!==hintKey(h)})})}});
     var no=el('button',{type:'button',text:'לא',onclick:function(){change(null,'Dismiss suggestion',function(cc){cc.hints=(cc.hints||[]).filter(function(x){return hintKey(x)!==hintKey(h)})})}});
@@ -519,6 +577,7 @@ a{color:var(--color-link)}
   // one photo of a design (not the main one)
   function viewOpen(id){var f=findItem(cat,id);if(!f)return;var g=groupOf(f.sec,id),v=f.it,secId=f.sec.id,acts=$('vActs');acts.innerHTML='';
     $('vImg').src=v.status==='error'?(RAW+'originals/'+id+'.jpg'):imgUrl(id);
+    var gi=allImgs(g);$('vImg').onclick=function(){zoomOpen(gi,gi.indexOf(id))};
     $('vNote').textContent=v.status==='pending'?'התמונה הזו עדיין לא מופיעה באתר – ממתינה לאישור.':v.status==='error'?'העיבוד של התמונה נכשל.':'';
     function b(cls,text,fn){acts.appendChild(el('button',{type:'button','class':cls,text:text,onclick:function(){close('vsheet');fn()}}))}
     if(v.status==='pending') b('pri','✓ לפרסם את התמונה',function(){approve(id)});
@@ -535,7 +594,7 @@ a{color:var(--color-link)}
     $('pOldH').hidden=$('pOldNote').hidden=!others.length;
     others.forEach(function(g){var id=g.main.img,n=g.views.length+1;
       var t=el('button',{type:'button','class':'ht','aria-label':'בחירת תמונה',onclick:function(){var k=pickSel.indexOf(id);if(k>=0)pickSel.splice(k,1);else pickSel.push(id);t.classList.toggle('on',k<0);pupd()}},
-        [g.main.status==='error'?null:el('img',{src:imgUrl(id),alt:'',loading:'lazy'}),el('span',{'class':'tick',text:'✓'}),n>1?el('span',{'class':'cnt',text:n+' תמונות'}):null]);
+        [g.main.status==='error'?null:el('img',{src:imgUrl(id),alt:'',loading:'lazy'}),el('span',{'class':'tick',text:'✓'}),n>1?el('span',{'class':'cnt',text:n+' תמונות'}):null,zoomBtn(allImgs(g),0)]);
       grid.appendChild(t)});
     pupd();open('pick2')}
   function pupd(){var b=$('pDo');b.disabled=!pickSel.length;b.textContent=pickSel.length?'הוספה לעיצוב ('+pickSel.length+')':'הוספה'}
