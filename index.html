@@ -2,6 +2,19 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F07QC57YYQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F07QC57YYQ');
+  // count WhatsApp clicks as leads
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
+    if (a) gtag('event', 'generate_lead', { method: 'whatsapp', link_url: a.href });
+  });
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jolie Design · ג׳ולי עיצובים – מגשים מעוצבים, פרחים וסדנאות</title>
 <meta name="description" id="mdesc" content="עשר שנים של אומנות בפירות ובפרחים: מגשים מעוצבים, זרי כלה ועיצוב בפרחים, סדנאות – בעבודת יד ובאהבה. 054-807-1343">
