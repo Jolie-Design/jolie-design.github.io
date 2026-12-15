@@ -7,6 +7,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var jdc; try { jdc = localStorage.getItem('jd-consent'); } catch (e) {}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: jdc === 'granted' ? 'granted' : 'denied', wait_for_update: 500 });
   gtag('js', new Date());
   gtag('config', 'G-F07QC57YYQ');
   // count WhatsApp clicks as leads
@@ -28,7 +30,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jolie Design">
 <meta property="og:title" content="ג׳ולי עיצובים · Jolie Design">
-<meta property="og:description" content="עשר שנים של אומנות בפירות ובפרחים · מגשים מעוצבים · זרי כלה ועיצוב בפרחים · סדנאות">
+<meta property="og:description" content="מגשי פירות וירקות מעוצבים · שזירת פרחים · סדנאות עיצוב · עשר שנים של אומנות בעבודת יד">
 <meta property="og:url" content="https://joliedesign.co.il/">
 <meta property="og:image" content="https://joliedesign.co.il/og-3.jpg">
 <meta property="og:image:secure_url" content="https://joliedesign.co.il/og-3.jpg">
@@ -40,7 +42,7 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ג׳ולי עיצובים · Jolie Design">
-<meta name="twitter:description" content="עשר שנים של אומנות בפירות ובפרחים · מגשים מעוצבים · זרי כלה ועיצוב בפרחים · סדנאות">
+<meta name="twitter:description" content="מגשי פירות וירקות מעוצבים · שזירת פרחים · סדנאות עיצוב · עשר שנים של אומנות בעבודת יד">
 <meta name="twitter:image" content="https://joliedesign.co.il/og-3.jpg">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="brand/icon-192.png?v=2">
@@ -648,6 +650,40 @@ html[dir="rtl"] .lb .pv svg,html[dir="rtl"] .lb .nx svg{transform:scaleX(-1)}
 
   fetch('catalog.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){data=j;render()})
     .catch(function(){document.getElementById('cats').innerHTML='<p class="noscript">054-807-1343</p>'});
+})();
+</script>
+
+<!-- Cookie notice (Google Consent Mode v2) -->
+<style>
+.ck{position:fixed;z-index:var(--z-sheet);left:50%;transform:translateX(-50%);bottom:calc(var(--space-16) + env(safe-area-inset-bottom));
+  width:min(560px,calc(100% - 2 * var(--space-16)));display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12) var(--space-16);
+  padding:var(--space-16) var(--space-20);border-radius:var(--radius-lg,20px);background:var(--color-surface-solid);color:var(--color-text);
+  box-shadow:var(--shadow-card),0 0 0 1px var(--color-border-subtle);font:var(--fw-regular) var(--fs-sm)/1.5 var(--font-body)}
+.ck[hidden]{display:none}
+.ck p{margin:0;flex:1 1 260px}
+.ck .ck-acts{display:flex;gap:var(--space-8);flex:0 0 auto}
+.ck .btn{min-height:40px;padding:0 var(--space-20);font-size:var(--fs-sm)}
+@media (max-width:619px){.ck{bottom:calc(var(--space-16) + 72px + env(safe-area-inset-bottom))}}
+</style>
+<div class="ck" id="ck" role="region" aria-live="polite" hidden>
+  <p id="ckTxt"></p>
+  <div class="ck-acts"><button class="btn" id="ckYes" type="button"></button><button class="btn ghost" id="ckNo" type="button"></button></div>
+</div>
+<script>
+(function(){
+  var KEY='jd-consent', box=document.getElementById('ck');
+  var T={he:{t:'האתר משתמש בעוגיות של Google Analytics כדי להבין כמה מבקרים מגיעים ומה מעניין אותם.',y:'אישור',n:'לא, תודה'},
+         fr:{t:'Ce site utilise les cookies de Google Analytics pour mesurer sa fréquentation.',y:'Accepter',n:'Non merci'}};
+  function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function text(){var s=T[document.documentElement.lang==='fr'?'fr':'he'];
+    document.getElementById('ckTxt').textContent=s.t;document.getElementById('ckYes').textContent=s.y;document.getElementById('ckNo').textContent=s.n}
+  function choose(v){try{localStorage.setItem(KEY,v)}catch(e){}
+    if(window.gtag) gtag('consent','update',{analytics_storage:v});box.hidden=true}
+  if(stored()==='granted'||stored()==='denied') return;
+  text();box.hidden=false;
+  document.getElementById('ckYes').onclick=function(){choose('granted')};
+  document.getElementById('ckNo').onclick=function(){choose('denied')};
+  new MutationObserver(text).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
