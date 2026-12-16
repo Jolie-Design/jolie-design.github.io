@@ -217,12 +217,26 @@ def export(img, dest_prefix):
             fh.write(b.getvalue())
 
 
-def process(src, dest_prefix, mode='cutout'):
+def process(src, dest_prefix, mode='cutout', alt_prefix=None):
+    """Render the photo in `mode` to dest_prefix. With alt_prefix, also render the other mode there
+    (background removed <-> with the original background) so the admin page can compare both and
+    switch instantly, without processing again."""
     im = load_photo(src)
-    if mode == 'photo':
+    if mode == 'photo' and not alt_prefix:
         export(render_photo(im), dest_prefix)
         return {'mode': 'photo'}
-    rgba, qa = cutout(im)
-    export(render_cutout(rgba), dest_prefix)
-    qa['mode'] = 'cutout'
+    try:
+        rgba, qa = cutout(im)
+    except Exception:
+        if mode != 'photo':
+            raise
+        if dest_prefix:  # no subject found: the photo version still works, just no cutout to compare
+            export(render_photo(im), dest_prefix)
+        return {'mode': 'photo'}
+    cut_img, photo_img = render_cutout(rgba), render_photo(im)
+    if dest_prefix:
+        export(photo_img if mode == 'photo' else cut_img, dest_prefix)
+    if alt_prefix:
+        export(cut_img if mode == 'photo' else photo_img, alt_prefix)
+    qa['mode'] = mode
     return qa
