@@ -141,6 +141,18 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .up.lean1{align-items:center}
 .onechk{background:var(--color-surface-solid);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-10) var(--space-12);margin-top:var(--space-12);font-size:var(--fs-md)!important;font-weight:var(--fw-medium)}
 .onechk small{display:block;font-weight:var(--fw-regular);font-size:var(--fs-xs);color:var(--color-text-muted)}
+/* background: with / without – both versions side by side */
+.cmp{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
+.cmp p{grid-column:1 / -1;margin:0;font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
+.cmpt{position:relative;padding:0;border:2px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-placeholder);overflow:hidden;aspect-ratio:1;display:block;width:100%}
+.cmpt img{width:100%;height:100%;object-fit:contain;display:block}
+.cmpt .lbl{position:absolute;bottom:0;left:0;right:0;padding:6px 4px;font-size:var(--fs-sm);font-weight:var(--fw-semibold);background:color-mix(in srgb,var(--color-surface-solid) 90%,transparent);color:var(--color-text);text-align:center}
+.cmpt.on{border-color:var(--color-action);box-shadow:0 0 0 2px var(--color-action)}
+.cmpt.on .lbl{background:var(--color-action);color:var(--color-text-on-action)}
+.cmpt:not(.on) .lbl::after{content:" · לבחור";font-weight:var(--fw-regular)}
+.cmpt.busy{opacity:.6}
+.panel .cmp{margin-top:var(--space-14)}
+@media (min-width:760px){.it .cmp{max-width:460px}}
 /* zoom viewer */
 .th{cursor:zoom-in}
 .zoombtn{position:absolute;top:5px;inset-inline-end:5px;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:color-mix(in srgb,var(--color-surface-solid) 88%,transparent);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;color:var(--color-text);z-index:2}
@@ -400,7 +412,7 @@ a{color:var(--color-link)}
   function loadState(){
     return head().then(function(h){
       return gh('/git/trees/'+h.tree+'?recursive=1').then(function(t){
-        tree={}; t.tree.forEach(function(n){if(n.type==='blob')tree[n.path]=n.sha});
+        tree={}; t.tree.forEach(function(n){if(n.type==='blob')tree[n.path]=n.sha}); swapped={};
         inbox=Object.keys(tree).filter(function(p){return /^inbox\/.+\.json$/.test(p)});
         return gh('/git/blobs/'+tree['catalog.json']).then(function(b){cat=JSON.parse(utf8b64(b.content));return h});
       });
@@ -480,8 +492,27 @@ a{color:var(--color-link)}
     return (c.hints||[]).filter(function(h){if(h.sec!==secId)return false;var ids=h.ids.filter(function(id){return sec.items.some(function(x){return x.img===id})});
       if(ids.length<2)return false;var g=groupOf(sec,ids[0]);return !ids.every(function(id){return g&&allImgs(g).indexOf(id)>=0})})}
   function coverOf(s){var ok=s.items.filter(function(it){return !it.status&&!mainOfIt(s,it)});if(!ok.length)return null;var c=ok.filter(function(it){return it.img===s.cover})[0];return (c||ok[0]).img}
-  function imgUrl(id){return RAW+'images/'+id+'-600.webp?v='+(tree&&tree['images/'+id+'-600.webp']||'').slice(0,8)}
-  function bigUrl(id){var k='images/'+id+'-1200.webp';return tree&&tree[k]?RAW+k+'?v='+tree[k].slice(0,8):(tree&&tree['originals/'+id+'.jpg']?RAW+'originals/'+id+'.jpg':imgUrl(id))}
+  var swapped={}; // background switched, files not swapped on GitHub yet: show each version from where it still is
+  function mainKey(id,w){return swapped[id]?altKey(id,w):'images/'+id+'-'+w+'.webp'}
+  function imgUrl(id){var k=mainKey(id,600);return RAW+k+'?v='+(tree&&tree[k]||'').slice(0,8)}
+  function bigUrl(id){var k=mainKey(id,1200);return tree&&tree[k]?RAW+k+'?v='+tree[k].slice(0,8):(tree&&tree['originals/'+id+'.jpg']?RAW+'originals/'+id+'.jpg':imgUrl(id))}
+  function altKey(id,w){return 'images/'+id+'.alt-'+w+'.webp'}
+  function otherKey(id,w){return swapped[id]?'images/'+id+'-'+w+'.webp':altKey(id,w)}
+  function hasAlt(id){return !!(tree&&tree[altKey(id,600)]&&tree[altKey(id,1200)])}
+  function altUrl(id){var k=otherKey(id,600);return RAW+k+'?v='+(tree[k]||'').slice(0,8)}
+  // both background versions side by side; tapping the other one switches at once (just swaps the files, no processing)
+  function cmpRow(id,title){var f=findItem(cat,id);if(!f||!hasAlt(id))return null;var cur=f.it.mode==='photo'?'photo':'cutout';
+    function tile(mode){var on=mode===cur,src=on?imgUrl(id):altUrl(id);
+      var t=el('button',{type:'button','class':'cmpt'+(on?' on':''),'aria-pressed':on?'true':'false',onclick:function(){if(!on)swapMode(id)}},
+        [el('img',{src:src,alt:'',loading:'lazy'}),el('span',{'class':'lbl',text:(on?'✓ ':'')+(mode==='photo'?'עם הרקע':'בלי רקע')}),
+         el('span',{'class':'zoombtn',role:'button','aria-label':'הגדלה',onclick:function(e){e.stopPropagation();zList=[id];zI=0;$('zoom').hidden=false;document.body.style.overflow='hidden';$('zoom').classList.remove('zbig');$('zImg').src=on?bigUrl(id):RAW+otherKey(id,1200)+'?v='+(tree[otherKey(id,1200)]||'').slice(0,8);$('zP').hidden=$('zN').hidden=$('zC').hidden=true}},[document.createTextNode('🔍')])]);
+      return t}
+    return el('div',{'class':'cmp'},[title?el('p',{text:title}):null,tile('cutout'),tile('photo')])}
+  function swapMode(id){var f=findItem(cat,id);if(!f||swapped[id])return; // one switch at a time per photo
+    var to=f.it.mode==='photo'?'cutout':'photo',files={};
+    [600,1200].forEach(function(w){var m='images/'+id+'-'+w+'.webp',a=altKey(id,w);files[m]={sha:tree[a]};files[a]={sha:tree[m]}});
+    swapped[id]=true;
+    change(id,'Show '+id+(to==='photo'?' with its background':' without background'),function(c){var g=findItem(c,id);if(g){g.it.mode=to;if(to==='photo')delete g.it.cut}},{files:files,reload:true})}
   // ---------- zoom: tap a photo to see it big; tap again (or pinch) to zoom in; arrows/swipe for the design's other photos
   var zList=[],zI=0;
   function zoomOpen(list,i){zList=list.filter(Boolean);if(!zList.length)return;zI=i||0;zShow();$('zoom').hidden=false;document.body.style.overflow='hidden'}
@@ -526,7 +557,7 @@ a{color:var(--color-link)}
       if(it.size&&sizeName(cur,it.size)) badges.appendChild(el('span',{'class':'b size',text:sizeName(cur,it.size)}));
       else if(sizesOf(cur).length&&!st) badges.appendChild(el('span',{'class':'b nosize',text:'בלי גודל'}));
       if(it.mode==='photo') badges.appendChild(el('span',{'class':'b',text:'עם רקע'}));
-      if(st==='pending'&&it.cut&&it.mode!=='photo') badges.appendChild(el('span',{'class':'b cutb',text:'הצילום חותך את העיצוב בשוליים – אולי עדיף עם הרקע'}));
+      if(st==='pending'&&it.cut&&it.mode!=='photo') badges.appendChild(el('span',{'class':'b cutb',text:'הצילום חותך את העיצוב בשוליים – אולי עדיף עם הרקע'+(hasAlt(it.img)?' (השוו למטה)':'')}));
       var info=el('div',{},[el('p',{'class':'nm',text:he[0]||'(ללא שם)'}), fr[0]?el('div',{'class':'fr',text:fr[0]}):null, badges]);
       // the other photos of this design + "add angle"
       var strip=el('div',{'class':'views'});
@@ -540,7 +571,7 @@ a{color:var(--color-link)}
       var hasOrig=!!tree['originals/'+it.img+'.jpg'];
       if(st==='pending'){
         acts.appendChild(el('button',{type:'button','class':'pri',text:'✓ לפרסם',onclick:function(){approveGroup(it.img)}}));
-        if(hasOrig) acts.appendChild(el('button',{type:'button','class':(it.cut&&it.mode!=='photo')?'sug':null,text:it.mode==='photo'?'הסרת רקע':'עם הרקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
+        if(hasOrig&&!hasAlt(it.img)) acts.appendChild(el('button',{type:'button','class':(it.cut&&it.mode!=='photo')?'sug':null,text:it.mode==='photo'?'הסרת רקע':'עם הרקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
       } else if(st==='error'){
         if(hasOrig) acts.appendChild(el('button',{type:'button','class':'pri',text:'להשתמש בתמונה עם הרקע',onclick:function(){reprocess(it.img,'photo')}}));
       } else {
@@ -554,7 +585,8 @@ a{color:var(--color-link)}
       acts.appendChild(el('button',{type:'button',text:'עריכה',onclick:function(){editOpen(it.img)}}));
       acts.appendChild(el('button',{type:'button','class':'del',text:'מחיקה',onclick:function(){remove(it.img)}}));
       var busyG=allImgs(g).some(function(x){return savingIds[x]}), fl=allImgs(g).indexOf(flashId)>=0;
-      list.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(busyG?' saving':'')+(fl?' flash':''),'data-img':it.img},[th,info,g.views.length?strip:null,pendRow,acts].filter(Boolean)));
+      var cmp=st==='pending'?cmpRow(it.img,'איך להציג? לחצו על הגרסה שמתאימה'):null;
+      list.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(busyG?' saving':'')+(fl?' flash':''),'data-img':it.img},[th,info,cmp,g.views.length?strip:null,pendRow,acts].filter(Boolean)));
     });
     banner(); flashId=null;
   }
@@ -582,7 +614,8 @@ a{color:var(--color-link)}
     function b(cls,text,fn){acts.appendChild(el('button',{type:'button','class':cls,text:text,onclick:function(){close('vsheet');fn()}}))}
     if(v.status==='pending') b('pri','✓ לפרסם את התמונה',function(){approve(id)});
     if(v.status!=='error') b(v.status==='pending'?'':'pri','★ להפוך לתמונה הראשית של העיצוב',function(){change(id,'Main photo of design '+id,function(c){mMakeMain(c,secId,id)})});
-    if(tree&&tree['originals/'+id+'.jpg']) b('',v.mode==='photo'?'↺ לנסות שוב הסרת רקע':'להציג עם הרקע המקורי',function(){reprocess(id,v.mode==='photo'?'cutout':'photo')});
+    var vc=cmpRow(id,'רקע: לחצו על הגרסה שמתאימה');if(vc){vc.addEventListener('click',function(e){if(e.target.closest('.cmpt:not(.on)')&&!e.target.closest('.zoombtn'))close('vsheet')},true);acts.appendChild(vc)}
+    else if(tree&&tree['originals/'+id+'.jpg']) b('',v.mode==='photo'?'↺ לנסות שוב הסרת רקע':'להציג עם הרקע המקורי',function(){reprocess(id,v.mode==='photo'?'cutout':'photo')});
     b('','להוציא מהעיצוב (עיצוב נפרד)',function(){change(id,'Split '+id+' from its design',function(c){mSplit(c,secId,id)})});
     b('del','מחיקת התמונה הזו',function(){removeImgs([id],'Remove photo '+id,'למחוק את התמונה הזו?')});
     open('vsheet')}
@@ -674,7 +707,7 @@ a{color:var(--color-link)}
   }
   function removeImgs(ids,message,question){
     if(!confirm(question)) return;
-    var files={}; ids.forEach(function(id){['images/'+id+'-600.webp','images/'+id+'-1200.webp','originals/'+id+'.jpg'].forEach(function(p){if(tree&&tree[p])files[p]=null})});
+    var files={}; ids.forEach(function(id){['images/'+id+'-600.webp','images/'+id+'-1200.webp',altKey(id,600),altKey(id,1200),'originals/'+id+'.jpg'].forEach(function(p){if(tree&&tree[p])files[p]=null})});
     var m=function(c){ids.forEach(function(id){var g=findItem(c,id);if(!g)return;g.sec.items.splice(g.i,1);if(g.sec.cover===id)delete g.sec.cover;if(g.sec.pendingCover===id)delete g.sec.pendingCover})};
     change(null,message,m,{files:Object.keys(files).length?files:null,reload:true});
   }
@@ -687,7 +720,9 @@ a{color:var(--color-link)}
   function fillSecSelect(sel,val){sel.innerHTML='';SECS.forEach(function(s){sel.appendChild(el('option',{value:s.id,text:s.he}))});sel.value=val}
   function editOpen(id){var f=findItem(cat,id);if(!f)return;editing=id;var he=f.it.he||['',''],fr=f.it.fr||['',''];
     $('eHeN').value=he[0]||'';$('eFrN').value=fr[0]||'';fillSecSelect($('eSec'),f.sec.id);fillSub($('eSub'),f.sec.id,f.it.sub);fillSize($('eSize'),f.sec.id,f.it.size,$('eSizeL'));
-    var m=$('eMode'),hasOrig=!!(tree&&tree['originals/'+id+'.jpg']);m.hidden=!hasOrig||!!f.it.status;
+    var old=$('eCmp');if(old)old.remove();var ec=cmpRow(id,'רקע: לחצו על הגרסה שמתאימה');
+    if(ec){ec.id='eCmp';ec.addEventListener('click',function(e){if(e.target.closest('.cmpt:not(.on)')&&!e.target.closest('.zoombtn'))close('edit')},true);$('saveEdit').parentNode.insertBefore(ec,$('saveEdit'))}
+    var m=$('eMode'),hasOrig=!!(tree&&tree['originals/'+id+'.jpg']);m.hidden=!hasOrig||!!f.it.status||!!ec;
     m.textContent=f.it.mode==='photo'?'↺ לנסות שוב הסרת רקע':'↺ להציג את התמונה עם הרקע המקורי';
     m.onclick=function(){close('edit');reprocess(id,f.it.mode==='photo'?'cutout':'photo')};
     open('edit')}
