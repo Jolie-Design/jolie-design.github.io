@@ -1,0 +1,2 @@
+# Keeps the inbox folder in the repo even when it has no jobs, so the photo workflow's
+# "git add -A ... inbox" never fails ("pathspec 'inbox' did not match any files").
