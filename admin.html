@@ -42,6 +42,15 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .spin{width:var(--icon-sm);height:var(--icon-sm);border-radius:var(--radius-round);border:2px solid currentColor;border-top-color:transparent;animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .hint{font-size:var(--fs-sm);color:var(--color-text-muted);margin:0 0 var(--space-12)}
+.hint:empty{display:none}
+/* compact icon buttons */
+.ib{width:40px;height:40px;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ib svg{width:20px;height:20px;display:block}
+.acts .ib.del{color:var(--color-error)}
+.acts .ib.on{background:var(--sheen-action),var(--color-action);color:var(--color-text-on-action);border-color:var(--color-action)}
+.hicon{width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:var(--border-hairline) solid var(--color-border);background:var(--color-surface-veil);color:inherit;text-decoration:none}
+.hicon svg{width:20px;height:20px}
+.it{content-visibility:auto;contain-intrinsic-size:auto 150px}
 .list{display:grid;gap:var(--space-12);grid-template-columns:minmax(0,1fr)}
 .it>*{min-width:0}
 .it{display:grid;grid-template-columns:104px 1fr;gap:var(--space-12);background:var(--gradient-card);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-card-soft);padding:var(--space-10);align-items:start}
@@ -61,7 +70,7 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .b.cutb{background:var(--color-warning-bg);color:var(--color-warning-text);white-space:normal;line-height:1.35}
 .acts button.sug{border-color:var(--color-warning-fill);box-shadow:0 0 0 2px var(--color-warning-tag)}
 .b.errb{background:var(--color-error-tag);color:var(--color-error)}
-.acts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:center}
+.acts{grid-column:1 / -1;display:flex;flex-wrap:nowrap;gap:var(--space-6);align-items:center}
 .acts.row1{flex-wrap:nowrap}
 .acts button{height:var(--control-sm);padding:0 var(--space-12);border-radius:var(--radius-pill);border:var(--border-hairline) solid var(--color-border);background:var(--color-surface-solid);font-size:var(--fs-sm);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-4);white-space:nowrap;flex:none;transition:background var(--dur-fast),color var(--dur-fast),transform .1s}
 .acts button:active{transform:scale(.96)}
@@ -142,9 +151,9 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .onechk{background:var(--color-surface-solid);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-10) var(--space-12);margin-top:var(--space-12);font-size:var(--fs-md)!important;font-weight:var(--fw-medium)}
 .onechk small{display:block;font-weight:var(--fw-regular);font-size:var(--fs-xs);color:var(--color-text-muted)}
 /* filter + background-compare switches */
-.tools{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0 0 var(--space-12)}
-.tools button{display:inline-flex;align-items:center;gap:var(--space-6);height:var(--control-md);padding:0 var(--space-14);border-radius:var(--radius-pill);border:var(--border-hairline) solid var(--color-border-strong);background:var(--color-surface-solid);font-size:var(--fs-md);font-weight:var(--fw-medium)}
-.tools button .bx{width:20px;height:20px;border-radius:6px;border:2px solid var(--color-border-strong);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:transparent;flex:none}
+.tools{display:flex;gap:var(--space-8);margin:0 0 var(--space-12);overflow-x:auto;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}
+.tools button{flex:none;display:inline-flex;align-items:center;gap:var(--space-6);height:38px;padding:0 var(--space-12);border-radius:var(--radius-pill);border:var(--border-hairline) solid var(--color-border-strong);background:var(--color-surface-solid);font-size:var(--fs-sm);font-weight:var(--fw-medium);white-space:nowrap}
+.tools button .bx{width:18px;height:18px;border-radius:6px;border:2px solid var(--color-border-strong);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:transparent;flex:none}
 .tools button.on{border-color:var(--color-action);background:var(--color-success-bg)}
 .tools button.on .bx{background:var(--color-action);border-color:var(--color-action);color:var(--color-text-on-action)}
 .banner.click{cursor:pointer}
@@ -180,6 +189,29 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .zoom .zp{inset-inline-start:14px;top:50%;margin-top:-24px}
 .zoom .zn{inset-inline-end:14px;top:50%;margin-top:-24px}
 .zoom .zc{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;font-size:var(--fs-sm);background:rgba(0,0,0,.45);border-radius:var(--radius-pill);padding:4px 12px;direction:ltr}
+/* phones: compact cards */
+@media (max-width:759px){
+  .top .row{height:52px}.top img{width:34px;height:34px}.top h1{font-size:var(--fs-xl)}
+  main{padding:var(--space-10) var(--space-12)}
+  .banner{padding:var(--space-10) var(--space-12);font-size:var(--fs-sm);margin-bottom:var(--space-10)}
+  .it{grid-template-columns:96px 1fr;gap:var(--space-10);padding:var(--space-8);border-radius:var(--radius-lg)}
+  .th{width:96px;height:96px}
+  .nm{font-size:var(--fs-md);margin:0}
+  .fr{font-size:var(--fs-xs)}
+  .badges{margin:var(--space-4) 0}
+  .info .views{margin:var(--space-4) 0 0}
+  .info .vt{width:44px;height:44px;border-radius:var(--radius-sm)}
+  .info .vt.add b{font-size:18px}.info .vt.add span{display:none}
+  .acts.row1,.acts{flex-wrap:nowrap;gap:var(--space-6)}
+  .acts .ib{width:38px;height:38px}
+  .list{gap:var(--space-10)}
+}
+.info{min-width:0}
+.acts .views{flex:1 1 auto;min-width:0;margin:0;padding:0;display:flex;gap:var(--space-6);overflow-x:auto;scrollbar-width:none;grid-column:auto}
+.acts .vt{width:40px;height:40px;border-radius:var(--radius-sm)}
+.acts .vt.add b{font-size:18px}.acts .vt.add span{display:none}
+@media (min-width:760px){.acts .vt{width:64px;height:64px}.acts .vt.add span{display:inline}}
+.info .views{grid-column:auto;margin:var(--space-6) 0 0}
 /* tablets and computers: bigger photos, two cards per row */
 @media (min-width:760px){
   main{max-width:1180px}
@@ -263,8 +295,8 @@ a{color:var(--color-link)}
     <img src="brand/icon-192.png?v=2" alt="">
     <h1>ניהול הקטלוג</h1>
     <span class="savest" id="saveSt" hidden></span>
-    <a class="ghost" id="viewSite" href="index.html?preview=1" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">לאתר</a>
-    <button class="ghost" id="setBtn" type="button" aria-label="הגדרות">⚙︎</button>
+    <a class="hicon" id="viewSite" href="index.html?preview=1" target="_blank" rel="noopener" aria-label="לאתר" title="לאתר"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    <button class="hicon" id="setBtn" type="button" aria-label="הגדרות" title="הגדרות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
   </div>
   <nav class="segs" id="segs"></nav>
 </header>
@@ -411,6 +443,15 @@ a{color:var(--color-link)}
   function utf8b64(b){var bin=atob(b.replace(/\n/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
   function blobB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
 
+  var ICONS={star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    starOn:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+    up:'<path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    down:'<path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    edit:'<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+    trash:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    bg:'<rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 16l5-5 4 4 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'};
+  function svgIcon(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICONS[n];return s}
+  function ibtn(icon,label,fn,cls,disabled){var b=el('button',{type:'button','class':'ib'+(cls?' '+cls:''),'aria-label':label,title:label,disabled:disabled?'':null,onclick:fn},[svgIcon(icon)]);return b}
   // ---------- GitHub API
   function gh(path,opt){
     opt=opt||{};
@@ -422,12 +463,14 @@ a{color:var(--color-link)}
         return r.status===204?null:r.json()});
   }
   function head(){return gh('/git/ref/heads/'+BRANCH).then(function(r){return gh('/git/commits/'+r.object.sha).then(function(c){return {commit:r.object.sha,tree:c.tree.sha}})})}
-  function loadState(){
-    return head().then(function(h){
-      return gh('/git/trees/'+h.tree+'?recursive=1').then(function(t){
-        tree={}; t.tree.forEach(function(n){if(n.type==='blob')tree[n.path]=n.sha}); swapped={};
+  function loadState(){ // latest commit, then its file list + catalog in parallel
+    return gh('/git/ref/heads/'+BRANCH).then(function(r){var sha=r.object.sha;
+      return Promise.all([gh('/git/trees/'+sha+'?recursive=1'),gh('/contents/catalog.json?ref='+sha)]).then(function(res){
+        var t={}; res[0].tree.forEach(function(n){if(n.type==='blob')t[n.path]=n.sha});
+        tree=t; swapped={}; cat=JSON.parse(utf8b64(res[1].content));
         inbox=Object.keys(tree).filter(function(p){return /^inbox\/.+\.json$/.test(p)});
-        return gh('/git/blobs/'+tree['catalog.json']).then(function(b){cat=JSON.parse(utf8b64(b.content));return h});
+        try{localStorage.setItem('jd-admin-cache',JSON.stringify({cat:cat,tree:tree}))}catch(e){}
+        return {commit:sha};
       });
     });
   }
@@ -476,7 +519,9 @@ a{color:var(--color-link)}
     sel.value=zs.some(function(z){return z.id===val})?val:''}
   // ---------- designs: one card per design. Extra photos of the same design carry item.of = the main photo's id
   function mainOfIt(sec,it){if(!it.of||it.of===it.img)return null;var m=null;sec.items.forEach(function(x){if(x.img===it.of)m=x});return (m&&!m.of)?m:null}
-  function groupsOf(sec){var g=[],by={};sec.items.forEach(function(it){if(!mainOfIt(sec,it)){var o={main:it,views:[]};by[it.img]=o;g.push(o)}});
+  var rc=null; // per-render cache of designs per section
+  function groupsOf(sec){if(rc&&rc.has(sec))return rc.get(sec);var r=groupsOf0(sec);if(rc)rc.set(sec,r);return r}
+  function groupsOf0(sec){var g=[],by={};sec.items.forEach(function(it){if(!mainOfIt(sec,it)){var o={main:it,views:[]};by[it.img]=o;g.push(o)}});
     sec.items.forEach(function(it){var m=mainOfIt(sec,it);if(m)by[m.img].views.push(it)});return g}
   function groupOf(sec,img){return groupsOf(sec).filter(function(g){return g.main.img===img||g.views.some(function(v){return v.img===img})})[0]}
   function flatten(sec,gs){sec.items=[];gs.forEach(function(g){sec.items.push(g.main);g.views.forEach(function(v){sec.items.push(v)})})}
@@ -542,12 +587,12 @@ a{color:var(--color-link)}
     z.addEventListener('touchstart',function(e){t=e.touches.length===1&&!z.classList.contains('zbig');if(t){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
     z.addEventListener('touchend',function(e){if(!t)return;t=false;var c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;
       if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))zStep(dx>0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))zClose()},{passive:true})})();
-  function isPend(sec,g){return allImgs(g).some(function(x){var f=findItem(cat,x);return f&&f.it.status==='pending'})}
+  function isPend(sec,g){return g.main.status==='pending'||g.views.some(function(v){return v.status==='pending'})}
   function pendCount(sec){return groupsOf(sec).filter(function(g){return isPend(sec,g)}).length}
   function renderTools(){var t=$('tools');t.innerHTML='';var total=0;cat.sections.forEach(function(s){total+=pendCount(s)});
     if(!total&&onlyPend)onlyPend=false;
     function chip(on,text,fn){return el('button',{type:'button','class':on?'on':'','aria-pressed':on?'true':'false',onclick:fn},[el('span',{'class':'bx',text:'✓'}),document.createTextNode(text)])}
-    if(total||onlyPend)t.appendChild(chip(onlyPend,'רק ממתינים לאישור ('+total+' עיצובים)',function(){setPend(!onlyPend)}));
+    if(inbox.length&&(total||onlyPend))t.appendChild(chip(onlyPend,'רק ממתינים ('+total+')',function(){setPend(!onlyPend)})); // while photos are processing the banner is busy
     t.appendChild(chip(bgCmp,'להשוות עם רקע / בלי רקע',function(){bgCmp=!bgCmp;render()}))}
   function setPend(v){onlyPend=v;if(v){var sec=secOf(cat,cur);if(!pendCount(sec)){var first=SECS.filter(function(x){var s=secOf(cat,x.id);return s&&pendCount(s)})[0];if(first)cur=first.id}}render();window.scrollTo(0,0)}
   function renderSegs(){
@@ -557,18 +602,22 @@ a{color:var(--color-link)}
   }
   function render(){
     if(!cat) return;
+    rc=new WeakMap();try{render0()}finally{rc=null}
+  }
+  function render0(){
     renderTools(); renderSegs();
     var sec=secOf(cat,cur), list=$('list'); list.innerHTML='';
     var cov=coverOf(sec), allG=groupsOf(sec), gs=onlyPend?allG.filter(function(g){return isPend(sec,g)}):allG;
-    $('hint').textContent = gs.length ? 'כל כרטיס הוא עיצוב אחד באתר. יש עוד צילומים של אותו עיצוב? לחצו "+ זווית". הסדר כאן הוא הסדר באתר.' : '';
+    $('hint').textContent = '';
+    var frag=document.createDocumentFragment();
     var hs=liveHints(cat,cur);
     if(hs.length){var hb=el('div',{'class':'hint-card'},[el('p',{},[document.createTextNode(hs.length>1?'הצעות: נראה שאלה אותם עיצובים מכמה זוויות':'הצעה: נראה שזה אותו עיצוב מכמה זוויות'),
       el('small',{text:'"כן" – באתר יופיע עיצוב אחד עם כל התמונות. לחיצה על תמונה מורידה אותה מההצעה.'})])]);
-      hs.forEach(function(h){hb.appendChild(hintCard(h))});list.appendChild(hb)}
-    if(!gs.length){list.appendChild(el('div',{'class':'empty',text:onlyPend?'אין כאן תמונות שממתינות לאישור.':'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
+      hs.forEach(function(h){hb.appendChild(hintCard(h))});frag.appendChild(hb)}
+    if(!gs.length){frag.appendChild(el('div',{'class':'empty',text:onlyPend?'אין כאן תמונות שממתינות לאישור.':'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
     gs.forEach(function(g,i){
       var it=g.main, st=it.status, he=it.he||['',''], fr=it.fr||['',''];
-      var th=el('div',{'class':'th',role:'button','aria-label':'הגדלת התמונה',onclick:function(){zoomOpen(allImgs(g),0)}},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:'lazy'}) ]);
+      var th=el('div',{'class':'th',role:'button','aria-label':'הגדלת התמונה',onclick:function(){zoomOpen(allImgs(g),0)}},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:i<4?'eager':'lazy',decoding:'async',width:'600',height:'600'}) ]);
       if(st && tree['originals/'+it.img+'.jpg']) th.appendChild(el('img',{'class':'orig',src:RAW+'originals/'+it.img+'.jpg',alt:'מקור'}));
       var badges=el('div',{'class':'badges'});
       if(st==='pending') badges.appendChild(el('span',{'class':'b pend',text:'ממתין לאישור'}));
@@ -578,42 +627,42 @@ a{color:var(--color-link)}
       if(it.size&&sizeName(cur,it.size)) badges.appendChild(el('span',{'class':'b size',text:sizeName(cur,it.size)}));
       else if(sizesOf(cur).length&&!st) badges.appendChild(el('span',{'class':'b nosize',text:'בלי גודל'}));
       if(it.mode==='photo') badges.appendChild(el('span',{'class':'b',text:'עם רקע'}));
-      if(st==='pending'&&it.cut&&it.mode!=='photo') badges.appendChild(el('span',{'class':'b cutb',text:'הצילום חותך את העיצוב בשוליים – אולי עדיף עם הרקע'+(hasAlt(it.img)?' (השוו למטה)':'')}));
-      var info=el('div',{},[el('p',{'class':'nm',text:he[0]||'(ללא שם)'}), fr[0]?el('div',{'class':'fr',text:fr[0]}):null, badges]);
+      if(st==='pending'&&it.cut&&it.mode!=='photo') badges.appendChild(el('span',{'class':'b cutb',text:'הצילום חותך את העיצוב בשוליים – אולי עדיף עם הרקע'}));
+      var info=el('div',{'class':'info'},[el('p',{'class':'nm',text:he[0]||'(ללא שם)'}), fr[0]?el('div',{'class':'fr',text:fr[0]}):null, badges]);
       // the other photos of this design + "add angle"
       var strip=el('div',{'class':'views'});
       g.views.forEach(function(v){strip.appendChild(el('button',{type:'button','class':'vt'+(v.status==='pending'?' pend':v.status==='error'?' err':''),'aria-label':'תמונה נוספת של העיצוב',onclick:function(){viewOpen(v.img)}},
-        [v.status==='error'?null:el('img',{src:imgUrl(v.img),alt:'',loading:'lazy'})]))});
-      if(g.views.length) strip.appendChild(el('button',{type:'button','class':'vt add',onclick:function(){pickOpen(it.img)}},[el('b',{text:'+'}),el('span',{text:'זווית'})]));
-      else if(st!=='error') info.appendChild(el('button',{type:'button','class':'vt add solo',onclick:function(){pickOpen(it.img)}},[el('b',{text:'+'}),el('span',{text:'זווית נוספת'})]));
+        [v.status==='error'?null:el('img',{src:imgUrl(v.img),alt:'',loading:'lazy',decoding:'async'})]))});
+      if(st!=='error'){strip.appendChild(el('button',{type:'button','class':'vt add','aria-label':'להוסיף זווית (עוד תמונה של העיצוב)',title:'להוסיף זווית',onclick:function(){pickOpen(it.img)}},[el('b',{text:'+'}),el('span',{text:'זווית'})]))}
       var pendViews=g.views.filter(function(v){return v.status==='pending'}).length, pendRow=null;
       if(!st&&pendViews) pendRow=el('div',{'class':'pendrow'},[el('button',{type:'button',text:'✓ לפרסם '+(pendViews>1?pendViews+' תמונות חדשות':'תמונה חדשה')+' של העיצוב',onclick:function(){approveGroup(it.img)}})]);
-      var acts=el('div',{'class':'acts'});
+      var acts=el('div',{'class':'acts'},[st!=='error'?strip:el('span',{'class':'views'})]); // the design's other photos (+ add) on the start side, buttons at the end
       var hasOrig=!!tree['originals/'+it.img+'.jpg'];
       if(st==='pending'){
         acts.appendChild(el('button',{type:'button','class':'pri',text:'✓ לפרסם',onclick:function(){approveGroup(it.img)}}));
         if(hasOrig&&!hasAlt(it.img)) acts.appendChild(el('button',{type:'button','class':(it.cut&&it.mode!=='photo')?'sug':null,text:it.mode==='photo'?'הסרת רקע':'עם הרקע',onclick:function(){reprocess(it.img,it.mode==='photo'?'cutout':'photo')}}));
       } else if(st==='error'){
-        if(hasOrig) acts.appendChild(el('button',{type:'button','class':'pri',text:'להשתמש בתמונה עם הרקע',onclick:function(){reprocess(it.img,'photo')}}));
+        if(hasOrig) acts.appendChild(el('button',{type:'button','class':'pri',text:'עם הרקע',onclick:function(){reprocess(it.img,'photo')}}));
       } else {
-        var isCov=it.img===cov; acts.className='acts row1';
-        acts.appendChild(isCov?el('button',{type:'button','class':'cov on','aria-pressed':'true',text:'★ ראשית'})
-          :el('button',{type:'button','class':'cov','aria-pressed':'false',text:'☆ ראשית','aria-label':'לקבוע כתמונה ראשית',onclick:function(){setCover(it.img)}}));
-        var ai=allG.indexOf(g);
-        acts.appendChild(el('button',{type:'button','class':'ic',text:'↑','aria-label':'למעלה',disabled:ai===0?'':null,onclick:function(){move(it.img,-1)}}));
-        acts.appendChild(el('button',{type:'button','class':'ic',text:'↓','aria-label':'למטה',disabled:ai===allG.length-1?'':null,onclick:function(){move(it.img,1)}}));
-        acts.appendChild(el('span',{'class':'sp'}));
+        var isCov=it.img===cov, ai=allG.indexOf(g); acts.className='acts row1';
+        acts.appendChild(isCov?ibtn('starOn','התמונה הראשית בדף הבית',null,'on')
+          :ibtn('star','לקבוע כתמונה הראשית בדף הבית',function(){setCover(it.img)}));
+        if(!onlyPend){
+          acts.appendChild(ibtn('up','להזיז למעלה',function(){move(it.img,-1)},null,ai===0));
+          acts.appendChild(ibtn('down','להזיז למטה',function(){move(it.img,1)},null,ai===allG.length-1));
+        }
       }
-      acts.appendChild(el('button',{type:'button',text:'עריכה',onclick:function(){editOpen(it.img)}}));
-      acts.appendChild(el('button',{type:'button','class':'del',text:'מחיקה',onclick:function(){remove(it.img)}}));
+      acts.appendChild(ibtn('edit','עריכה',function(){editOpen(it.img)}));
+      acts.appendChild(ibtn('trash','מחיקה',function(){remove(it.img)},'del'));
       var busyG=allImgs(g).some(function(x){return savingIds[x]}), fl=allImgs(g).indexOf(flashId)>=0;
       var cmp=null;
       if(bgCmp){cmp=el('div',{'class':'cmpall'});allImgs(g).forEach(function(x,k){
           var r=cmpRow(x,g.views.length?(k===0?'תמונה ראשית':'זווית '+(k+1)):'');
           cmp.appendChild(r||el('p',{'class':'none',text:(g.views.length?(k===0?'תמונה ראשית':'זווית '+(k+1))+': ':'')+(tree['originals/'+x+'.jpg']?'הגרסה השנייה בהכנה – תופיע כאן בעוד כמה דקות':'אין צילום מקורי של התמונה הזו (מהאתר הישן), אז אין גרסה עם רקע. אפשר להעלות אותה מחדש.')}))})}
       else if(st==='pending') cmp=cmpRow(it.img,'איך להציג? לחצו על הגרסה שמתאימה');
-      list.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(busyG?' saving':'')+(fl?' flash':''),'data-img':it.img},[th,info,cmp,g.views.length?strip:null,pendRow,acts].filter(Boolean)));
+      frag.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(busyG?' saving':'')+(fl?' flash':''),'data-img':it.img},[th,info,cmp,pendRow,acts].filter(Boolean)));
     });
+    list.appendChild(frag);
     banner(); flashId=null;
   }
   // "these look like the same design" – suggested groups, confirmed (or not) by the owners
@@ -673,7 +722,7 @@ a{color:var(--color-link)}
       if(total){var pr=el('div',{'class':'prog'},[el('i')]);pr.firstChild.style.width=Math.round(100*(doneN+0.15)/total)+'%';txt.appendChild(pr)}
       b.appendChild(txt);b.hidden=false;startPoll();}
     else if(pend){try{localStorage.removeItem('jd-batch')}catch(e){};b.className='banner ok click';b.innerHTML='';
-      b.appendChild(el('span',{text:pend+' תמונות מוכנות ומחכות לאישור שלכם.'}));b.appendChild(el('span',{'class':'go',text:onlyPend?'להציג הכל':'להציג רק אותן'}));
+      b.appendChild(el('span',{text:onlyPend?'מוצגים רק הממתינים לאישור ('+pend+' תמונות)':pend+' תמונות מחכות לאישור'}));b.appendChild(el('span',{'class':'go',text:onlyPend?'להציג הכל':'להציג רק אותן'}));
       b.onclick=function(){setPend(!onlyPend)};b.hidden=false;stopPoll();}
     else {try{localStorage.removeItem('jd-batch')}catch(e){};b.hidden=true;stopPoll();}
   }
@@ -998,12 +1047,14 @@ a{color:var(--color-link)}
     commit('Admin login: remove user '+n,{},null,0,function(files,tr){
       return gh('/git/blobs/'+tr[AUTH_PATH]).then(function(b){var a=JSON.parse(utf8b64(b.content));delete a.users[n];authCache=a;files[AUTH_PATH]={text:JSON.stringify(a,null,2)+'\n'}})})
     .then(function(){toast('הוסר ✓');renderUsers()}).catch(function(e){toast('לא הוסר: '+e.message,true)})}
-  $('logout').onclick=function(){try{localStorage.removeItem('jd-admin-token')}catch(e){}token='';close('setup');$('list').innerHTML='';$('addBtn').hidden=true;goLogin()};
+  $('logout').onclick=function(){try{localStorage.removeItem('jd-admin-token');localStorage.removeItem('jd-admin-cache')}catch(e){}token='';close('setup');$('list').innerHTML='';$('addBtn').hidden=true;goLogin()};
 
   function start(){
-    $('list').innerHTML='<div class="empty">טוען…</div>';
+    var cached=null;try{cached=JSON.parse(localStorage.getItem('jd-admin-cache')||'null')}catch(e){}
+    if(cached&&cached.cat&&cached.tree&&!cat){cat=cached.cat;tree=cached.tree;inbox=Object.keys(tree).filter(function(p){return /^inbox\/.+\.json$/.test(p)});$('addBtn').hidden=false;render()} // instant, refreshed below
+    else $('list').innerHTML='<div class="empty">טוען…</div>';
     loadState().then(function(){$('addBtn').hidden=false;render()})
-      .catch(function(e){console.error(e);if(e.auth){goLogin('הכניסה פגה – היכנסו שוב')}else{$('list').innerHTML='';toast('לא הצלחנו לטעון: '+e.message,true)}});
+      .catch(function(e){console.error(e);if(e.auth){goLogin('הכניסה פגה – היכנסו שוב')}else{if(!cat)$('list').innerHTML='';toast('לא הצלחנו לטעון: '+e.message,true)}});
   }
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&token&&cat&&!busy)loadState().then(render).catch(function(){})});
   if(token) start(); else goLogin();
