@@ -351,8 +351,7 @@
           "sub": "veg",
           "size": "xl",
           "status": "pending",
-          "mode": "cutout",
-          "cut": 1,
+          "mode": "photo",
           "added": "2026-12-14"
         },
         {
