@@ -320,9 +320,10 @@
             "Plateaux de légumes",
             ""
           ],
-          "sub": "veg",
+          "sub": "fruit",
           "mode": "cutout",
-          "added": "2026-12-14"
+          "added": "2026-12-14",
+          "size": "m"
         },
         {
           "img": "fr-261214-9d3ef",
