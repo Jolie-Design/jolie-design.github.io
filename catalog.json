@@ -121,19 +121,6 @@
           "size": "s"
         },
         {
-          "img": "b1-04",
-          "he": [
-            "לוטוס ירוק",
-            ""
-          ],
-          "fr": [
-            "Le lotus vert",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "m"
-        },
-        {
           "img": "platter-10",
           "he": [
             "ורד לבן",
@@ -145,6 +132,19 @@
           ],
           "sub": "fruit",
           "size": "l"
+        },
+        {
+          "img": "b1-04",
+          "he": [
+            "לוטוס ירוק",
+            ""
+          ],
+          "fr": [
+            "Le lotus vert",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "b1-09",
