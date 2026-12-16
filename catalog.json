@@ -106,19 +106,6 @@
           "size": "s"
         },
         {
-          "img": "b1-04",
-          "he": [
-            "לוטוס ירוק",
-            ""
-          ],
-          "fr": [
-            "Le lotus vert",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "m"
-        },
-        {
           "img": "fr-261214-rih7o",
           "he": [
             "ורודים לוטוס לבן",
@@ -132,6 +119,19 @@
           "size": "l",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "b1-04",
+          "he": [
+            "לוטוס ירוק",
+            ""
+          ],
+          "fr": [
+            "Le lotus vert",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "m"
         },
         {
           "img": "platter-10",
