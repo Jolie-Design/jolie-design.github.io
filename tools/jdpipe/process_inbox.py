@@ -94,8 +94,18 @@ def main():
             print('skipping job', path, iid, src); os.remove(path); continue
         mode = 'photo' if job.get('mode') == 'photo' else 'cutout'
         t = time.time()
+        if job.get('alt_only'):  # only add the other background version for the admin's comparison; the site photo stays as is
+            try:
+                process(src, None, mode, alt_prefix=f'images/{iid}.alt')
+                print(f'{iid}: alt ready in {time.time() - t:.1f}s', flush=True)
+            except Exception:
+                traceback.print_exc()
+            os.remove(path)
+            if PUSH_EACH:
+                push_now(iid)
+            continue
         try:
-            qa = process(src, f'images/{iid}', mode)
+            qa = process(src, f'images/{iid}', mode, alt_prefix=f'images/{iid}.alt')  # .alt = the other background mode
             status, err = 'pending', None
         except Exception as e:  # keep going with the other photos
             traceback.print_exc()
@@ -124,7 +134,7 @@ def main():
             item['of'] = str(job['of'])  # another photo of an existing design (shown together on the site)
         item['status'] = status
         item['mode'] = mode
-        if qa.get('cut_off'):
+        if qa.get('cut_off') and mode != 'photo':
             item['cut'] = 1      # the photo itself cuts the subject off -> admin suggests the photo version
         else:
             item.pop('cut', None)
