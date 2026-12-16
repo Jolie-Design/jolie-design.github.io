@@ -1039,9 +1039,9 @@
             ""
           ],
           "sub": "bridal",
-          "mode": "cutout",
-          "cut": 1,
-          "added": "2026-12-14"
+          "mode": "photo",
+          "added": "2026-12-14",
+          "status": "pending"
         },
         {
           "img": "fl-261214-c6j1c",
