@@ -171,19 +171,6 @@
           "size": "l"
         },
         {
-          "img": "b1-07",
-          "he": [
-            "מגש ענק",
-            "ורד מלון, רימונים, פירות יבשים ופירות העונה, ל־12–15 אנשים."
-          ],
-          "fr": [
-            "Le plateau géant",
-            "Rose de melon, grenade, fruits secs et fruits de saison, pour 12 à 15 personnes."
-          ],
-          "sub": "fruit",
-          "size": "xl"
-        },
-        {
           "img": "fr-261214-rih7o",
           "he": [
             "ורודים לוטוס לבן",
@@ -197,6 +184,19 @@
           "size": "l",
           "mode": "cutout",
           "added": "2026-12-14"
+        },
+        {
+          "img": "b1-07",
+          "he": [
+            "מגש ענק",
+            "ורד מלון, רימונים, פירות יבשים ופירות העונה, ל־12–15 אנשים."
+          ],
+          "fr": [
+            "Le plateau géant",
+            "Rose de melon, grenade, fruits secs et fruits de saison, pour 12 à 15 personnes."
+          ],
+          "sub": "fruit",
+          "size": "xl"
         },
         {
           "img": "platter-12",
