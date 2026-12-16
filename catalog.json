@@ -173,19 +173,6 @@
           "size": "s"
         },
         {
-          "img": "b1-08",
-          "he": [
-            "השפע – מגש גדול",
-            "ורד ממלון ירוק, פסיפלורה, רימונים ועלי תפוח מגולפים. ל־8–10 אנשים."
-          ],
-          "fr": [
-            "Le Shefa – grand plateau",
-            "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."
-          ],
-          "sub": "fruit",
-          "size": "l"
-        },
-        {
           "img": "platter-12",
           "he": [
             "מגש חגיגי מלבני",
@@ -194,6 +181,19 @@
           "fr": [
             "Le grand plateau de fête",
             ""
+          ],
+          "sub": "fruit",
+          "size": "l"
+        },
+        {
+          "img": "b1-08",
+          "he": [
+            "השפע – מגש גדול",
+            "ורד ממלון ירוק, פסיפלורה, רימונים ועלי תפוח מגולפים. ל־8–10 אנשים."
+          ],
+          "fr": [
+            "Le Shefa – grand plateau",
+            "Une rose de melon vert, fruits de la passion, grenade et pommes sculptées. Pour 8 à 10 personnes."
           ],
           "sub": "fruit",
           "size": "l"
