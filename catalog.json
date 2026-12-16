@@ -186,19 +186,6 @@
           "added": "2026-12-14"
         },
         {
-          "img": "platter-12",
-          "he": [
-            "מגש חגיגי מלבני",
-            ""
-          ],
-          "fr": [
-            "Le grand plateau de fête",
-            ""
-          ],
-          "sub": "fruit",
-          "size": "l"
-        },
-        {
           "img": "b1-07",
           "he": [
             "מגש ענק",
@@ -210,6 +197,19 @@
           ],
           "sub": "fruit",
           "size": "xl"
+        },
+        {
+          "img": "platter-12",
+          "he": [
+            "מגש חגיגי מלבני",
+            ""
+          ],
+          "fr": [
+            "Le grand plateau de fête",
+            ""
+          ],
+          "sub": "fruit",
+          "size": "l"
         },
         {
           "img": "platter-05",
