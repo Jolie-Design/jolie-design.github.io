@@ -311,6 +311,20 @@
           "added": "2026-12-14"
         },
         {
+          "img": "fr-261214-9d3ef",
+          "he": [
+            "מגשי ירקות",
+            ""
+          ],
+          "fr": [
+            "Plateaux de légumes",
+            ""
+          ],
+          "sub": "veg",
+          "mode": "cutout",
+          "added": "2026-12-14"
+        },
+        {
           "img": "fr-261214-6xsr1",
           "he": [
             "מגשי ירקות",
@@ -324,20 +338,6 @@
           "mode": "cutout",
           "added": "2026-12-14",
           "size": "m"
-        },
-        {
-          "img": "fr-261214-9d3ef",
-          "he": [
-            "מגשי ירקות",
-            ""
-          ],
-          "fr": [
-            "Plateaux de légumes",
-            ""
-          ],
-          "sub": "veg",
-          "mode": "cutout",
-          "added": "2026-12-14"
         },
         {
           "img": "fr-261214-b87gt",
