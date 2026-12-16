@@ -141,6 +141,17 @@ main{max-width:720px;margin:0 auto;padding:var(--space-14) var(--space-16)}
 .up.lean1{align-items:center}
 .onechk{background:var(--color-surface-solid);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-10) var(--space-12);margin-top:var(--space-12);font-size:var(--fs-md)!important;font-weight:var(--fw-medium)}
 .onechk small{display:block;font-weight:var(--fw-regular);font-size:var(--fs-xs);color:var(--color-text-muted)}
+/* filter + background-compare switches */
+.tools{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0 0 var(--space-12)}
+.tools button{display:inline-flex;align-items:center;gap:var(--space-6);height:var(--control-md);padding:0 var(--space-14);border-radius:var(--radius-pill);border:var(--border-hairline) solid var(--color-border-strong);background:var(--color-surface-solid);font-size:var(--fs-md);font-weight:var(--fw-medium)}
+.tools button .bx{width:20px;height:20px;border-radius:6px;border:2px solid var(--color-border-strong);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:transparent;flex:none}
+.tools button.on{border-color:var(--color-action);background:var(--color-success-bg)}
+.tools button.on .bx{background:var(--color-action);border-color:var(--color-action);color:var(--color-text-on-action)}
+.banner.click{cursor:pointer}
+.banner .go{margin-inline-start:auto;font-weight:var(--fw-semibold);text-decoration:underline;white-space:nowrap}
+.cmpall{grid-column:1 / -1;display:grid;gap:var(--space-12);padding-top:var(--space-6);border-top:var(--border-hairline) solid var(--color-border)}
+.cmpall .none{font-size:var(--fs-xs);color:var(--color-text-muted);margin:0}
+@media (min-width:760px){.cmpall{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.cmpall .cmp{max-width:none}}
 /* background: with / without – both versions side by side */
 .cmp{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
 .cmp p{grid-column:1 / -1;margin:0;font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
@@ -260,6 +271,7 @@ a{color:var(--color-link)}
 
 <main>
   <div id="banner" hidden></div>
+  <div class="tools" id="tools"></div>
   <p class="hint" id="hint"></p>
   <div class="list" id="list"></div>
 </main>
@@ -385,6 +397,7 @@ a{color:var(--color-link)}
   var SECS=[{id:'fruit',he:'מגשים מעוצבים',tab:'מגשים'},{id:'carving',he:'גילוף אומנותי',tab:'גילוף'},{id:'flowers',he:'פרחים',tab:'פרחים'},{id:'workshops',he:'סדנאות',tab:'סדנאות'}];
   var token=''; try{token=localStorage.getItem('jd-admin-token')||''}catch(e){}
   var cat=null, tree=null, inbox=[], cur='fruit', busy=false, pollT=null, ups=[];
+  var onlyPend=false, bgCmp=false; // filter: only designs waiting for approval · show every photo with and without background
   var $=function(id){return document.getElementById(id)};
 
   // ---------- utils
@@ -529,22 +542,30 @@ a{color:var(--color-link)}
     z.addEventListener('touchstart',function(e){t=e.touches.length===1&&!z.classList.contains('zbig');if(t){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
     z.addEventListener('touchend',function(e){if(!t)return;t=false;var c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;
       if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))zStep(dx>0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx))zClose()},{passive:true})})();
+  function isPend(sec,g){return allImgs(g).some(function(x){var f=findItem(cat,x);return f&&f.it.status==='pending'})}
+  function pendCount(sec){return groupsOf(sec).filter(function(g){return isPend(sec,g)}).length}
+  function renderTools(){var t=$('tools');t.innerHTML='';var total=0;cat.sections.forEach(function(s){total+=pendCount(s)});
+    if(!total&&onlyPend)onlyPend=false;
+    function chip(on,text,fn){return el('button',{type:'button','class':on?'on':'','aria-pressed':on?'true':'false',onclick:fn},[el('span',{'class':'bx',text:'✓'}),document.createTextNode(text)])}
+    if(total||onlyPend)t.appendChild(chip(onlyPend,'רק ממתינים לאישור ('+total+' עיצובים)',function(){setPend(!onlyPend)}));
+    t.appendChild(chip(bgCmp,'להשוות עם רקע / בלי רקע',function(){bgCmp=!bgCmp;render()}))}
+  function setPend(v){onlyPend=v;if(v){var sec=secOf(cat,cur);if(!pendCount(sec)){var first=SECS.filter(function(x){var s=secOf(cat,x.id);return s&&pendCount(s)})[0];if(first)cur=first.id}}render();window.scrollTo(0,0)}
   function renderSegs(){
     var n=$('segs'); n.innerHTML='';
-    SECS.forEach(function(s){var sec=secOf(cat,s.id); var cnt=sec?groupsOf(sec).length:0;
+    SECS.forEach(function(s){var sec=secOf(cat,s.id); var cnt=sec?(onlyPend?pendCount(sec):groupsOf(sec).length):0;
       n.appendChild(el('button',{type:'button','class':s.id===cur?'on':'',onclick:function(){cur=s.id;render()}},[document.createTextNode(s.tab||s.he),el('span',{'class':'cnt',text:'('+cnt+')'})]))});
   }
   function render(){
     if(!cat) return;
-    renderSegs();
+    renderTools(); renderSegs();
     var sec=secOf(cat,cur), list=$('list'); list.innerHTML='';
-    var cov=coverOf(sec), gs=groupsOf(sec);
+    var cov=coverOf(sec), allG=groupsOf(sec), gs=onlyPend?allG.filter(function(g){return isPend(sec,g)}):allG;
     $('hint').textContent = gs.length ? 'כל כרטיס הוא עיצוב אחד באתר. יש עוד צילומים של אותו עיצוב? לחצו "+ זווית". הסדר כאן הוא הסדר באתר.' : '';
     var hs=liveHints(cat,cur);
     if(hs.length){var hb=el('div',{'class':'hint-card'},[el('p',{},[document.createTextNode(hs.length>1?'הצעות: נראה שאלה אותם עיצובים מכמה זוויות':'הצעה: נראה שזה אותו עיצוב מכמה זוויות'),
       el('small',{text:'"כן" – באתר יופיע עיצוב אחד עם כל התמונות. לחיצה על תמונה מורידה אותה מההצעה.'})])]);
       hs.forEach(function(h){hb.appendChild(hintCard(h))});list.appendChild(hb)}
-    if(!gs.length){list.appendChild(el('div',{'class':'empty',text:'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
+    if(!gs.length){list.appendChild(el('div',{'class':'empty',text:onlyPend?'אין כאן תמונות שממתינות לאישור.':'אין עדיין תמונות בקטגוריה הזו. לחצו על "הוספת תמונות".'}));}
     gs.forEach(function(g,i){
       var it=g.main, st=it.status, he=it.he||['',''], fr=it.fr||['',''];
       var th=el('div',{'class':'th',role:'button','aria-label':'הגדלת התמונה',onclick:function(){zoomOpen(allImgs(g),0)}},[ st==='error'?null:el('img',{src:imgUrl(it.img),alt:'',loading:'lazy'}) ]);
@@ -578,14 +599,19 @@ a{color:var(--color-link)}
         var isCov=it.img===cov; acts.className='acts row1';
         acts.appendChild(isCov?el('button',{type:'button','class':'cov on','aria-pressed':'true',text:'★ ראשית'})
           :el('button',{type:'button','class':'cov','aria-pressed':'false',text:'☆ ראשית','aria-label':'לקבוע כתמונה ראשית',onclick:function(){setCover(it.img)}}));
-        acts.appendChild(el('button',{type:'button','class':'ic',text:'↑','aria-label':'למעלה',disabled:i===0?'':null,onclick:function(){move(it.img,-1)}}));
-        acts.appendChild(el('button',{type:'button','class':'ic',text:'↓','aria-label':'למטה',disabled:i===gs.length-1?'':null,onclick:function(){move(it.img,1)}}));
+        var ai=allG.indexOf(g);
+        acts.appendChild(el('button',{type:'button','class':'ic',text:'↑','aria-label':'למעלה',disabled:ai===0?'':null,onclick:function(){move(it.img,-1)}}));
+        acts.appendChild(el('button',{type:'button','class':'ic',text:'↓','aria-label':'למטה',disabled:ai===allG.length-1?'':null,onclick:function(){move(it.img,1)}}));
         acts.appendChild(el('span',{'class':'sp'}));
       }
       acts.appendChild(el('button',{type:'button',text:'עריכה',onclick:function(){editOpen(it.img)}}));
       acts.appendChild(el('button',{type:'button','class':'del',text:'מחיקה',onclick:function(){remove(it.img)}}));
       var busyG=allImgs(g).some(function(x){return savingIds[x]}), fl=allImgs(g).indexOf(flashId)>=0;
-      var cmp=st==='pending'?cmpRow(it.img,'איך להציג? לחצו על הגרסה שמתאימה'):null;
+      var cmp=null;
+      if(bgCmp){cmp=el('div',{'class':'cmpall'});allImgs(g).forEach(function(x,k){
+          var r=cmpRow(x,g.views.length?(k===0?'תמונה ראשית':'זווית '+(k+1)):'');
+          cmp.appendChild(r||el('p',{'class':'none',text:(g.views.length?(k===0?'תמונה ראשית':'זווית '+(k+1))+': ':'')+(tree['originals/'+x+'.jpg']?'הגרסה השנייה בהכנה – תופיע כאן בעוד כמה דקות':'אין צילום מקורי של התמונה הזו (מהאתר הישן), אז אין גרסה עם רקע. אפשר להעלות אותה מחדש.')}))})}
+      else if(st==='pending') cmp=cmpRow(it.img,'איך להציג? לחצו על הגרסה שמתאימה');
       list.appendChild(el('div',{'class':'it'+(st?' '+st:'')+(busyG?' saving':'')+(fl?' flash':''),'data-img':it.img},[th,info,cmp,g.views.length?strip:null,pendRow,acts].filter(Boolean)));
     });
     banner(); flashId=null;
@@ -640,13 +666,15 @@ a{color:var(--color-link)}
     if(inbox.length){
       var waiting=inbox.length, total=0, doneN=0;
       if(bt&&bt.ids&&bt.ids.length){total=bt.ids.length;doneN=bt.ids.filter(function(id){return inbox.indexOf('inbox/'+id+'.json')<0}).length;if(total-doneN!==waiting){total=doneN+waiting}}
-      b.className='banner pbanner';b.innerHTML='';b.appendChild(el('span',{'class':'spin'}));
+      b.onclick=null;b.className='banner pbanner';b.innerHTML='';b.appendChild(el('span',{'class':'spin'}));
       var mins=Math.max(1,Math.ceil(waiting*0.5+1));
       var txt=el('div',{'class':'pb'},[el('b',{text:total?'מעבד תמונות: '+doneN+' מתוך '+total+' מוכנות':waiting+' תמונות בעיבוד…'}),
         el('span',{text:'נשארו בערך '+mins+' דק׳. התמונות המוכנות מופיעות כאן מיד. אפשר לסגור את הדף ולחזור.'})]);
       if(total){var pr=el('div',{'class':'prog'},[el('i')]);pr.firstChild.style.width=Math.round(100*(doneN+0.15)/total)+'%';txt.appendChild(pr)}
       b.appendChild(txt);b.hidden=false;startPoll();}
-    else if(pend){try{localStorage.removeItem('jd-batch')}catch(e){};b.className='banner ok';b.textContent=pend+' תמונות מוכנות ומחכות לאישור שלכם.';b.hidden=false;stopPoll();}
+    else if(pend){try{localStorage.removeItem('jd-batch')}catch(e){};b.className='banner ok click';b.innerHTML='';
+      b.appendChild(el('span',{text:pend+' תמונות מוכנות ומחכות לאישור שלכם.'}));b.appendChild(el('span',{'class':'go',text:onlyPend?'להציג הכל':'להציג רק אותן'}));
+      b.onclick=function(){setPend(!onlyPend)};b.hidden=false;stopPoll();}
     else {try{localStorage.removeItem('jd-batch')}catch(e){};b.hidden=true;stopPoll();}
   }
   function startPoll(){if(pollT)return;pollT=setInterval(function(){if(busy||document.hidden)return;loadState().then(render).catch(function(){})},15000)}
