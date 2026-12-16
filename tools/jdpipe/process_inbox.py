@@ -88,6 +88,20 @@ def main():
             job = json.load(open(path, encoding='utf-8'))
         except Exception:
             print('bad job file', path); os.remove(path); continue
+        if job.get('experiment') == 'birefnet':  # test only: BiRefNet cutouts to images/test/, catalog untouched
+            here = os.path.dirname(os.path.abspath(__file__))
+            for x in job.get('ids', []):
+                if not ID_RE.match(str(x)) or not os.path.exists(f'originals/{x}.jpg'):
+                    continue
+                for model in ('birefnet-general', 'birefnet-general-lite'):  # lite if the big one runs out of memory
+                    if subprocess.run([sys.executable, os.path.join(here, 'bir_test.py'), model, str(x)]).returncode == 0:
+                        break
+                if PUSH_EACH:
+                    push_now(f'test {x}')
+            os.remove(path)
+            if PUSH_EACH:
+                push_now('birefnet test')
+            continue
         iid = str(job.get('id', ''))
         src = job.get('src') or f'originals/{iid}.jpg'
         if not ID_RE.match(iid) or not os.path.exists(src):
