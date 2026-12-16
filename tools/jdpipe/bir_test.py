@@ -12,6 +12,8 @@ def cutout_bir(im):
     rgb = np.asarray(im)
     diag = np.hypot(W, H)
     a = P.model_mask(im, MODEL)            # soft 0..1 matte
+    global LAST_A
+    LAST_A = a
     hard = a > 0.5
     keep = P.largest(hard)                               # drop stray blobs away from the subject
     zone = cv2.dilate(keep.astype(np.uint8), P.disk(diag * 0.01)) > 0
@@ -55,5 +57,6 @@ if __name__ == '__main__':
     im = P.load_photo(f'originals/{iid}.jpg')
     img = P.render_cutout(cutout_bir(im))
     os.makedirs('images/test', exist_ok=True)
+    Image.fromarray((LAST_A * 255).astype(np.uint8)).save(f'images/test/{iid}-mask.png')  # raw matte, for tuning the rendering offline
     img.save(f'images/test/{iid}-bir.webp', 'WEBP', quality=86, alpha_quality=90, method=6)
     print(iid, MODEL, round(time.time() - t, 1), 's', flush=True)
