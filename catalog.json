@@ -268,6 +268,20 @@
           "added": "2026-12-14"
         },
         {
+          "img": "fr-261214-655dv",
+          "he": [
+            "מגשי ירקות",
+            ""
+          ],
+          "fr": [
+            "Plateaux de légumes",
+            ""
+          ],
+          "sub": "veg",
+          "mode": "photo",
+          "added": "2026-12-14"
+        },
+        {
           "img": "fr-261214-hpum9",
           "he": [
             "מגש קוקוס מפואר",
@@ -280,20 +294,6 @@
           "sub": "fruit",
           "size": "xl",
           "mode": "cutout",
-          "added": "2026-12-14"
-        },
-        {
-          "img": "fr-261214-655dv",
-          "he": [
-            "מגשי ירקות",
-            ""
-          ],
-          "fr": [
-            "Plateaux de légumes",
-            ""
-          ],
-          "sub": "veg",
-          "mode": "photo",
           "added": "2026-12-14"
         },
         {
