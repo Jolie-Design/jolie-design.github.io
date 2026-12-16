@@ -78,9 +78,13 @@ def main():
         print('no jobs'); return
     os.makedirs('images', exist_ok=True)
     seen = set()
+    t0 = time.time()
     while True:  # re-scan: photos uploaded while we work (pulled in by push_now) are picked up too
         todo = [p for p in sorted(glob.glob('inbox/*.json')) if p not in seen]
         if not todo:
+            break
+        if time.time() - t0 > 22 * 60:  # stay well inside the 30-minute job limit; the next queued run continues
+            print('time budget reached,', len(todo), 'jobs left for the next run', flush=True)
             break
         path = todo[0]
         seen.add(path)
@@ -108,6 +112,20 @@ def main():
             print('skipping job', path, iid, src); os.remove(path); continue
         mode = 'photo' if job.get('mode') == 'photo' else 'cutout'
         t = time.time()
+        if job.get('rerender'):  # new background removal for an existing photo: both versions, keep its status and chosen mode
+            cur = next((it for s in load_catalog()['sections'] for it in s['items'] if it.get('img') == iid), None)
+            if cur is None:
+                print('skipping rerender, not in catalog', iid); os.remove(path); continue
+            mode = 'photo' if cur.get('mode') == 'photo' else 'cutout'
+            try:
+                process(src, f'images/{iid}', mode, alt_prefix=f'images/{iid}.alt')
+                print(f'{iid}: re-rendered ({mode}) in {time.time() - t:.1f}s', flush=True)
+            except Exception:
+                traceback.print_exc()
+            os.remove(path)
+            if PUSH_EACH:
+                push_now(iid)
+            continue
         if job.get('alt_only'):  # only add the other background version for the admin's comparison; the site photo stays as is
             try:
                 process(src, None, mode, alt_prefix=f'images/{iid}.alt')

@@ -1,8 +1,9 @@
 """Jolie Design image pipeline (runs in GitHub Actions for photos uploaded from admin.html).
 
-cutout mode : ISNet + U2Net masks fused -> convex-hull guided GrabCut -> smooth anti-aliased
-              alpha -> edge colour decontamination -> soft fade where the subject touches the
+cutout mode : BiRefNet soft matte (keeps petals, thin stems, glass) -> stray blobs dropped, pinholes
+              filled -> edge colour decontamination -> soft fade where the subject touches the
               photo frame -> gentle tone -> centred on a square canvas with a baked soft shadow.
+              (cutout_classic = the earlier ISNet + U2Net + GrabCut method, kept for reference.)
 photo mode  : no background removal; centre-cropped square photo with rounded corners + shadow
               (fallback for busy backgrounds where a cutout would not look clean).
 Outputs images/<id>-600.webp and images/<id>-1200.webp (transparent WebP).
@@ -58,7 +59,60 @@ def largest(mask):
     return keep[lab]
 
 
+MODEL = 'birefnet-general'
+
+
 def cutout(im):
+    """Return (rgba uint8 array, qa dict). BiRefNet's soft matte used almost as is."""
+    W, H = im.size
+    rgb = np.asarray(im)
+    diag = np.hypot(W, H)
+    a = model_mask(im, MODEL)
+    hard = a > 0.5
+    if hard.sum() < 0.01 * W * H:
+        raise ValueError('subject not found')
+    keep = largest(hard)                      # drop stray blobs away from the subject
+    zone = cv2.dilate(keep.astype(np.uint8), disk(diag * 0.01)) > 0
+    zone = cv2.GaussianBlur(zone.astype(np.float32), (0, 0), diag * 0.003)
+    alpha = np.clip(a * zone, 0, 1).astype(np.float32)
+    # fill tiny pinholes inside the subject, keep real gaps between petals and leaves
+    holes = ndi.binary_fill_holes(alpha > 0.5) & ~(alpha > 0.5)
+    lab, n = ndi.label(holes)
+    if n:
+        sizes = ndi.sum(holes, lab, range(1, n + 1))
+        alpha[np.isin(lab, 1 + np.where(sizes < 0.0004 * W * H)[0])] = 1.0
+
+    from pymatting import estimate_foreground_ml
+    fg = estimate_foreground_ml(rgb.astype(np.float64) / 255., alpha.astype(np.float64))
+    band = (alpha > 0.01) & (alpha < 0.99)
+    out = rgb.astype(np.float64) / 255.
+    out[band] = fg[band]
+
+    # soft fade where the subject runs off the photo frame (no hard straight cuts)
+    hard = alpha > 0.5
+    m = max(2, int(0.005 * min(W, H)))
+    near = {'top': hard[:m].any(0).mean(), 'bottom': hard[-m:].any(0).mean(),
+            'left': hard[:, :m].any(1).mean(), 'right': hard[:, -m:].any(1).mean()}
+    yy = np.arange(H)[:, None].astype(np.float32); xx = np.arange(W)[None, :].astype(np.float32)
+    fade = np.ones((H, W), np.float32)
+    def ramp(d, c):
+        f = max(12.0, min(W, H) * (0.035 + 0.20 * min(c, 0.5)))
+        t = np.clip(d / f, 0, 1)
+        return t * t * (3 - 2 * t)
+    if near['top'] > 0.004: fade = np.minimum(fade, ramp(yy, near['top']))
+    if near['bottom'] > 0.004: fade = np.minimum(fade, ramp(H - 1 - yy, near['bottom']))
+    if near['left'] > 0.004: fade = np.minimum(fade, ramp(xx, near['left']))
+    if near['right'] > 0.004: fade = np.minimum(fade, ramp(W - 1 - xx, near['right']))
+    alpha = alpha * fade
+
+    rgba = np.dstack([np.clip(out * 255, 0, 255).astype(np.uint8), (alpha * 255).astype(np.uint8)])
+    qa = dict(area=round(float(hard.mean()), 3), model=MODEL,
+              frame_contact={k: round(float(v), 3) for k, v in near.items() if v > 0.004})
+    qa['cut_off'] = bool(sum(near.values()) > 0.35 or max(near.values()) > 0.25)
+    return rgba, qa
+
+
+def cutout_classic(im):
     """Return (rgba uint8 array, qa dict)."""
     W, H = im.size
     rgb = np.asarray(im)
