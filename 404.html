@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הדף לא נמצא · Page introuvable – Jolie Design</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="stylesheet" href="/brand/tokens.css?v=3">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body,system-ui)}
+main{padding:32px}img{width:96px;height:96px}h1{font-family:var(--font-serif,serif);font-weight:300;font-size:30px;margin:16px 0 8px}
+p{margin:6px 0}a{color:var(--color-link,#1d563a);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <img src="/brand/icon-192.png?v=2" alt="Jolie Design">
+  <h1>הדף לא נמצא</h1>
+  <p><a href="/">לדף הבית של ג׳ולי עיצובים</a></p>
+  <p lang="fr" dir="ltr">Page introuvable · <a href="/fr/">Accueil Jolie Design</a></p>
+</main>
+<script>
+// old links like /index.html?lang=fr or a mistyped category: go to the closest real page
+(function(){var p=location.pathname.toLowerCase(),fr=/^\/fr(\/|$)/.test(p)||/lang=fr/.test(location.search);
+  var known=['fruit','carving','flowers','workshops'],seg=p.replace(/^\/fr/,'').split('/').filter(Boolean)[0];
+  if(seg&&known.indexOf(seg)<0&&known.some(function(k){return seg.indexOf(k)===0}))seg=known.filter(function(k){return seg.indexOf(k)===0})[0];
+  if(known.indexOf(seg)>=0)location.replace((fr?'/fr/':'/')+seg+'/'+location.hash)})();
+</script>
+</body>
+</html>
