@@ -1,15 +1,197 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://joliedesign.co.il/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/"/>
   </url>
   <url>
-    <loc>https://joliedesign.co.il/?lang=fr</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://joliedesign.co.il/fr/</loc>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/"/>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/fruit/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/fruit/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-rih7o-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-03-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-01-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-04-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-09-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-12-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-08-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-07-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-05-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-13-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-bigfs-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-8fbnu-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-655dv-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-hpum9-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-qnxki-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-9d3ef-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-6xsr1-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-b87gt-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-gh9ht-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-j2g66-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-vlo73-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-nayxi-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-njw3j-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-yjoln-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-0s3le-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/fr/fruit/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/fruit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/fruit/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-rih7o-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-03-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-01-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-04-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-09-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-10-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-12-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-08-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-07-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/platter-05-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/b1-13-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-bigfs-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-8fbnu-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-655dv-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-hpum9-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-qnxki-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-9d3ef-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-6xsr1-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-b87gt-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-gh9ht-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-j2g66-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-vlo73-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-nayxi-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-njw3j-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-yjoln-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fr-261214-0s3le-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/carving/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/carving/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/carving/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/carving/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-1re8e-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-yxiwu-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-h173b-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-psevf-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-7rw0w-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-6kdt2-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-b1slh-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-4vfqg-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-z4k1q-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-8bmrg-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-8z6c8-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-9qvjr-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-cmd7c-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-goysd-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-cv0cl-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-jo0of-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-nsko9-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-ovf3b-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-v4r2d-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/fr/carving/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/carving/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/carving/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/carving/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-1re8e-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-yxiwu-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-h173b-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-psevf-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-7rw0w-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-6kdt2-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-b1slh-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-4vfqg-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-z4k1q-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-8bmrg-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-8z6c8-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-9qvjr-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-cmd7c-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-goysd-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-cv0cl-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-jo0of-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-nsko9-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-ovf3b-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/ca-261214-v4r2d-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/flowers/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/flowers/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/flowers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/flowers/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-04-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-m832i-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-03-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-y27br-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-0zjj6-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-2nms1-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-fvogn-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-8z5bn-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-at7cl-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-1lsl5-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-c6j1c-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-dk3mp-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-egk3x-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-nxnos-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-pyzfw-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-yevlo-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/fr/flowers/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/flowers/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/flowers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/flowers/"/>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-04-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-m832i-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-03-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-y27br-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-0zjj6-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-2nms1-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-fvogn-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-8z5bn-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-at7cl-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-1lsl5-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-c6j1c-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-dk3mp-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-egk3x-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-nxnos-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-pyzfw-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://joliedesign.co.il/images/fl-261214-yevlo-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/workshops/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/workshops/"/>
+  </url>
+  <url>
+    <loc>https://joliedesign.co.il/fr/workshops/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://joliedesign.co.il/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://joliedesign.co.il/fr/workshops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joliedesign.co.il/workshops/"/>
   </url>
 </urlset>
