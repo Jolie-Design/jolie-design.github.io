@@ -23,11 +23,11 @@ def git(*args):
     return subprocess.run(['git', *args], capture_output=True, text=True)
 
 
-def push_now(iid):
+def push_now(iid, extra=()):
     """Commit + push this photo's result; failures are left for the workflow's final commit step."""
     git('config', 'user.name', 'jolie-design-bot')
     git('config', 'user.email', 'jolie-design-bot@users.noreply.github.com')
-    git('add', '-A', 'images', 'catalog.json', 'inbox')
+    git('add', '-A', 'images', 'catalog.json', 'inbox', *extra)
     if git('diff', '--cached', '--quiet').returncode == 0:
         return
     git('commit', '-m', f'Process photo {iid}')
@@ -182,6 +182,23 @@ def main():
             os.remove(path)
         if PUSH_EACH:
             push_now(iid)
+    refresh_pages()
+
+
+def refresh_pages():
+    """Rebuild the search-engine pages (/, /fr/, /<category>/, sitemap.xml) from the updated catalog."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'seo'))
+        import build_pages
+        if PUSH_EACH:
+            git('pull', '--rebase', '--autostash', 'origin', 'main')
+        import og_fr
+        written = (['og-fr.jpg'] if og_fr.ensure('.') else []) + build_pages.build('.')
+        print('pages:', ', '.join(written) or 'up to date', flush=True)
+        if written and PUSH_EACH:
+            push_now('site pages', extra=written)
+    except Exception:
+        traceback.print_exc()
 
 
 if __name__ == '__main__':
