@@ -33,6 +33,9 @@ html[lang="fr"] .lang{font-family:var(--font-sans-he)}
 @media (max-width:520px){.wa-round span{display:none}.wa-round{padding:0;width:var(--control-md)}}
 .tabs{display:flex;gap:var(--space-6);padding:0 0 var(--space-10);margin:0;max-height:60px;overflow:hidden;transition:max-height var(--dur-slow) ease,opacity var(--dur-base) ease,padding var(--dur-slow) ease}
 .head:not(.tabs-on) .tabs{max-height:0;opacity:0;padding-bottom:0;pointer-events:none}
+/* on the home hero the big logo is already there: the small monogram appears with the menu, once the hero labels scroll away */
+.brand{transition:opacity var(--dur-base) ease,visibility var(--dur-base)}
+.head:not(.tabs-on) .brand{opacity:0;visibility:hidden;pointer-events:none}
 .tabs a{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;display:inline-flex;align-items:center;height:var(--control-sm);padding:0 var(--space-10);border-radius:var(--radius-pill);text-decoration:none;
   font-size:clamp(13px,3.7vw,14.5px);font-weight:var(--fw-medium);color:var(--color-text);background:transparent;border:var(--border-hairline) solid var(--color-border);transition:background var(--dur-base),color var(--dur-base),border-color var(--dur-base)}
 .tabs a.on{background:var(--color-action);color:var(--color-text-on-action);border-color:var(--color-action)}
